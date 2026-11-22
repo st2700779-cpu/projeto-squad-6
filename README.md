@@ -285,6 +285,8 @@ O **QR Code que abre em outro aparelho, o PWA (service worker) e a verificação
 3. O endereço é `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`. Todos os caminhos do código são relativos, então funciona dentro de uma subpasta.
 4. Depois de acrescentar arquivos às telas que abrem sem internet, rode `node tools/gerar-sw.mjs` antes do commit.
 
+**Netlify:** o `netlify.toml` publica a raiz do repositório, sem comando de build, a cada commit na branch `main`. Se um deploy falhar com **"Build blocked: Unrecognized Git contributor. This plan allows only verified account members to push to private repos"**, é uma regra do plano do Netlify para repositório **privado**: só commits de membros verificados da conta são publicados (conta o autor do commit mais recente do `main`, inclusive no botão *Trigger deploy*). Com o repositório **público**, o bloqueio não se aplica. Se ele voltar a ficar privado, quem é de fora deve enviar por pull request e o dono da conta fazer o merge, ou ser adicionado em *Team settings › Members* do Netlify.
+
 **GitLab Pages:** o arquivo `.gitlab-ci.yml` publica o site a cada commit na branch principal. O endereço aparece em **Deploy → Pages**.
 
 Sem `https` (Live Server em outro computador da rede, por exemplo) o portal abre, mas o código de verificação, a instalação do PWA e o diário offline pelo service worker não funcionam.
