@@ -147,7 +147,35 @@ Parte do código foi escrita com o Claude Code. O que ele escreve passa por esta
 - revisão da equipe, que confere telas e textos e pede correções;
 - um commit por rodada, com mensagem descritiva.
 
-Os prompts usados no desenvolvimento não ficam versionados. Os três que falharam e como foram corrigidos estão em `prompts/FALHAS-DE-PROMPT.md`.
+### Principais prompts usados
+
+Estes são os pedidos que mais mudaram o projeto, na ordem em que foram feitos. Estão copiados como foram escritos, com abreviações e erros de digitação. O código que cada um gerou está no commit indicado. Os de 07/10 foram recuperados do resumo da conversa, que os cita entre aspas.
+
+Os pedidos de antes de 07/10 não tiveram o texto guardado. Dessa fase só restam as mensagens de commit, como as de 29/09 sobre a interface sóbria e as funcionalidades de acesso, matrícula e documentos.
+
+| Data | Prompt | O que gerou |
+| --- | --- | --- |
+| 07/10 | "eu quero q vc use essa skill pra melhorar e deixar o front end mais bem feito e atrativo" (depois de chamar `/design`) | Visual v2 e v3: fonte nova, menu lateral escuro, boas-vindas em cada perfil (`9839ac9`, `ce00ad9`) |
+| 07/10 | "use a interface e animações desse sistema como uma base" (com uma captura de tela e um vídeo do sistema de referência) | Barra translúcida, cartões que sobem, entrada escalonada (`c55a31e`) |
+| 07/10 | "deixe a ui mais semelhante ao video, lembre das animações também" | Azul-marinho e verde, botão sólido, cartões que aparecem ao rolar (`92ce0ee`). Passou do ponto: ficou redondo e colorido demais (caso 1 de `prompts/FALHAS-DE-PROMPT.md`) |
+| 07/10 | "os layouts estão muito redondos e coloridos, está tirando o profissionalismo da pagina, deixe ela com uma cara mais seria" | Cantos menores, uma só cor de destaque, sem degradês (`9e11e7f`, `cf116e0`) |
+| 07/10 | "faça animações mais dinamicas e suaves, e volte as bordas arredondas anteriores" | Animações com curvas de mola e bordas arredondadas de volta (`b60b6a4`) |
+| 07/10 | "deixe a tela de login centralizada, e adicione as animações dinamicas com o passar do mouse" | Login centralizado e efeitos ao passar o mouse (`ea15ef4`) |
+| 07/10 | "deixe os designs de menu da versão mobile mais enxuto, adicione uma aba de configurações tbm, adicione funcionalidades basicas de  configurações padrão, mas na versão mobile  adicione a aba de modo escuro e claro nas confiugurações apenas na versão mobile" | Menu mobile enxuto, página Configurações e tema claro e escuro só no celular (`f7f732b`) |
+| 07/10 | "faça o wireframe e fluxos" | Pasta `wireframes/` (`51d0068`; `ac57435` chegou a 81 quadros, hoje são 110) |
+| 15/10 | "pense como um dos agentes do sistema, confira esses topicos, analise o sistema e adicione opcoes basicas que vc nao adicionou anteriormente,. certifiquisse de pensar como um agente de cada area que voce colocou antes de fazer para que nao acontecam erros ou coisas faltosas, qualquer duvida estou a disposicao" (com a foto de uma nota da SEED) | Cadastro de escola com ato autorizativo, carga horária por série, cadastro de professor, equipe do PROFIN, declaração de gastos e retorno do PROFIN (`39e258e`) |
+| 15/10 | "eu quero que voce faca uma leitura do sistema como se fosse um usuario de cada um dos perfis e analise como voce sendo o usuario coisas q melhorariam sua experiencia, depois de fazer essa leitura, acrescente o que achar essencial" | Troca de senha, justificativa de falta, registro de aula, edição de escola e professor pela rede e lançamento de repasse (`a5c4f6b`), com o levantamento em `ANALISE-POR-PERFIL.md`. O botão "Lançar repasse" saiu com defeito (caso 3 de `prompts/FALHAS-DE-PROMPT.md`) |
+| 15/10 | "faca tudo q nao esta feito." | Segunda rodada: abono de faltas, estorno de repasse, lotação, plano de aula, avisos lidos, senha temporária e transferência de matrícula (`20829be`) |
+| 29/10 | "Meu amigo tá tendo esse problema no GitHub pra atualizar, corrija isso" (com a captura da verificação "Publicar no GitHub Pages" falhando) | Workflow do Pages deixou de falhar quando o Pages não está ativado (`c9decb6`) |
+| 03/12 | "Veja oq falta fazer aqui e faça" (com a foto da rubrica do MVP "AI-Powered") | Documentação de IA, guia de implantação, histórico de prompts e prompts que falharam (`cdca4cc`) |
+| 03/12 | "Faça a documentação" e depois "Tire o ai slop da documentação" | `DOCUMENTACAO.md` e a versão enxuta dela (`8c12149`, `b475b0e`) |
+
+O que se vê nessa lista:
+
+- Pedidos de aparência sem um resultado definido ("mais parecido com o vídeo") exigiram duas correções. Os que funcionaram descreviam o resultado: "cara mais seria", "volte as bordas arredondas anteriores".
+- Pedir para assumir um papel ("pense como um agente de cada área", "como se fosse um usuário de cada um dos perfis") levou a uma busca por telas e regras que faltavam. Isso gerou o `ANALISE-POR-PERFIL.md` e a lista de funcionalidades da segunda rodada.
+
+Os prompts que falharam, com o ajuste de cada um, estão em `prompts/FALHAS-DE-PROMPT.md`.
 
 ## 8. Limitações
 
