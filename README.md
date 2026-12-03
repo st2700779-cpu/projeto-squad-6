@@ -4,6 +4,8 @@ Protótipo front-end do Sistema Acadêmico para a Rede Estadual de Ensino de Ser
 
 Todos os dados são **simulados**. O projeto não se conecta a sistemas da SEED.
 
+**Documentação completa do projeto:** [`DOCUMENTACAO.md`](DOCUMENTACAO.md) (também em [PDF](DOCUMENTACAO.pdf)): objetivo, tecnologias, estrutura de pastas, funcionalidades por perfil, arquitetura, dados, regras de negócio, testes, publicação e limitações.
+
 ## Entrega do MVP "AI-Powered" (onde está cada item)
 
 | Item | Onde |
@@ -32,6 +34,7 @@ Todos os dados são **simulados**. O projeto não se conecta a sistemas da SEED.
 | `worker/` | Proxy do assistente (Cloudflare Workers), que guarda a chave da IA |
 | `tools/` | Servidor local, bateria de perguntas do assistente, `gerar-prototipo.mjs` (sincroniza o protótipo em arquivo único), `verificar-contraste.mjs` (confere o contraste dos tokens, inclusive os do `painel.css`) e `testar-painel.mjs` (testes das regras dos painéis) |
 | `wireframes/` | Wireframes e fluxos de todas as telas (110 quadros, inclusive mobile, login centralizado, Configurações, cadastros da rede, prestação de contas, justificativa de falta, registro e plano de aula, transferência de matrícula, senha temporária e fluxos), em HTML comum: abra `wireframes/index.html` com duplo clique, sem servidor e sem internet |
+| `DOCUMENTACAO.md`, `DOCUMENTACAO.pdf` | Documentação consolidada do projeto: visão geral, tecnologias, estrutura, funcionalidades por perfil, arquitetura, dados, regras, testes, publicação e limitações |
 | `CHECKLIST-PROTOTIPACAO.md` | Conferência item a item do checklist de prototipação por perfil: o que já existia, o que foi acrescentado e o que ficou para a fase 2 |
 | `AUDITORIA.md`, `MELHORIAS.md`, `SUGESTOES.md` | Auditoria inicial, resumo das melhorias e ideias que exigiriam funcionalidade nova |
 | `DIAGNOSTICO-UI.md`, `MELHORIAS-UI.md` | Diagnóstico visual e redesenho de interface, com o **guia do design system** (tokens e componentes) |
