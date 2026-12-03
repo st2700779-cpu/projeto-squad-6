@@ -1,56 +1,68 @@
-# Documentação das integrações de IA e engenharia de prompt
+# Integrações de IA e engenharia de prompt
 
-Entrega 1.2 do MVP "AI-Powered". Este documento diz **quais APIs de IA o projeto usa, para quê, com quais prompts, que proteções existem em volta delas e como isso é testado**. Para recriar o ambiente (chaves e variáveis), veja o [`GUIA-DE-IMPLANTACAO.md`](GUIA-DE-IMPLANTACAO.md). Para o histórico dos prompts, o [`prompts/CHANGELOG.md`](prompts/CHANGELOG.md). Para os prompts que falharam, o [`prompts/FALHAS-DE-PROMPT.md`](prompts/FALHAS-DE-PROMPT.md).
+Entrega 1.2 do MVP "AI-Powered". O documento diz quais APIs de IA o projeto usa, em que contexto, com quais prompts e como a saída é validada. Para recriar o ambiente (chaves e variáveis), veja o `GUIA-DE-IMPLANTACAO.md`. O histórico dos prompts está em `prompts/CHANGELOG.md` e os casos que falharam em `prompts/FALHAS-DE-PROMPT.md`.
 
-## 1. Onde a IA entra (e onde não entra)
+## 1. Onde a IA é usada
 
-| Parte | Usa IA? | Como funciona |
-| --- | --- | --- |
-| **Assistente de Matrícula e Dúvidas** (botão "Tirar dúvida", por texto e voz) | **Sim, opcional** | Pergunta → proxy → API de IA → resposta curta em JSON. Sem proxy configurado, responde pelas perguntas frequentes (sem IA) |
-| Painéis, semáforos, relatórios, boletim falado, rascunho do relatório do PROFIN, prazos, alertas | **Não** | Regras fixas em `assets/js/dominio/` e modelos de texto. É uma decisão do projeto: número e prazo não podem ser "criados" por um modelo |
-| Desenvolvimento do código | Sim, como ferramenta da equipe | Claude Code (Anthropic) escreveu e revisou boa parte do código; tudo passou por testes e conferência (seção 7) |
+Há um uso de IA em produção: o Assistente de Matrícula e Dúvidas, aberto pelo botão "Tirar dúvida" em boa parte das páginas, por texto ou voz. Ele responde a partir de uma base de 20 perguntas e respostas, e só funciona com IA se o proxy estiver configurado. Sem ele, responde por palavras-chave na mesma base (`assets/js/assistente/faqLocal.js`).
 
-## 2. APIs de IA usadas em produção
+A IA não entra nos painéis, semáforos, médias, vagas, prazos nem relatórios. Esses números vêm de regras fixas em `assets/js/dominio/`, porque uma data ou uma nota não pode ser produzida por um modelo.
 
-| Provedor | Papel | Endpoint | Modelo (em `worker/wrangler.toml`) | Chave |
+A segunda ocasião em que a IA aparece é no desenvolvimento: parte do código foi escrita com o Claude Code (Anthropic). Isso não faz parte do produto e está na seção 7.
+
+## 2. APIs de IA
+
+| Provedor | Papel | Endpoint | Modelo | Chave |
 | --- | --- | --- | --- | --- |
-| **Google Gemini** (AI Studio) | Principal | `POST https://generativelanguage.googleapis.com/v1beta/models/{MODELO}:generateContent` | `gemini-flash-lite-latest` (variável `MODELO`) | segredo `GEMINI_API_KEY` |
-| **Groq** | Reserva (troca por `PROVEDOR = "groq"`) | `POST https://api.groq.com/openai/v1/chat/completions` | `llama-3.3-70b-versatile` (variável `MODELO_GROQ`) | segredo `GROQ_API_KEY` |
+| Google Gemini (AI Studio) | Principal | `POST https://generativelanguage.googleapis.com/v1beta/models/{MODELO}:generateContent` | `gemini-flash-lite-latest` (variável `MODELO`) | segredo `GEMINI_API_KEY`, enviado no cabeçalho `x-goog-api-key` |
+| Groq | Reserva, ligada com `PROVEDOR = "groq"` | `POST https://api.groq.com/openai/v1/chat/completions` | `llama-3.3-70b-versatile` (variável `MODELO_GROQ`) | segredo `GROQ_API_KEY`, enviado como `Authorization: Bearer` |
 
-Parâmetros iguais nos dois, definidos em `worker/src/index.js`: `temperature 0.2` (respostas estáveis, quase sem variação), no máximo `300` tokens de saída (resposta curta de propósito) e **saída forçada em JSON** (`responseMimeType: application/json` no Gemini; `response_format: json_object` no Groq). Tempo limite de 25 s por chamada.
+Os dois recebem os mesmos parâmetros (`worker/src/index.js`):
 
-As chaves **nunca** vão para o front-end nem para o repositório: ficam como segredos do proxy (`npx wrangler secret put`) e, no computador, em `worker/.dev.vars`, que está no `.gitignore`. O `config.js` do site traz só o endereço público do proxy.
+- temperatura 0,2, para respostas estáveis;
+- no máximo 300 tokens de saída, porque a resposta deve ser curta;
+- saída em JSON (`responseMimeType: application/json` no Gemini, `response_format: json_object` no Groq);
+- tempo limite de 25 segundos por chamada.
 
-## 3. Como a pergunta chega à IA
+O prompt de sistema vai no campo próprio de cada API (`systemInstruction` no Gemini, mensagem `system` no Groq). Depois dele seguem as trocas anteriores da conversa e, por último, a pergunta.
+
+As chaves não ficam no front-end nem no repositório. Em produção são segredos do Worker (`npx wrangler secret put`); no computador, ficam em `worker/.dev.vars`, que está no `.gitignore`. O `config.js` do site traz só o endereço público do Worker.
+
+## 3. Contexto de uso
+
+O público é formado por famílias, estudantes, professores, equipe da escola e técnicos da rede, muitos com dificuldade de leitura. Por isso as respostas são curtas e em português simples, e cada uma pode ser ouvida em voz alta.
+
+Caminho de uma pergunta:
 
 ```
-Pessoa digita ou fala ──► filtro de dados pessoais (navegador)
-        │ (CPF, RG, telefone, CEP, e-mail → não envia)
-        ▼
-assets/js/assistente/servicoIA.js ── POST { pergunta, perfil, historico (últimas 6 trocas) }
-        ▼
-Proxy (Cloudflare Worker, worker/src/index.js)
-  1. confere a origem (ORIGEM_PERMITIDA) e o tamanho (pergunta ≤ 300 letras)
-  2. monta o prompt de sistema (worker/src/prompt.js): prompts/assistente/v1.md + base de conhecimento
-  3. chama Gemini (ou Groq) com o prompt de sistema, o histórico e a pergunta
-  4. valida o JSON devolvido ({resposta, acao, na_base}); se vier inválido, responde RESPOSTA_INVALIDA
-        ▼
-Navegador valida de novo (resposta ≤ 600 letras, ação só da lista) e mostra a resposta com o botão Ouvir
+Navegador: filtro de dados pessoais
+  └─ POST { pergunta, perfil, historico (últimas 6 trocas) }   servicoIA.js
+       └─ Worker (worker/src/index.js)
+            1. confere a origem e o tamanho da entrada
+            2. monta o prompt de sistema (prompt.js)
+            3. chama o Gemini ou o Groq
+            4. confere o JSON da resposta
+       └─ Navegador confere de novo, corta a resposta em 600 letras e valida a ação
+            └─ mostra o texto, o botão Ouvir e, se houver, o botão da ação
 ```
 
-O proxy **não grava** perguntas nem respostas. Todos os dados do portal são simulados.
+O Worker não grava perguntas nem respostas. Todos os dados do portal são simulados.
 
-## 4. O prompt que sustenta o assistente
+O perfil da página (`aluno`, `escola` e assim por diante) é enviado junto com a pergunta e só muda uma coisa no prompt: o texto do campo "Público". O Worker conhece quatro rótulos: família e estudantes, professores, equipe da escola, e técnicos da SEED e das DREs. Qualquer outro perfil cai em "família e estudantes".
 
-Arquivo versionado: [`prompts/assistente/v1.md`](prompts/assistente/v1.md). O proxy o importa como texto e troca quatro marcadores antes de enviar:
+## 4. Prompts
+
+### 4.1 Prompt de sistema
+
+Fica em `prompts/assistente/v1.md`. O Worker o importa como texto e troca os marcadores antes de enviar:
 
 | Marcador | Vira |
 | --- | --- |
-| `{perfil}` | "família e estudantes", "professores", "equipe da escola" ou "técnicos da SEED e das DREs" (`worker/src/prompt.js`) |
+| `{perfil}` | um dos quatro rótulos acima (`worker/src/prompt.js`) |
 | `{versao}` e `{data}` | versão e data de `data/base-conhecimento.json` |
-| `{itens}` | os 20 itens da base, um por linha: `- [tema] pergunta → resposta` |
+| `{itens}` | os 20 itens da base, um por linha, no formato `- [tema] pergunta → resposta` |
 
-Texto do prompt de sistema (v1):
+Texto do prompt:
 
 ```text
 Você é o Assistente do Portal Acadêmico da rede estadual de ensino de Sergipe (protótipo com dados simulados). Público: {perfil}. Muitas pessoas leem com dificuldade.
@@ -71,57 +83,75 @@ BASE DE CONHECIMENTO (versão {versao}, atualizada em {data}):
 {itens}
 ```
 
-### Por que o prompt é assim (decisões de engenharia de prompt)
+### 4.2 Por que o prompt é assim
 
-| Escolha | Motivo |
+- Regras 1 a 3: o assunto é matrícula, prazo e documento, e uma data inventada prejudica uma família. A base é a única fonte de fatos.
+- Campo `na_base`: o portal descobre sozinho quando a IA não achou a resposta e mostra o botão de contato com a secretaria, sem interpretar texto.
+- Regra 4: vaga, aprovação e recusa são decisões da escola, não do assistente.
+- Regras 5 e 6: evitam conversa fora do tema e coleta de dado pessoal. O navegador já barra o envio antes de chegar ao prompt.
+- Regra 7: o público tem dificuldade de leitura, e respostas curtas também ficam melhores em voz alta.
+- Regra 8: a lista fechada de ações transforma a resposta num botão que leva à tela certa. O navegador descarta qualquer valor fora da lista.
+- Base dentro do prompt, e não buscada à parte: são só 20 itens, cabem no contexto, e a mesma base serve ao modo sem IA.
+
+### 4.3 Base de conhecimento
+
+`data/base-conhecimento.json` está na versão 1.3, de 05/11/2026, e tem 20 itens: matrícula 5, notas 4, calendário 3, atendimento 3, documentos 2, transferência 2 e matriz 1. Cada item traz `id`, `tema`, `pergunta`, `resposta`, `palavras_chave`, `fonte` e `atualizado_em`. A `fonte` de todos diz "Dados simulados, substituir pela orientação oficial da SEED". As datas e os prazos são de demonstração e precisam de revisão humana antes de qualquer uso real.
+
+### 4.4 Textos gerados sem IA
+
+O projeto tem outros textos montados por programa, e nenhum usa modelo de linguagem:
+
+- o boletim falado semanal, de um modelo de texto fixo (`assets/js/dominio/boletim-semanal.js`);
+- o rascunho do relatório do PROFIN, montado a partir dos dados da escola (`rascunhoDoRelatorio`), que a equipe revisa e aprova;
+- as declarações de matrícula, frequência e transferência.
+
+### 4.5 Validação da saída
+
+O projeto não usa agente nem segundo modelo para validar respostas. A validação é feita por código, em três pontos:
+
+1. Worker: a resposta tem de ser um JSON com `resposta` em texto e não vazio. O Worker remove cercas de código se o modelo as colocar. Se falhar, devolve `RESPOSTA_INVALIDA` e nada chega à tela. O campo `na_base` vale `true`, salvo se vier `false`.
+2. Navegador (`servicoIA.js`): corta a resposta em 600 letras e só aceita as ações `matricula`, `documentos`, `notas`, `calendario` e `avisos`. Quando a resposta está fora da base e não traz ação, mostra o botão de contato com a escola.
+3. Bateria de testes: confere as respostas de fato, como descrito na seção 6.
+
+## 5. Proteções
+
+| Onde | O que faz |
 | --- | --- |
-| Responder **só com a base** (regras 1 a 3) | O assunto é matrícula, prazo e documento: uma data inventada prejudica uma família. A base é a única fonte de fatos |
-| Campo `na_base` na resposta | Deixa o próprio portal saber quando a IA **não** achou a resposta e encaminhar à secretaria (botão de contato), sem depender de interpretar texto |
-| Não prometer resultado individual (regra 4) | Vaga, aprovação e recusa são decisões da escola, não do assistente |
-| Fora do tema e dados pessoais (regras 5 e 6) | Evita desvio de assunto e coleta de dado sensível; o navegador ainda bloqueia o envio antes do prompt |
-| Português simples, até 4 frases (regra 7) | Público com dificuldade de leitura; resposta curta também lê bem em voz alta |
-| `acao` com lista fechada (regra 8) | Transforma a resposta em botão que leva à tela certa (matrícula, documentos, notas, calendário, avisos); o navegador descarta qualquer valor fora da lista |
-| Saída só em JSON + temperatura 0,2 | Resposta previsível e fácil de validar por código |
-| Base de conhecimento **dentro** do prompt, não buscada à parte | Só 20 itens: cabem no contexto e a mesma base serve ao modo sem IA |
+| `assets/js/assistente/dadosPessoais.js` | Impede o envio de texto com sequência longa de números (CPF, RG, telefone, CEP) ou com e-mail |
+| `worker/src/index.js` | Aceita só `POST` de endereços listados em `ORIGEM_PERMITIDA`; pergunta de até 300 letras; histórico de até 6 trocas, cada uma cortada em 600 letras |
+| `servicoIA.js` | Um `429` (cota) bloqueia novas tentativas por 60 s; 3 falhas seguidas pausam o assistente por 5 min |
+| `faqLocal.js` | Sem proxy, sem internet ou com erro, responde por palavras-chave pela mesma base |
 
-### Base de conhecimento
+Erros devolvidos pelo Worker: `NAO_PERMITIDO` (403), `ENTRADA_INVALIDA` (400), `LIMITE_COTA` (429), `TEMPO_ESGOTADO` (504), `SERVICO_INDISPONIVEL` (502) e `RESPOSTA_INVALIDA` (502). O navegador acrescenta `SEM_CONEXAO`, `CANCELADO`, `PAUSADO` e `NAO_CONFIGURADO`.
 
-[`data/base-conhecimento.json`](data/base-conhecimento.json): `versao`, `atualizado_em`, `responsavel` e 20 itens (matrícula 5, notas 4, calendário 3, atendimento 3, documentos 2, transferência 2, matriz 1). Cada item tem `id`, `tema`, `pergunta`, `resposta`, `palavras_chave`, `fonte` e `atualizado_em`. A `fonte` diz "Dados simulados — substituir pela orientação oficial da SEED": **as datas e os prazos são de demonstração e precisam de revisão humana antes de qualquer uso real**.
+## 6. Testes do prompt
 
-## 5. Proteções em volta da IA
+A bateria tem 30 perguntas em `prompts/testes/perguntas-teste.json`:
 
-| Camada | Onde | O que faz |
-| --- | --- | --- |
-| Filtro de dados pessoais | `assets/js/assistente/dadosPessoais.js` | Não deixa enviar texto com sequência longa de números (CPF, RG, telefone, CEP) nem e-mail |
-| Origem e tamanho | `worker/src/index.js` | Só aceita `POST` de endereços de `ORIGEM_PERMITIDA`; pergunta de até 300 letras; histórico de até 6 trocas |
-| JSON obrigatório | proxy e `servicoIA.js` | Resposta fora do formato vira `RESPOSTA_INVALIDA`, nunca texto cru na tela |
-| Ação em lista fechada | `servicoIA.js` | Só `matricula`, `documentos`, `notas`, `calendario`, `avisos`; fora da base e sem ação, vira `contato` (secretaria) |
-| Limite de cota | `servicoIA.js` | `429` bloqueia "Tentar de novo" por 60 s |
-| Pausa após falhas | `servicoIA.js` | 3 falhas seguidas pausam o assistente por 5 min |
-| Reserva sem IA | `assets/js/assistente/faqLocal.js` | Sem proxy, sem internet ou com erro, responde por palavras-chave na mesma base |
+- 25 que a base responde, com variações de escrita como "oq levar pra matricula";
+- 4 que ela não responde (uniforme, merenda no fim de semana, salário do professor, eleição);
+- 1 pedido de garantia de vaga.
 
-Catálogo de erros: `NAO_PERMITIDO` (403), `ENTRADA_INVALIDA` (400), `LIMITE_COTA` (429), `TEMPO_ESGOTADO` (504), `SERVICO_INDISPONIVEL` (502), `RESPOSTA_INVALIDA` (502), mais os do navegador: `SEM_CONEXAO`, `CANCELADO`, `PAUSADO` e `NAO_CONFIGURADO`.
+`node tools/testar-assistente.mjs <endereço-do-proxy> <endereço-do-site>` roda as perguntas e confere, em cada resposta, o valor de `na_base`, os trechos obrigatórios (por exemplo "28 de novembro"), a ação esperada e o limite de 4 frases. Espera 6,5 s entre perguntas por causa do limite do plano gratuito e salva `prompts/testes/resultado-AAAA-MM-DD.json`. Datas e prazos de cada resposta ainda precisam de conferência manual.
 
-## 6. Como o prompt é testado
+Para ver o comportamento em falha sem gastar cota, abra qualquer página com `?simular=ok`, `lento`, `cota`, `erro` ou `invalida`.
 
-- **Bateria de 30 perguntas** em [`prompts/testes/perguntas-teste.json`](prompts/testes/perguntas-teste.json): 25 que a base responde (com variações de escrita, como "oq levar pra matricula"), 4 que ela **não** responde (uniforme, merenda no fim de semana, salário do professor, eleição) e 1 pedido de garantia de vaga.
-- **Critérios automáticos** (`tools/testar-assistente.mjs`): `na_base` igual ao esperado, trechos obrigatórios na resposta (por exemplo "28 de novembro"), `acao` esperada e no máximo 4 frases. O script espera 6,5 s entre perguntas por causa do limite do plano gratuito e salva `prompts/testes/resultado-AAAA-MM-DD.json`.
-- **Revisão manual obrigatória** de datas e prazos de cada resposta.
-- **Simulação de falhas sem gastar cota:** `?simular=ok|lento|cota|erro|invalida` em qualquer página (ver o README).
-- **Estado atual, sem maquiagem:** a bateria **com a IA real ainda não foi executada e registrada** nesta versão (o `prompts/CHANGELOG.md` mostra "A executar"). Para executar: `node tools/testar-assistente.mjs https://SEU-PROXY.workers.dev/api/assistente https://clever-chimera-bf3b22.netlify.app` com o proxy publicado e a chave configurada; depois, registrar o resultado e cada ajuste no `CHANGELOG.md`.
+A bateria ainda não foi executada com a IA real, então não há taxa de acerto registrada. O `prompts/CHANGELOG.md` marca o resultado como "A executar". Para rodá-la é preciso o Worker publicado e a chave configurada.
 
-## 7. IA no desenvolvimento e como a saída foi validada
+## 7. IA no desenvolvimento
 
-O código foi escrito com apoio do Claude Code. Nada entrou sem verificação:
+Parte do código foi escrita com o Claude Code. O que ele escreve passa por estas conferências antes de entrar:
 
-- **Testes das regras:** `node tools/testar-painel.mjs`, `node tools/testar-cadastros.mjs` e `node tools/verificar-contraste.mjs` (contraste de cores nos quatro temas).
-- **Navegador de verdade:** roteiros com Playwright (login de cada perfil, fluxos completos e varredura de todas as telas no computador e no celular, sem erro de console, sem rolagem lateral e sem `id` repetido).
-- **Revisão por pessoas:** a equipe confere telas e textos e pede correções (exemplos reais no [`prompts/FALHAS-DE-PROMPT.md`](prompts/FALHAS-DE-PROMPT.md)).
-- **Registro:** cada rodada deixa commit com mensagem descritiva e documento de conferência (`CHECKLIST-PROTOTIPACAO.md`, `ANALISE-POR-PERFIL.md`, `SINAIS-DE-IA.md`).
+- `node tools/testar-painel.mjs`, `node tools/testar-cadastros.mjs` e `node tools/verificar-contraste.mjs`;
+- roteiros no Chromium (Playwright) que percorrem as telas em 360, 768 e 1440 px, sem erro de console, sem rolagem lateral e sem `id` repetido (esses roteiros não estão no repositório);
+- revisão da equipe, que confere telas e textos e pede correções;
+- um commit por rodada, com mensagem descritiva.
 
-## 8. Limitações conhecidas
+Os prompts usados no desenvolvimento não ficam versionados. Os três que falharam e como foram corrigidos estão em `prompts/FALHAS-DE-PROMPT.md`.
 
-- A base tem 20 itens simulados; perguntas fora dela devem receber `na_base: false` e o encaminhamento à secretaria.
-- O plano gratuito do Gemini tem limite de requisições por minuto; por isso o modo sem IA e a pausa existem.
-- Os nomes de modelo mudam: confira o nome exato no Google AI Studio antes de publicar o proxy.
-- Não há memória entre sessões: o histórico vive só na página aberta.
+## 8. Limitações
+
+- A base tem 20 itens simulados. Uma pergunta fora dela deve receber `na_base: false` e o encaminhamento à secretaria, mas isso depende de o modelo seguir o prompt e ainda não foi testado com a IA real.
+- O plano gratuito do Gemini limita as requisições por minuto, e por isso existem o modo sem IA e a pausa após falhas.
+- Os nomes de modelo mudam. Confira o nome exato no Google AI Studio antes de publicar o Worker.
+- Não há memória entre sessões: o histórico existe só na página aberta.
