@@ -1,386 +1,291 @@
-# Documentação do projeto: Portal Acadêmico (Squad 6)
+# Portal Acadêmico: documentação do projeto
 
-Documento de referência do projeto. Reúne em um só lugar **o que o sistema é, como é organizado, como funciona por dentro, quais regras aplica, como é testado e publicado e o que ele ainda não faz**. Para detalhes de cada assunto, cada seção aponta o documento específico.
+Protótipo de portal acadêmico para a rede estadual de ensino de Sergipe (SEED/SE e as Diretorias Regionais, as DREs). Junta no mesmo sistema matrícula, diário de classe, notas e frequência, vagas, turmas, atos autorizativos, prestação de contas do PROFIN e um assistente de dúvidas. Serve para testar telas e regras de negócio com dados simulados, não para uso real.
 
-| Se você quer… | Vá para |
-| --- | --- |
-| Rodar o portal e ver as contas de teste | [`README.md`](README.md) |
-| Recriar o ambiente do zero (chaves e variáveis) | [`GUIA-DE-IMPLANTACAO.md`](GUIA-DE-IMPLANTACAO.md) |
-| Entender a IA, os prompts e os testes do assistente | [`DOCUMENTACAO-IA.md`](DOCUMENTACAO-IA.md), [`prompts/CHANGELOG.md`](prompts/CHANGELOG.md), [`prompts/FALHAS-DE-PROMPT.md`](prompts/FALHAS-DE-PROMPT.md) |
-| Ver o design system (cores, tipografia, componentes) | [`MELHORIAS-UI.md`](MELHORIAS-UI.md) |
-| Ver o que cada perfil já tem e o que falta | [`ANALISE-POR-PERFIL.md`](ANALISE-POR-PERFIL.md), [`CHECKLIST-PROTOTIPACAO.md`](CHECKLIST-PROTOTIPACAO.md) |
-| Ver os wireframes e fluxos | [`wireframes/`](wireframes/) (abra `wireframes/index.html`) |
+Três coisas valem para o projeto inteiro:
 
----
+- Todos os dados são fictícios.
+- O login só separa as visões na demonstração; não protege nada (seção 5.5).
+- O que se cadastra pelas telas fica no navegador onde foi feito (seção 5.3).
 
-## 1. Visão geral
+## 1. Perfis e telas
 
-### 1.1 Objetivo
+Os menus abaixo são os de `MENUS`, em `assets/js/app.js`.
 
-Protótipo navegável e funcional de um **portal acadêmico para a rede estadual de ensino de Sergipe** (SEED/SE e as Diretorias Regionais, as DREs). Ele reúne, em uma única base de código, o que hoje costuma estar espalhado: matrícula, diário de classe, notas e frequência, vagas, turmas, atos autorizativos, prestação de contas do PROFIN e atendimento por um assistente.
+| Perfil | Para que serve | Telas |
+| --- | --- | --- |
+| Família (sem login) | Matricular um estudante e acompanhar o pedido | Matrícula, Acompanhar pedido, Escolas com vaga, Ouvir instruções |
+| Aluno | Notas, frequência, horário, rotina, documentos | Início, Notas e faltas, Frequência, Meu horário, Provas e rotina, Quiz, Carteirinha, Vida escolar, Boletim falado, Documentos, Calendário e avisos, Meus dados, Configurações |
+| Responsável | Acompanhar os estudantes e justificar faltas | Início, Notas e faltas, Justificar falta, Calendário e avisos, Matrícula e documentos, Configurações |
+| Professor | Diário, notas, registro e plano de aula | Minhas turmas, Diário de classe, Notas, Registro de aula, Plano de aula, Mapa de calor, Meu horário, Materiais e planos, Comunicados, Avisos, Configurações |
+| Coordenação pedagógica | Desempenho das turmas e horários | Turmas e desempenho, Comparar turmas, Registros de aula, Reunião pedagógica, Horários, Configurações |
+| Direção | Estrutura da escola, turmas, vagas, financeiro | Visão da escola, Estrutura da escola, Turmas, Vagas, Mapa de calor, Tela de reunião, Comunicados, Financeiro (PROFIN), Prestação de contas, Atos autorizativos, Configurações |
+| Secretaria | Matrículas e vida escolar dos estudantes | Início, Solicitações, Justificativas, Matrículas, Estudantes, Transferências, Enturmação, Alocação, Professores, Acessos e senhas, Equivalências, Avisos, Configurações |
+| Rede (SEED e DRE) | Cadastros da rede, atos e vagas | Atos autorizativos, Escolas, Cadastros, Cursos, Mapa de vagas, Professores, Matrizes e carga horária, Equipe do PROFIN, Acessos e senhas, Configurações |
+| PROFIN | Análise financeira das escolas | Painel por escola, Ficha da escola, Análise das declarações, Relatório consolidado, Equipe do PROFIN, Configurações |
 
-O projeto existe para **validar a experiência e as regras de negócio com dados simulados**, antes de qualquer sistema definitivo. Por isso:
+Além das telas de cada perfil, o portal tem:
 
-- **Todos os dados são fictícios** (escolas, pessoas, CPFs, notas).
-- **Não há servidor de contas**: o login separa as visões na demonstração, mas não protege nada (seção 5.5).
-- Cada alteração feita pelas telas vale **só no navegador** em que foi feita (seção 5.3).
+- Configurações (`configuracoes.html`): aparência, tamanho da fonte, troca de senha e restauração dos dados de demonstração.
+- Tema escuro, alto contraste e fonte maior, no cabeçalho. São quatro temas, e `tools/verificar-contraste.mjs` confere o contraste de cada um.
+- Botão "Como usar": guia de 4 a 6 passos por perfil, com leitura em voz alta.
+- Assistente de dúvidas, por texto e voz (seção 7).
+- Declaração de matrícula, frequência ou transferência com código SHA-256 e QR Code. A página pública `verificar.html` recalcula o código a partir de `data/`.
+- Carteirinha digital com QR Code, que abre sem internet.
+- Diário do professor com fila offline: sem conexão, os registros ficam no IndexedDB e sincronizam depois.
+- Mapas de escolas por distância (família) e de demanda e oferta de vagas por bairro (rede).
+- Modo balcão: o mesmo formulário de matrícula da família, em layout ampliado, para atendimento presencial.
+- Continuar a matrícula em outro aparelho: o rascunho vai no fragmento `#` do endereço, com link e QR Code.
+- Histórico de ações: confirmações, recusas, aprovações, enturmações, alocações, chamadas e declarações guardam quem fez e quando.
 
-### 1.2 Para quem é (os oito perfis + família)
+### 1.1 Fluxos
 
-| Perfil | Quem é | Página inicial | Telas |
-| --- | --- | --- | --- |
-| **Família** (sem login) | Quem vai matricular um estudante ou acompanhar um pedido | `familia/matricula.html` | 4 |
-| **Aluno** | Estudante, com visual que muda por faixa etária (anos iniciais, finais, ensino médio) | `aluno/index.html` | 13 |
-| **Responsável** | Mãe, pai ou responsável legal de um ou mais estudantes | `responsavel/index.html` | 6 |
-| **Professor** | Diário, notas, plano e registro de aula | `professor/index.html` | 11 |
-| **Coordenação pedagógica** | Desempenho das turmas, horários, registros de aula | `coordenador/index.html` | 6 |
-| **Direção** | Estrutura da escola, turmas, vagas, financeiro | `diretor/index.html` | 11 |
-| **Secretaria** | Matrículas, justificativas, transferências, enturmação, alocação | `escola/index.html` | 13 |
-| **Rede (SEED e DRE)** | Atos autorizativos, escolas, cadastros, cursos, mapa de vagas | `rede/atos.html` | 10 |
-| **PROFIN** | Análise financeira das escolas e prestação de contas | `profin/index.html` | 6 |
+Matrícula. A família escolhe uma escola com vaga e ato autorizativo vigente, preenche o formulário e recebe um protocolo no formato `MAT-AAAA-NNNN`. O pedido fica como "Aguardando confirmação" na secretaria, que confirma ou recusa. Depois de confirmada, a matrícula segue para a enturmação, em turma aprovada da mesma série.
 
-### 1.3 Princípios de projeto
+Justificativa de falta. O responsável envia a justificativa (do anexo, só nome e tamanho ficam registrados). A secretaria aceita ou recusa; a recusa exige um parecer de pelo menos 5 letras. Aceita, a falta fica abonada na chamada.
 
-1. **Sem build, sem dependência obrigatória.** HTML, CSS e JavaScript puros (módulos ES). Abre em qualquer servidor estático.
-2. **Regras fora das telas.** Toda regra de negócio é função pura em `assets/js/dominio/`, testada em Node sem navegador (seção 9).
-3. **Número e prazo não são "criados" por IA.** Semáforos, médias, vagas, prazos e relatórios usam regras fixas e modelos de texto. A IA só aparece no assistente de dúvidas, e é opcional (seção 7).
-4. **Acessibilidade e leitura simples.** Português claro, voz em vários pontos (boletim falado, guia por voz, tour, assistente), modo escuro, alto contraste e fonte maior. Cor nunca é o único sinal: o semáforo sempre vem com **cor, símbolo e palavra**.
-5. **Mobile primeiro.** O layout foi pensado para celular; no computador o menu vira barra lateral.
-6. **Funciona sem internet onde importa.** Parte do aluno e do professor abre offline (PWA); o diário do professor tem fila de sincronização.
+Transferência e cancelamento. Na transferência, o estudante sai da escola de origem na hora e a vaga é liberada. Um pedido do tipo "Transferência" vai para a escola de destino, que confirma ou recusa. Enquanto o destino não confirma, a origem pode desfazer. O cancelamento também libera a vaga, exige um motivo da lista e pode ser desfeito.
 
----
+Registro de aula. O professor registra a aula e a chamada. A coordenação vê há quanto tempo cada turma está sem registro: verde até 7 dias, amarelo de 8 a 14, vermelho acima disso ou sem nenhum registro.
+
+Prestação de contas. A direção declara os gastos de uma categoria de recurso. O PROFIN analisa item a item e devolve como aprovada, aprovada com ressalvas (itens glosados) ou devolvida para correção. Se devolvida, a escola corrige e reenvia.
 
 ## 2. Tecnologias
 
-| Camada | O que é usado | Observação |
-| --- | --- | --- |
-| Linguagem | HTML5, CSS3, JavaScript (módulos ES, sem transpilação) | Sem framework, sem bundler |
-| Layout | Grade do Bootstrap (via CDN) + CSS próprio | O visual vem dos tokens de `assets/css/tema.css` |
-| Mapa | Leaflet + tiles do OpenStreetMap (CDN) | Sem internet, lista e tabela substituem o mapa |
-| QR Code | `qrcodejs` (guardado em cache na primeira visita) | Em `assets/js/qr.js` |
-| Voz | `speechSynthesis` do navegador | Sem reconhecimento de fala |
-| Armazenamento local | `localStorage`, `sessionStorage`, IndexedDB | Ver seção 5 |
-| Offline | Service Worker (`sw.js`) + manifesto PWA | `sw.js` é gerado por `tools/gerar-sw.mjs` |
-| Dados | Arquivos JSON em `data/` | Base simulada; 50+ conjuntos |
-| Servidor local (opcional) | `tools/servidor.ps1` (PowerShell) ou `python3 -m http.server` | Com o PowerShell há uma API de gravação em disco |
-| Assistente de IA (opcional) | Cloudflare Worker (`worker/`) → Google Gemini (principal) ou Groq (reserva) | A chave fica só no Worker |
-| Testes | Node 22+ (`node tools/*.mjs`) e roteiros Playwright (fora do repositório) | Sem instalar pacotes |
-| Publicação | Netlify (`netlify.toml`), GitHub Pages (`.github/workflows/pages.yml`), GitLab Pages (`.gitlab-ci.yml`) | Todos publicam a raiz, sem comando de build |
-
----
+- HTML, CSS e JavaScript puros, com módulos ES. Sem framework, sem bundler e sem etapa de build.
+- Grade do Bootstrap por CDN, mais CSS próprio. As cores e medidas vêm dos tokens de `assets/css/tema.css`.
+- Mapas com Leaflet e tiles do OpenStreetMap, por CDN. Sem internet, uma lista e uma tabela ocupam o lugar do mapa.
+- QR Code com `qrcodejs` (`assets/js/qr.js`), guardado em cache na primeira visita.
+- Voz com `speechSynthesis`, do navegador. Não há reconhecimento de fala.
+- Armazenamento no navegador: `localStorage`, `sessionStorage` e IndexedDB.
+- PWA: manifesto e Service Worker (`sw.js`), que `tools/gerar-sw.mjs` gera.
+- Dados em arquivos JSON na pasta `data/`.
+- Servidor local opcional: `tools/servidor.ps1` (PowerShell, com API que grava em disco) ou `python3 -m http.server`.
+- Assistente de IA opcional: um Cloudflare Worker (`worker/`) que chama o Google Gemini (principal) ou o Groq (reserva). A chave fica só no Worker.
+- Testes em Node 22 ou mais novo (`node tools/*.mjs`), sem instalar pacotes.
+- Publicação: Netlify (`netlify.toml`), GitHub Pages (`.github/workflows/pages.yml`) e GitLab Pages (`.gitlab-ci.yml`). Os três publicam a raiz do repositório.
 
 ## 3. Estrutura de pastas
 
 ```
 projeto-squad-6/
-├── index.html · login.html · configuracoes.html · verificar.html · 404.html
-├── config.js · manifest.json · sw.js · netlify.toml
-├── sistema-academico-seed-prototipo.html   protótipo em arquivo único (duplo clique)
+├── index.html, login.html, configuracoes.html, verificar.html, 404.html
+├── config.js, manifest.json, sw.js, netlify.toml
+├── sistema-academico-seed-prototipo.html   protótipo em arquivo único
 ├── aluno/ responsavel/ professor/ coordenador/ diretor/ escola/ rede/ profin/ familia/
 ├── assets/
-│   ├── css/    tema · componentes · layout · painel · acesso · assistente · balcao · documento · mapa · matricula-seduc · tour
+│   ├── css/    tema, componentes, layout, painel, acesso, assistente, balcao, documento, mapa, matricula-seduc, tour
 │   ├── img/    ícones do PWA e imagens
 │   └── js/
-│       ├── (núcleo)      app · auth · dados · estado · regras · ui · acessibilidade · tema-inicial · tour · offline · idb · arquivos · qr · dre · solicitacoes · painel-dados · prestacao-dados · avisos-dados · movimentacoes-dados
-│       ├── dominio/      regras de negócio (34 módulos, funções puras)
-│       ├── componentes/  peças de tela reutilizáveis (14)
+│       ├── (raiz)        app, auth, dados, estado, regras, ui, acessibilidade, tour, offline, idb, arquivos, qr e outros
+│       ├── dominio/      regras de negócio (34 módulos)
+│       ├── componentes/  peças de tela reutilizadas (14)
 │       ├── paginas/      um módulo por página (73)
-│       ├── assistente/   chat, serviço de IA, FAQ local, voz, filtro de dados pessoais, mensagens
-│       ├── matricula/    formulário único de matrícula e rascunho por link
-│       └── mapa/         mapa de escolas e de vagas
-├── data/          dados simulados (JSON) e base de conhecimento do assistente
-├── prompts/       prompt do assistente, histórico de versões, bateria de testes, prompts que falharam
+│       ├── assistente/   chat, chamada à IA, perguntas frequentes, voz, filtro de dados pessoais
+│       ├── matricula/    formulário de matrícula e rascunho por link
+│       └── mapa/         mapas de escolas e de vagas
+├── data/          dados simulados e base de conhecimento do assistente
+├── prompts/       prompt do assistente, histórico de versões, testes e falhas
 ├── worker/        proxy do assistente (Cloudflare Worker)
 ├── tools/         testes, geradores e servidor local
 ├── wireframes/    110 quadros e fluxos em HTML
-├── .github/workflows/pages.yml · .gitlab-ci.yml
-└── *.md           documentação (seção 11)
+└── .github/workflows/pages.yml, .gitlab-ci.yml
 ```
 
-Cada pasta de perfil contém só HTML fino: o `<main>` vazio, o menu e um `<script type="module">` que importa a página correspondente em `assets/js/paginas/`. A lógica nunca fica no HTML.
+Os HTML de cada perfil são finos: um `<main>` vazio, o menu e um `<script type="module">` que importa o módulo da página em `assets/js/paginas/`. A lógica fica nesses módulos e em `dominio/`.
 
----
+## 4. Como o código se organiza
 
-## 4. Funcionalidades por perfil
+```
+HTML da página
+  └─ assets/js/paginas/*.js    monta a tela e trata os eventos
+       ├─ componentes/*.js     peças de tela reutilizadas
+       ├─ dominio/*.js         regras de negócio, funções puras
+       └─ dados.js             carregar, conjunto, salvar, registrarAcao
+            ├─ data/*.json              base, só leitura
+            ├─ localStorage (estado.js) alterações, sem API
+            ├─ API local (servidor.ps1) alterações em disco
+            └─ IndexedDB (arquivos.js)  PDFs de atos
+```
 
-Os menus abaixo são os reais (definidos em `MENUS` de `assets/js/app.js`).
+As funções de `dominio/` não conhecem o DOM nem o `fetch`. Recebem listas e devolvem resultados, e por isso os testes rodam em Node, sem navegador.
 
-| Perfil | Telas do menu |
+Cada página chama `iniciar()`, de `app.js`. Ela confere o login, monta cabeçalho, menu e breadcrumb, aplica tema e tamanho de fonte, define a data de referência, liga o botão "Como usar" e o assistente (nas páginas que o pedem) e registra o service worker (só em `https` ou `localhost`). A sessão termina depois de 30 minutos sem uso.
+
+## 5. Funcionamento interno
+
+### 5.1 Camada de dados
+
+`assets/js/dados.js` é a única porta de acesso aos dados.
+
+| Função | O que faz |
 | --- | --- |
-| **Família** | Matrícula · Acompanhar pedido · Escolas com vaga (mapa) · Ouvir instruções (guia por voz) |
-| **Aluno** | Início · Notas e faltas · Frequência · Meu horário · Provas e rotina · Quiz · Carteirinha · Vida escolar (linha do tempo) · Boletim falado · Documentos · Calendário e avisos · Meus dados · Configurações |
-| **Responsável** | Início · Notas e faltas · Justificar falta · Calendário e avisos · Matrícula e documentos · Configurações |
-| **Professor** | Minhas turmas · Diário de classe · Notas · Registro de aula · Plano de aula · Mapa de calor · Meu horário · Materiais e planos · Comunicados · Avisos · Configurações |
-| **Coordenação** | Turmas e desempenho · Comparar turmas · Registros de aula · Reunião pedagógica · Horários · Configurações |
-| **Direção** | Visão da escola · Estrutura da escola · Turmas · Vagas · Mapa de calor · Tela de reunião · Comunicados · Financeiro (PROFIN) · Prestação de contas · Atos autorizativos · Configurações |
-| **Secretaria** | Início · Solicitações · Justificativas · Matrículas · Estudantes · Transferências · Enturmação · Alocação · Professores · Acessos e senhas · Equivalências · Avisos · Configurações |
-| **Rede** | Atos autorizativos · Escolas · Cadastros · Cursos · Mapa de vagas · Professores · Matrizes e carga horária · Equipe do PROFIN · Acessos e senhas · Configurações |
-| **PROFIN** | Painel por escola · Ficha da escola · Análise das declarações · Relatório consolidado · Equipe do PROFIN · Configurações |
+| `carregar(nome)` | Lê `data/{nome}.json` (ou a API) e soma o que foi cadastrado, quando há um conjunto de "novos" para aquela base |
+| `conjunto(nome)` | Lê um conjunto alterável do `localStorage` ou da API; na primeira leitura, usa o arquivo de `data/` |
+| `salvar(nome, valor)` | Grava um conjunto alterável, na API se houver, senão no `localStorage` |
+| `registrarAcao(quem, acao, alvo)`, `ultimaAcao(alvo)` | Gravam e leem o histórico de ações |
+| `novoProtocolo(prefixo)` | Gera o próximo protocolo (`MAT-2026-0006`), pela API ou por um contador local |
+| `diarioParaLeitura({soAtivos})` | Devolve o diário cruzado com os estudantes ativos; é o que o boletim da família lê |
+| `escolherEstudante(id)` | Dispara o evento `estudante-escolhido` quando aluno ou responsável troca de estudante |
+| `reiniciarDados()` | Apaga alterações, `dados-salvos/` e PDFs (o botão "Restaurar dados de demonstração") |
 
-### 4.1 Funcionalidades transversais
+### 5.2 API local
 
-| Funcionalidade | Onde | O que faz |
-| --- | --- | --- |
-| Login por perfil e proteção de rotas | `login.html`, `assets/js/auth.js` | Redireciona ao login certo; mostrar senha, aviso de Caps Lock, erros específicos |
-| Configurações | `configuracoes.html` | Aparência, fonte, conta, **alterar senha**, restaurar a demonstração |
-| Senha temporária | `escola/acessos.html`, `rede/acessos.html` | A secretaria ou a rede gera uma senha provisória; quem entra com ela só consegue usar Configurações até definir a nova |
-| Guia de primeiro acesso | botão "Como usar" | 4 a 6 passos por visão, com leitura em voz alta |
-| Modo escuro, alto contraste e fonte maior | cabeçalho | Quatro temas; contraste conferido por script |
-| Assistente de dúvidas | botão "Tirar dúvida" | Texto e voz; IA opcional, com reserva por perguntas frequentes |
-| Avisos lidos e não lidos | `componentes/avisos.js` | Marcação por usuário do login, guardada no aparelho |
-| Declaração e verificação | `aluno/declaracao.html`, `verificar.html` | Código SHA-256 + QR; a página pública recalcula o código a partir de `data/` |
-| Carteirinha digital (PWA) | `aluno/carteirinha.html` | QR, faixa com data e hora, abre sem internet |
-| Diário offline | `professor/diario.html` | Fila em IndexedDB, sincronização com conflito resolvido pelo registro mais recente |
-| Mapas | `familia/mapa.html`, `rede/mapa.html` | Escolas por distância; demanda × oferta por bairro |
-| Modo balcão | Secretaria › Matrículas | Mesmo formulário da família, em layout ampliado |
-| Continuar em outro aparelho | qualquer passo da matrícula | Link e QR com o rascunho no fragmento `#` do endereço |
-| Histórico de ações | todas as ações sensíveis | Quem fez e quando (`registrarAcao`) |
-
-### 4.2 Fluxos principais
-
-| Fluxo | Quem faz | Passo a passo |
-| --- | --- | --- |
-| **Matrícula** | Família → Secretaria | A família escolhe uma escola **com vaga e ato vigente**, preenche o formulário e recebe um protocolo (`MAT-AAAA-NNNN`) → a secretaria analisa em Solicitações → confirma, recusa ou pede ajuste → o estudante é enturmado em uma turma da mesma série |
-| **Justificativa de falta** | Responsável → Secretaria | O responsável anexa o motivo (só nome e tamanho do arquivo ficam registrados) → a secretaria aprova ou recusa → a falta fica **abonada** na chamada, com a data |
-| **Transferência e cancelamento** | Secretaria | A escola inicia o pedido → a secretaria de destino aceita → o estudante segue na mesma série. O cancelamento libera a vaga |
-| **Plano e registro de aula** | Professor → Coordenação | O professor registra a aula (e, com ela, a chamada) e monta o plano com habilidades da BNCC → a coordenação vê os registros; um alerta aparece quando falta registro |
-| **Alocação** | Secretaria | Escolhe o professor de cada disciplina de cada turma; a grade de horário muda junto; bloqueia professor não habilitado ou acima da carga |
-| **Ato autorizativo** | Rede | Cadastra o ato (com PDF); alerta a 120 dias do vencimento com botão de renovar; o ato anterior vai para o histórico |
-| **Prestação de contas** | Direção → PROFIN | A direção declara gastos por categoria → o PROFIN analisa e devolve (aprova ou pede correção) → a situação da escola é o pior caso entre as categorias |
-
----
-
-## 5. Arquitetura e funcionamento interno
-
-### 5.1 Visão em camadas
-
-```
- Página (HTML fino)
-      │  import
-      ▼
- assets/js/paginas/*.js ── monta a tela, trata eventos
-      │ usa                         │ usa
-      ▼                             ▼
- componentes/*.js            dominio/*.js  ← regras puras, testadas em Node
-      │                             ▲
-      ▼                             │ recebem dados prontos
- dados.js  ◄── carregar / conjunto / salvar / registrarAcao
-      │
-      ├─ data/*.json                    (base, somente leitura)
-      ├─ localStorage (estado.js)       (alterações, sem API)
-      ├─ API local (tools/servidor.ps1) (alterações em disco, com iniciar.bat)
-      └─ IndexedDB (arquivos.js)        (PDFs de atos)
-```
-
-- **Páginas** só orquestram. **Regras** não conhecem o DOM nem o `fetch`: recebem listas e devolvem resultados, o que permite testá-las em Node.
-- Cada página chama `iniciar()` de `app.js`, que confere o login, monta cabeçalho, menu (a partir de `MENUS`) e breadcrumb, aplica tema, escala de fonte, níveis e vínculos, define a data de referência, liga o botão "Como usar" e o assistente (nas páginas que o pedem), registra o service worker (em `https` ou `localhost`) e encerra a sessão após **30 minutos sem uso**.
-
-### 5.2 Camada de dados (`assets/js/dados.js`)
-
-| Função | Para quê |
-| --- | --- |
-| `carregar(nome)` | Lê `data/{nome}.json` (ou a API) e junta com o que foi cadastrado, quando existe conjunto de "novos" para a base |
-| `conjunto(nome)` | Lê um conjunto alterável: do `localStorage`/API; na primeira vez, do arquivo de `data/` |
-| `salvar(nome, valor)` | Grava um conjunto alterável (API se houver; senão `localStorage`) |
-| `registrarAcao(quem, acao, alvo)` / `ultimaAcao(alvo)` | Histórico de quem fez o quê e quando |
-| `novoProtocolo(prefixo)` | Próximo número (`MAT-2026-0006`…), pela API ou por contador local |
-| `diarioParaLeitura({soAtivos})` | Diário já cruzado com estudantes ativos; alimenta o boletim da família |
-| `escolherEstudante(id)` | Dispara o evento `estudante-escolhido` (o aluno ou o responsável troca de estudante) |
-| `reiniciarDados()` | Apaga alterações, `dados-salvos/` e PDFs ("Restaurar dados de demonstração") |
+A API de `tools/servidor.ps1` tem cinco rotas: `GET /api/saude`, `GET /api/{nome}`, `PUT /api/{nome}`, `POST /api/protocolo/MAT` e `DELETE /api/dados`. O `PUT` só aceita os conjuntos da lista `$ALTERAVEIS` do próprio script.
 
 ### 5.3 Como o cadastro é salvo
 
-1. Os arquivos de `data/` são a **base** e nunca são alterados pelas telas.
-2. O que alguém cadastra ou muda fica em um **conjunto alterável** (`escolas-novas`, `atos-novos`, `professores-novos`, `matriculas`, `turmas`, `salas`, `cursos`, `lista-espera`…).
-3. Ao ler, `mesclar` soma base + novos: registro com o mesmo `id` **substitui** o da base (é assim que a edição funciona); registro novo entra no fim.
-4. Sem a API (Live Server, GitHub/GitLab/Netlify), os conjuntos ficam no `localStorage`, chave `portal-academico-squad6-v1`. Com `iniciar.bat`, vão para `dados-salvos/*.json` pela API do `tools/servidor.ps1`, que só aceita gravar nos conjuntos da lista `$ALTERAVEIS`.
-5. PDFs de ato ficam no IndexedDB (até 5 MB); o ato guarda só `{id, nome, tamanho}`.
+1. Os arquivos de `data/` são a base. As telas nunca os alteram.
+2. O que alguém cadastra ou muda vai para um conjunto alterável (`escolas-novas`, `atos-novos`, `professores-novos`, `matriculas`, `turmas`, `salas`, `cursos`, `lista-espera` e outros).
+3. Ao ler, `mesclar` soma a base e os novos. Um registro com o mesmo `id` substitui o da base (é assim que a edição funciona) e um registro novo entra no fim.
+4. Sem a API (Live Server, GitHub Pages, Netlify), os conjuntos ficam no `localStorage`, na chave `portal-academico-squad6-v1`. Com o `iniciar.bat`, ficam em `dados-salvos/*.json`.
+5. O PDF de um ato fica no IndexedDB (até 5 MB). O ato guarda só `{id, nome, tamanho}`.
 
-**Consequência:** cada navegador tem a sua versão das alterações. Para todos verem o mesmo, seria preciso servidor e banco de dados.
+Por isso cada navegador tem a sua própria versão das alterações. Para todos verem os mesmos dados seria preciso um servidor com banco de dados.
 
-API local (`tools/servidor.ps1`): `GET /api/saude`, `GET /api/{nome}`, `PUT /api/{nome}` (só conjuntos alteráveis), `POST /api/protocolo/MAT`, `DELETE /api/dados`.
+### 5.4 Módulos de domínio
 
-### 5.4 Módulos de domínio (`assets/js/dominio/`)
+Ficam em `assets/js/dominio/`. `assets/js/regras.js` reexporta os principais.
 
-Funções puras, uma responsabilidade por arquivo:
+| Área | Módulos |
+| --- | --- |
+| Matrícula e vagas | `matricula`, `matricula-online`, `portal-matricula`, `vagas`, `demanda`, `movimentacao` |
+| Estrutura e turmas | `estrutura`, `turmas`, `niveis`, `vinculos`, `cadastros` |
+| Professores e horários | `alocacao`, `habilitacao`, `horario` |
+| Notas e frequência | `notas`, `diario-bimestral`, `boletim-semanal`, `sincronizacao` |
+| Vida escolar | `vida-escolar`, `plano-aula`, `avisos`, `trajetoria`, `equivalencias` |
+| Painéis | `painel`, `hoje`, `impacto-atos` |
+| Financeiro | `profin`, `prestacao`, `ficha-profin`, `notas-profin` |
+| Senhas e documentos | `senha`, `codigos`, `verificacao` |
+| Apoio | `texto` (compara nomes sem acento e sem diferença de maiúsculas) |
 
-| Área | Módulos | Responsabilidade |
-| --- | --- | --- |
-| **Matrícula e vagas** | `matricula`, `matricula-online`, `portal-matricula`, `vagas`, `demanda`, `movimentacao` | Séries, atos vigentes, formulário e validações (CPF, protocolo), vagas calculadas, procura por bairro, transferência e cancelamento |
-| **Estrutura e turmas** | `estrutura`, `turmas`, `niveis`, `vinculos`, `cadastros` | Turnos, salas, séries oferecidas, turma com sala livre, níveis e tipos de vínculo, cadastros da rede |
-| **Pessoas e carga** | `alocacao`, `habilitacao`, `horario` | Professor × disciplina × turma, habilitação por concurso/formação, carga semanal, grade sem choque |
-| **Notas e frequência** | `notas`, `diario-bimestral`, `boletim-semanal`, `sincronizacao` | Média, situação, frequência, nota por bimestre (prova 60% + atividade 30% + presença 10%), boletim falado, fila offline |
-| **Vida escolar** | `vida-escolar`, `plano-aula`, `avisos`, `trajetoria`, `equivalencias` | Registro de aula, justificativa e abono, plano com BNCC, avisos lidos, linha do tempo, equivalência de histórico |
-| **Painéis** | `painel`, `hoje`, `impacto-atos` | Semáforo, margem de faltas, nota necessária, prazos, agenda, data de referência, prioridade de atos |
-| **Financeiro** | `profin`, `prestacao`, `ficha-profin`, `notas-profin` | Prestação por categoria, declaração de gastos, ficha da escola, anotações |
-| **Segurança e documentos** | `senha`, `codigos`, `verificacao` | Regras de senha, os dois códigos do estudante (aluno × matrícula), código SHA-256 de verificação |
-| **Apoio** | `texto` | Texto sem acento e caixa, para comparar nomes |
+### 5.5 Login e sessão
 
-`assets/js/regras.js` reexporta os módulos principais para quem prefere um único ponto de entrada.
+- As contas ficam em `data/usuarios.json`, com senha em texto simples. Todas são fictícias.
+- A conferência é feita no navegador e a sessão fica em `sessionStorage`.
+- Quem troca a senha grava um resumo SHA-256 no `localStorage` (`portal-senhas`), válido só naquele aparelho.
+- Uma senha temporária (gerada pela secretaria ou pela rede) marca a sessão com `trocarSenha`. Até definir uma senha nova, a pessoa só consegue abrir Configurações.
+- Contas da rede ligadas a uma DRE veem e alteram só as escolas da sua regional. A regra é aplicada nas telas.
+- Num sistema real, login, hash de senha, prazo de sessão e filtro por DRE ficariam no servidor.
 
-### 5.5 Autenticação e sessão (somente protótipo)
+### 5.6 Funcionamento offline
 
-- Contas em `data/usuarios.json`, com senha em texto simples e todas fictícias.
-- A conferência acontece no navegador; a sessão fica em `sessionStorage` (`{perfil, login, nome, papel, refId, escolaId, dre, trocarSenha}`).
-- **Troca de senha:** guarda o resumo SHA-256 em `localStorage` (`portal-senhas`), só no aparelho. **Senha temporária:** guardada como `{h, t:true}`; a sessão recebe `trocarSenha` e `app.js` redireciona para `configuracoes.html?trocar=1` até a pessoa definir a nova.
-- **Escopo por DRE:** contas da rede com `dre` veem e alteram só as escolas da sua regional (regra aplicada nas telas).
-- Em produção, login, hash, sessão com prazo e filtro por DRE ficam no servidor.
+O `sw.js` guarda em cache as páginas do aluno e do professor, o CSS, as imagens, os JSON e os módulos que não são de outros perfis. A versão do cache é um resumo SHA-256 dos arquivos. Depois de acrescentar uma tela que precisa abrir offline, rode `node tools/gerar-sw.mjs`.
 
-### 5.6 PWA e funcionamento offline
+A fila do diário usa IndexedDB (`idb.js`, `offline.js`, `sincronizacao.js`). Quando a conexão volta, ela sincroniza, e em caso de conflito vale o registro mais recente. O mapa, o QR Code e as fontes externas só abrem sem internet se a pessoa já os tinha visitado antes.
 
-- `sw.js` guarda em cache o núcleo (aluno, professor, CSS, imagens, JSON, módulos que não são de outros perfis). A versão do cache é um resumo SHA-256 dos arquivos: **depois de acrescentar telas que precisam abrir offline, rode `node tools/gerar-sw.mjs`**.
-- O diário do professor usa uma fila em IndexedDB (`idb.js`, `offline.js`, `sincronizacao.js`). Ao voltar a conexão, sincroniza; em conflito, vale o registro mais recente.
-- QR, mapa e fontes externas dependem de visita anterior com internet.
+### 5.7 Visual
 
-### 5.7 Design system
+Os tokens (cores, espaçamentos, raios e tipografia dos quatro temas) estão em `assets/css/tema.css`. Os componentes ficam em `componentes.css` e `painel.css`. Os formulários usam `.campo`, `.entrada` e `.erro`; `campo({prefixo})` evita `id` repetido quando a mesma página tem um formulário de criar e outro de editar. O guia completo está em `MELHORIAS-UI.md`.
 
-Tokens em `assets/css/tema.css` (cores, espaçamentos, raios, tipografia, quatro temas). Componentes em `componentes.css` e `painel.css` (semáforo, anel de frequência, mapa de calor, barras, agenda, quiz). Formulários usam `.campo/.entrada/.erro`, e `campo({prefixo})` evita IDs repetidos quando a mesma página tem formulário de criar e de editar. Guia completo em [`MELHORIAS-UI.md`](MELHORIAS-UI.md). O contraste dos tokens é conferido em todos os temas por `tools/verificar-contraste.mjs`.
+## 6. Arquivos de dados
 
----
-
-## 6. Dados
-
-### 6.1 Arquivos em `data/`
+`data/` tem 61 arquivos JSON.
 
 | Grupo | Arquivos |
 | --- | --- |
-| **Rede e escolas** | `escolas`, `escolas-novas`, `dres`, `localidades`, `atos`, `atos-novos`, `cursos`, `niveis`, `matrizes`, `carga-horaria`, `componentes-etapa`, `censo-escolar` |
-| **Pessoas** | `usuarios`, `estudantes`, `professores`, `professores-novos`, `professor`, `vinculos`, `rh-servidores`, `equipe-profin` |
-| **Matrícula e vagas** | `matriculas`, `matricula-online`, `solicitacoes`, `vagas`, `lista-espera`, `demanda`, `renovacoes`, `movimentacoes`, `equivalencias` |
-| **Turmas e aulas** | `turmas`, `turmas-rede`, `turmas-rede-novas`, `salas`, `enturmacao`, `alocacoes`, `horarios`, `agenda`, `calendario`, `letivo` |
-| **Diário e desempenho** | `chamadas`, `diario-meta`, `desempenho`, `atencao-turmas`, `registros-aula`, `planos-aula`, `justificativas`, `historico`, `historicos`, `trajetorias` |
-| **Comunicação** | `avisos`, `avisos-lidos`, `comunicados`, `materiais`, `quiz` |
-| **Financeiro** | `profin`, `profin-notas`, `declaracoes-gastos`, `repasses-lancados` |
-| **Assistente e guias** | `base-conhecimento`, `arvore-voz`, `tour` |
+| Rede e escolas | `escolas`, `escolas-novas`, `dres`, `localidades`, `atos`, `atos-novos`, `cursos`, `niveis`, `matrizes`, `carga-horaria`, `componentes-etapa`, `censo-escolar` |
+| Pessoas | `usuarios`, `estudantes`, `professores`, `professores-novos`, `professor`, `vinculos`, `rh-servidores`, `equipe-profin` |
+| Matrícula e vagas | `matriculas`, `matricula-online`, `solicitacoes`, `vagas`, `lista-espera`, `demanda`, `renovacoes`, `movimentacoes`, `equivalencias` |
+| Turmas e aulas | `turmas`, `turmas-rede`, `turmas-rede-novas`, `salas`, `enturmacao`, `alocacoes`, `horarios`, `agenda`, `calendario`, `letivo` |
+| Diário e desempenho | `chamadas`, `diario-meta`, `desempenho`, `atencao-turmas`, `registros-aula`, `planos-aula`, `justificativas`, `historico`, `historicos`, `trajetorias` |
+| Comunicação | `avisos`, `avisos-lidos`, `comunicados`, `materiais`, `quiz` |
+| Financeiro | `profin`, `profin-notas`, `declaracoes-gastos`, `repasses-lancados` |
+| Assistente e guias | `base-conhecimento`, `arvore-voz`, `tour` |
 
-`data/letivo.json` define a **data de referência** da demonstração (07/10/2026): é o "hoje" de agendas, prazos e horário do dia.
+`letivo.json` define a data de referência da demonstração, 07/10/2026. Ela é o "hoje" das agendas, dos prazos e do horário do dia.
 
-### 6.2 Limite honesto dos dados
+## 7. Assistente de IA
 
-Dados e contas são fictícios. Documentos emitidos levam marca-d'água de "documento simulado". O código de verificação prova que o conteúdo bate com `data/`, **não** quem emitiu nem quando.
+O assistente responde dúvidas de matrícula e do portal. A pergunta passa por um filtro de dados pessoais no navegador, vai ao Worker em `worker/src/index.js` e de lá ao Gemini (`gemini-flash-lite-latest`) ou ao Groq (`llama-3.3-70b-versatile`). O prompt é `prompts/assistente/v1.md` mais a base de conhecimento (20 itens, versão 1.3). A resposta volta em JSON, com `resposta`, `acao` e `na_base`.
 
----
+Sem `assistenteUrl` em `config.js`, o assistente responde por palavras-chave na mesma base, sem IA (`assets/js/assistente/faqLocal.js`).
 
-## 7. Assistente de IA (resumo)
+Painéis, semáforos, médias, vagas, prazos e relatórios não usam IA. São regras fixas e modelos de texto.
 
-| Item | Valor |
-| --- | --- |
-| Caminho | Navegador (filtro de dados pessoais) → Cloudflare Worker (`worker/src/index.js`) → Gemini (`gemini-flash-lite-latest`) ou Groq (`llama-3.3-70b-versatile`) |
-| Prompt | `prompts/assistente/v1.md` + base de conhecimento (20 itens, versão 1.3) |
-| Parâmetros | temperatura 0,2 · 300 tokens · saída forçada em JSON `{resposta, acao, na_base}` · limite de 25 s |
-| Proteções | Chave só no Worker · origem permitida · pergunta ≤ 300 letras · ação em lista fechada · pausa após 3 falhas · cota 429 bloqueia por 60 s |
-| Sem IA | `assistenteUrl` vazio em `config.js` → responde por palavras-chave pela mesma base (`faqLocal.js`) |
-| Testes | 30 perguntas (`prompts/testes/perguntas-teste.json`) e `?simular=ok\|lento\|cota\|erro\|invalida` |
-
-A bateria **com a IA real ainda não foi executada nem registrada**. Detalhes em [`DOCUMENTACAO-IA.md`](DOCUMENTACAO-IA.md).
-
----
+A bateria de 30 perguntas (`prompts/testes/perguntas-teste.json`) ainda não foi executada com a IA real. Parâmetros, proteções, o prompt completo e os testes estão em `DOCUMENTACAO-IA.md`.
 
 ## 8. Regras de negócio
 
-Resumo das regras aplicadas pelo código (fonte: `assets/js/dominio/`). A lista completa está na seção "Regras de negócio implementadas" do [`README.md`](README.md).
+Resumo do que o código aplica, em `assets/js/dominio/`. A lista completa está no `README.md`.
 
-**Matrícula, vagas e escolas**
-- Escola **sem ato autorizativo vigente** não aparece na matrícula e não abre turma na etapa. Alerta a 120 dias do vencimento.
-- **Vaga é calculada**, ninguém digita: lugares livres nas turmas aprovadas (capacidade − matriculados − enturmados), menos pedidos aguardando confirmação e confirmados ainda sem turma.
-- A escola só oferece as séries marcadas em cada ato; quem marca é a direção.
-- Matrícula on-line: CPF obrigatório e válido (dígitos verificadores); sem dois pedidos ativos para o mesmo CPF; acompanhamento pede protocolo e data de nascimento.
-- Rematrícula mantém a escola e passa para a série seguinte, sem consumir vaga nova. Na transferência, a série se mantém.
-- Procura por bairro = pedidos aguardando + lista de espera; acima de 120% das vagas é **falta**, de 90% a 120% **equilíbrio**, abaixo de 90% **sobra**.
+Matrícula, vagas e escolas:
 
-**Estrutura, turmas e professores**
-- Só a **direção** cria, muda e apaga turmas, salas, turnos e séries oferecidas. Turma: série com ato vigente, turno da escola, sala livre no turno (integral ocupa manhã e tarde), vagas até a capacidade da sala. Série ou nível em uso é desativado, não apagado.
-- Enturmação só em turma aprovada, da mesma série e sem passar da capacidade.
-- O professor de uma disciplina numa turma é **um só**; alocação e grade mudam juntas. Sem duas aulas no mesmo dia e hora.
-- Alocação bloqueada se o professor não for habilitado no componente (concurso e formação) ou passar da carga semanal.
-- O município da escola tem de ser da DRE escolhida; a conta de uma DRE altera só as escolas da sua regional.
+- Escola sem ato autorizativo vigente não aparece na matrícula e não abre turma na etapa. O ato entra em alerta 120 dias antes do vencimento.
+- A vaga é calculada, ninguém digita: lugares livres nas turmas aprovadas (capacidade, menos matriculados, menos enturmados), descontados os pedidos aguardando confirmação e os confirmados que ainda não têm turma.
+- A escola só oferece as séries marcadas em cada ato. Quem marca é a direção.
+- Matrícula on-line: CPF obrigatório e com dígitos verificadores válidos; não pode haver dois pedidos ativos para o mesmo CPF; acompanhar o pedido exige protocolo e data de nascimento.
+- Na rematrícula o estudante mantém a escola e passa para a série seguinte, sem ocupar vaga nova. Na transferência, a série não muda.
+- Procura por bairro é a soma dos pedidos aguardando com a lista de espera. Acima de 120% das vagas é falta, de 90% a 120% é equilíbrio e abaixo de 90% é sobra.
 
-**Notas, frequência e situação**
-- Notas de 0 a 10; faltas até o total de aulas dadas. Nota do bimestre = prova (60%) + atividade (30%) + presença (10%); cada nota é lançada **uma vez** e fica travada; só o bimestre em andamento abre.
-- Média do ano = média dos quatro bimestres. **Situação por matéria:** média ≥ 6 aprova; de 4 a 5,9 recuperação; abaixo de 4 reprova; **frequência abaixo de 75% reprova** (LDB).
-- Margem de faltas: limite de 25% das aulas dadas até hoje; a margem é o que sobra.
-- Retirar uma falta exige data e motivo da lista, que fica na chamada. Falta justificada pelo responsável e aprovada pela secretaria vira abono.
+Estrutura, turmas e professores:
 
-**Semáforo (sempre cor + símbolo + palavra)**
-- Nota: verde ≥ 6,0 · amarelo 4,0–5,9 · vermelho < 4,0.
-- Frequência: verde ≥ 85% · amarelo 75–84,9% · vermelho < 75%.
-- Prazo: vermelho se vencido ou em até 3 dias.
-- PROFIN: prestação entregue é verde; atrasada é vermelha (pode suspender o repasse); a vencer em até 30 dias é amarela; o pior caso decide a situação da escola.
+- Só a direção cria, muda e apaga turmas, salas, turnos e séries oferecidas. A turma precisa de série com ato vigente, turno da escola, sala livre no turno (a integral ocupa manhã e tarde) e vagas até a capacidade da sala. Série ou nível em uso é desativado, não apagado.
+- A enturmação só vale em turma aprovada, da mesma série, sem passar da capacidade da sala.
+- O professor de uma disciplina numa turma é um só. A alocação e a grade de horário mudam juntas, e o professor não pode ter duas aulas no mesmo dia e hora.
+- A alocação é bloqueada se o professor não for habilitado no componente (concurso e formação) ou se passar da carga horária semanal.
+- O município da escola tem de pertencer à DRE escolhida.
 
-**Documentos e histórico**
-- Declarações de matrícula, frequência e transferência numeradas (`DEC-ano-número`) com marca-d'água de simulado.
-- Equivalência de histórico: mesmo componente (com sinônimos) e carga de ao menos 75% da rede é equivalente; carga menor pede complementação; componente não cursado ou nota < 6 vira pendência de adaptação.
-- Ações irreversíveis pedem confirmação; confirmações, recusas, aprovações, enturmações, alocações, chamadas e declarações ficam no histórico (quem e quando).
+Notas, frequência e situação:
 
----
+- Notas vão de 0 a 10, e as faltas não passam do total de aulas dadas.
+- A nota do bimestre é prova (60%), atividade (30%) e presença (10%). Cada nota é lançada uma vez e fica travada, e só o bimestre em andamento abre.
+- A média do ano é a média dos quatro bimestres.
+- Situação por matéria: média de 6 ou mais aprova, de 4 a 5,9 fica em recuperação e abaixo de 4 reprova. Frequência abaixo de 75% reprova, pela LDB.
+- A margem de faltas é o que sobra do limite de 25% das aulas dadas até hoje.
+- Para retirar uma falta é preciso escolher a data e um motivo da lista, que fica registrado na chamada.
 
-## 9. Testes e qualidade
+Semáforo (sempre com cor, símbolo e palavra):
 
-| Verificação | Comando | O que cobre |
-| --- | --- | --- |
-| Regras dos painéis | `node tools/testar-painel.mjs` | Semáforo, margem de faltas, nota necessária, agenda, horários, prioridades, PROFIN |
-| Cadastros e regras da rede | `node tools/testar-cadastros.mjs` | Níveis e vínculos, estrutura e turmas, alocação e grade, matrícula on-line, vagas, procura por bairro, atos, senha, vida escolar, plano de aula, movimentação, avisos |
-| Contraste | `node tools/verificar-contraste.mjs` | Tokens nos quatro temas |
-| Assistente (com IA real) | `node tools/testar-assistente.mjs <proxy> <site>` | 30 perguntas, 6,5 s entre elas; salva `prompts/testes/resultado-AAAA-MM-DD.json` |
-| Protótipo em arquivo único | `node tools/gerar-prototipo.mjs` | Sincroniza `sistema-academico-seed-prototipo.html` com dados e regras |
-| Cache offline | `node tools/gerar-sw.mjs` | Recalcula a lista e a versão do `sw.js` |
+- Nota: verde com 6,0 ou mais, amarelo de 4,0 a 5,9, vermelho abaixo de 4,0.
+- Frequência: verde com 85% ou mais, amarelo de 75% a 84,9%, vermelho abaixo de 75%.
+- Prazo: vermelho se vencido ou a até 3 dias.
+- PROFIN: prestação entregue é verde, atrasada é vermelha (e pode suspender o repasse) e a que vence em até 30 dias é amarela. O pior caso define a situação da escola.
 
-Além dos scripts, as telas foram percorridas no Chromium (Playwright) em 360, 768 e 1440 px, sem erro de console, sem rolagem lateral e sem `id` repetido. Esses roteiros de navegador **não** fazem parte do repositório.
+Documentos:
 
----
+- As declarações têm numeração `DEC-ano-número` e marca-d'água de documento simulado.
+- Equivalência de histórico: mesmo componente (com sinônimos) e carga de pelo menos 75% da rede é equivalente; carga menor pede complementação; componente não cursado ou nota abaixo de 6 vira pendência de adaptação.
+- Ações irreversíveis pedem confirmação.
 
-## 10. Publicação e operação
+## 9. Testes
 
-| Destino | Como |
-| --- | --- |
-| **Netlify** (endereço público) | Conectado ao repositório; `netlify.toml` publica a raiz (`publish = "."`), sem build, a cada commit no `main` |
-| **GitHub Pages** | *Settings › Pages › Source: GitHub Actions*; o workflow publica no push e só avisa (sem falhar) se o Pages não estiver ativado |
-| **GitLab Pages** | `.gitlab-ci.yml` publica a cada commit na branch principal |
-| **Local** | Live Server, `python3 -m http.server 5500` ou `iniciar.bat` (Windows, com API) |
+Sem instalar nada, com Node 22 ou mais novo:
 
-O repositório é público. No Netlify, repositório privado só compila commits de membros verificados da conta; público, esse bloqueio não existe. O passo a passo com chaves e variáveis do assistente está no [`GUIA-DE-IMPLANTACAO.md`](GUIA-DE-IMPLANTACAO.md).
+```bash
+node tools/testar-painel.mjs         # semáforo, margem de faltas, nota necessária, agenda, horários, prioridades, PROFIN
+node tools/testar-cadastros.mjs      # níveis, estrutura, turmas, alocação, matrícula on-line, vagas, atos, senha, vida escolar, plano de aula, movimentação, avisos
+node tools/verificar-contraste.mjs   # contraste dos tokens nos quatro temas
+node tools/gerar-prototipo.mjs       # atualiza o protótipo em arquivo único com os dados e regras atuais
+node tools/gerar-sw.mjs              # recalcula a lista e a versão do cache do sw.js
+node tools/testar-assistente.mjs <proxy> <site>   # as 30 perguntas, com a IA real
+```
 
-**Fluxo de trabalho da equipe:** uma branch por história, merge request revisado por outra pessoa, "Assistido por IA" na descrição quando houver contribuição relevante de IA, e nunca commitar `worker/.dev.vars` nem colar chaves ou dados pessoais em ferramentas de IA.
+As telas foram percorridas no Chromium com Playwright em 360, 768 e 1440 px, sem erro de console, sem rolagem lateral e sem `id` repetido. Esses roteiros não estão no repositório.
 
----
+## 10. Publicação
 
-## 11. Mapa dos documentos do repositório
+- Netlify: o `netlify.toml` publica a raiz (`publish = "."`), sem build, a cada commit no `main`. Com o repositório privado, o Netlify só compila commits de membros da conta; o repositório agora é público.
+- GitHub Pages: em Settings, Pages, Source, escolha GitHub Actions. Sem o Pages ativado, o workflow só avisa e termina sem erro.
+- GitLab Pages: o `.gitlab-ci.yml` publica a cada commit na branch principal.
+- Local: Live Server, `python3 -m http.server 5500` ou `iniciar.bat` no Windows (com a API de gravação).
 
-| Arquivo | Conteúdo |
-| --- | --- |
-| `README.md` | Entrada: como rodar, contas de teste, funcionalidades, regras, limitações, publicação |
-| `DOCUMENTACAO.md` | Este documento |
-| `DOCUMENTACAO-IA.md` | APIs de IA, engenharia de prompt, proteções e testes |
-| `GUIA-DE-IMPLANTACAO.md` | Recriar o ambiente: chaves, variáveis, Worker, publicação |
-| `prompts/` | Prompt versionado, `CHANGELOG.md`, `FALHAS-DE-PROMPT` (.md e .pdf), bateria de testes |
-| `ANALISE-POR-PERFIL.md` | O que cada perfil tem e o que falta |
-| `CHECKLIST-PROTOTIPACAO.md` | Conferência item a item do checklist de prototipação |
-| `AUDITORIA.md`, `MELHORIAS.md`, `SUGESTOES.md`, `PLANO-FUNCIONALIDADES.md` | Auditoria, melhorias feitas, ideias futuras e plano |
-| `DIAGNOSTICO-UI.md`, `MELHORIAS-UI.md` | Diagnóstico visual e guia do design system |
-| `SINAIS-DE-IA.md` | Pontos do projeto em que há (ou não) IA |
-| `wireframes/` | 110 quadros e fluxos de todas as telas |
+Chaves e variáveis do assistente estão no `GUIA-DE-IMPLANTACAO.md`.
 
----
+## 11. Limitações
 
-## 12. Limitações e próximos passos
+- O login não é seguro: senha em texto simples, conferida no navegador.
+- Senha trocada, justificativa de falta, transferência e pedidos de balcão valem só no aparelho em que foram feitos.
+- A transferência chega à secretaria de destino, mas a demonstração só tem a secretaria de uma escola. A outra ponta só é testada.
+- O diário só tem Matemática. As outras matérias vêm de `data/desempenho.json`.
+- O plano de aula confere o formato do código da BNCC e se ele combina com o ano da turma, não o texto da habilidade.
+- O CPF é conferido só pelos dígitos verificadores.
+- As datas da matrícula on-line seguem o calendário 2026 da SEDUC, mas o portal não bloqueia pedidos fora delas.
+- O código de verificação de um documento prova que o conteúdo bate com `data/`, não quem o emitiu nem quando.
+- Escolas, pessoas, CPFs, coordenadas, distâncias e demanda são fictícios. As datas e os prazos da base do assistente precisam de revisão humana antes de qualquer uso real.
 
-### 12.1 O que o protótipo **não** é
+O `README.md` traz a lista completa, por funcionalidade.
 
-- **Não é seguro:** login no navegador, senha em texto simples, sessão em `sessionStorage`. Serve para separar visões, não para proteger dados.
-- **Não compartilha dados:** cada navegador tem as suas alterações; senha trocada, justificativa, transferência e pedidos de balcão valem só no aparelho. A transferência chega à secretaria de destino, mas a demonstração só tem a secretaria de uma escola.
-- **Não usa dados reais:** escolas, pessoas, CPFs, coordenadas, distâncias e demanda são fictícios. O diário só tem Matemática; as demais matérias vêm de `data/desempenho.json`.
-- **Não confere conteúdo oficial:** o plano de aula valida o formato do código BNCC e o ano da turma, não o texto da habilidade; o CPF é conferido só pelos dígitos verificadores; as datas da matrícula on-line seguem o calendário 2026 da SEDUC, mas o portal não bloqueia pedidos fora delas.
-- **Depende de internet em partes:** mapa (tiles), QR offline (precisa de visita anterior) e fontes externas.
-- **IA ainda sem bateria real registrada**, com base de conhecimento de 20 itens simulados que precisam de revisão humana antes de qualquer uso real.
+## 12. Outros documentos
 
-A lista completa por funcionalidade está em "Limitações por funcionalidade" no [`README.md`](README.md).
-
-### 12.2 Para virar um sistema real
-
-1. Servidor e banco de dados (contas, sessões, perfis e filtro por DRE no servidor).
-2. Autenticação segura (hash, prazo de sessão, mensagem única de erro, recuperação de senha).
-3. Integração com Censo Escolar, RH e Matrícula Online oficial da SEDUC/SE.
-4. Armazenamento real de anexos (justificativas, PDFs de atos).
-5. Rodar e registrar a bateria do assistente com a IA real; revisar as datas e os prazos da base com a SEED.
-6. Roteiros de navegador (Playwright) versionados no repositório e integrados à pipeline.
-7. Reconhecimento de fala no guia por voz e sincronização em segundo plano (Background Sync) no diário offline.
+`README.md` (como rodar e contas de teste), `GUIA-DE-IMPLANTACAO.md`, `DOCUMENTACAO-IA.md`, `prompts/CHANGELOG.md`, `prompts/FALHAS-DE-PROMPT.md`, `MELHORIAS-UI.md` (design system), `ANALISE-POR-PERFIL.md`, `CHECKLIST-PROTOTIPACAO.md` e a pasta `wireframes/`.
