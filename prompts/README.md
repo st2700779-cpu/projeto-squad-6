@@ -12,4 +12,4 @@ Entrega 1.4: prompts versionados, com histórico que dá para verificar.
 
 A base de conhecimento fica em `data/base-conhecimento.json`, porque o front-end também a usa para as perguntas frequentes sem IA. A explicação de como tudo funciona está em [`../DOCUMENTACAO-IA.md`](../DOCUMENTACAO-IA.md).
 
-**Rastreabilidade:** o histórico completo está nos commits do GitHub (`git log --follow -- prompts/ data/base-conhecimento.json worker/src/prompt.js`) e a versão final atual está marcada com a etiqueta `prompts-v1.3`.
+**Rastreabilidade:** o histórico completo está nos commits do GitHub (`git log --follow -- prompts/ data/base-conhecimento.json worker/src/prompt.js`) e a versão final atual (prompt v1 + base 1.3) está registrada no `CHANGELOG.md`, com o commit correspondente.
