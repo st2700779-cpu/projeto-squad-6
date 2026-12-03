@@ -11,7 +11,7 @@ git show <commit> -- prompts/ data/base-conhecimento.json     # o que mudou em c
 
 ## Versão final atual
 
-**Prompt `v1`** (`prompts/assistente/v1.md`) · **base de conhecimento 1.3**, de 05/11/2026 (20 itens) · montador `worker/src/prompt.js`. Registrada no commit `cdca4cc` (04/12/2026); qualquer commit mais novo do `main` só muda esta versão se acrescentar uma linha ao histórico abaixo.
+**Prompt `v1`** (`prompts/assistente/v1.md`) · **base de conhecimento 1.3**, de 05/11/2026 (20 itens) · montador `worker/src/prompt.js`. Registrada no commit `cdca4cc` (03/12/2026); qualquer commit mais novo do `main` só muda esta versão se acrescentar uma linha ao histórico abaixo.
 
 ## Histórico
 
