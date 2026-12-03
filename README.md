@@ -4,7 +4,7 @@ Protótipo front-end do Sistema Acadêmico para a Rede Estadual de Ensino de Ser
 
 Todos os dados são **simulados**. O projeto não se conecta a sistemas da SEED.
 
-**Documentação completa do projeto:** [`DOCUMENTACAO.md`](DOCUMENTACAO.md) (também em [PDF](DOCUMENTACAO.pdf)): objetivo, tecnologias, estrutura de pastas, funcionalidades por perfil, arquitetura, dados, regras de negócio, testes, publicação e limitações.
+**Documentação completa do projeto:** [`DOCUMENTACAO.md`](DOCUMENTACAO.md) (também em [PDF](DOCUMENTACAO.pdf)): objetivo, tecnologias, estrutura de pastas, funcionalidades por perfil, arquitetura, dados, regras de negócio, testes, publicação e limitações. Todos os documentos reunidos em um só arquivo do Word, com a aba dos prompts usados no desenvolvimento: [`DOCUMENTACAO-COMPLETA.docx`](DOCUMENTACAO-COMPLETA.docx).
 
 ## Entrega do MVP "AI-Powered" (onde está cada item)
 
