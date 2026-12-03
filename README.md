@@ -4,6 +4,16 @@ Protótipo front-end do Sistema Acadêmico para a Rede Estadual de Ensino de Ser
 
 Todos os dados são **simulados**. O projeto não se conecta a sistemas da SEED.
 
+## Entrega do MVP "AI-Powered" (onde está cada item)
+
+| Item | Onde |
+| --- | --- |
+| 1.1 Código-fonte e integrações de IA | Este repositório: https://github.com/st2700779-cpu/projeto-squad-6 (portal em `assets/js/` e páginas; integração de IA em `worker/` e `assets/js/assistente/`) |
+| 1.2 Documentação das integrações de IA e engenharia de prompt | [`DOCUMENTACAO-IA.md`](DOCUMENTACAO-IA.md) |
+| 1.3 Documentação e guia de implantação (chaves e variáveis de ambiente) | [`GUIA-DE-IMPLANTACAO.md`](GUIA-DE-IMPLANTACAO.md) e este README |
+| 1.4 Repositório de prompts com rastreabilidade de alterações | [`prompts/`](prompts/) com o [`CHANGELOG.md`](prompts/CHANGELOG.md); o histórico completo está nos commits do GitHub |
+| 1.5 Exemplos de prompts que falharam (1 página) | [`prompts/FALHAS-DE-PROMPT.md`](prompts/FALHAS-DE-PROMPT.md) (e `.pdf`) |
+
 ## O que tem aqui
 
 | Pasta | Conteúdo |
@@ -259,7 +269,7 @@ A chave da IA **nunca** vai para o front-end. Ela fica no proxy, na pasta `worke
    npx wrangler secret put GEMINI_API_KEY
    npx wrangler deploy
    ```
-   Depois, troque `assistenteUrl` em `config.js` pelo endereço `.workers.dev` informado e ajuste `ORIGEM_PERMITIDA` em `wrangler.toml` com o endereço do GitLab Pages.
+   Depois, troque `assistenteUrl` em `config.js` pelo endereço `.workers.dev` informado e ajuste `ORIGEM_PERMITIDA` em `wrangler.toml` com o endereço do site publicado (Netlify, GitHub Pages ou GitLab Pages). O passo a passo completo, com todas as chaves e variáveis, está no [`GUIA-DE-IMPLANTACAO.md`](GUIA-DE-IMPLANTACAO.md).
 
 **Reserva:** para usar o Groq, cadastre `GROQ_API_KEY` com `wrangler secret put` e mude `PROVEDOR` para `"groq"` em `wrangler.toml`.
 
