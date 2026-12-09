@@ -166,9 +166,6 @@ Os pedidos de antes de 07/10 não tiveram o texto guardado. Dessa fase só resta
 | 15/10 | "pense como um dos agentes do sistema, confira esses topicos, analise o sistema e adicione opcoes basicas que vc nao adicionou anteriormente,. certifiquisse de pensar como um agente de cada area que voce colocou antes de fazer para que nao acontecam erros ou coisas faltosas, qualquer duvida estou a disposicao" (com a foto de uma nota da SEED) | Cadastro de escola com ato autorizativo, carga horária por série, cadastro de professor, equipe do PROFIN, declaração de gastos e retorno do PROFIN (`39e258e`) |
 | 15/10 | "eu quero que voce faca uma leitura do sistema como se fosse um usuario de cada um dos perfis e analise como voce sendo o usuario coisas q melhorariam sua experiencia, depois de fazer essa leitura, acrescente o que achar essencial" | Troca de senha, justificativa de falta, registro de aula, edição de escola e professor pela rede e lançamento de repasse (`a5c4f6b`), com o levantamento em `ANALISE-POR-PERFIL.md`. O botão "Lançar repasse" saiu com defeito (caso 3 de `prompts/FALHAS-DE-PROMPT.md`) |
 | 15/10 | "faca tudo q nao esta feito." | Segunda rodada: abono de faltas, estorno de repasse, lotação, plano de aula, avisos lidos, senha temporária e transferência de matrícula (`20829be`) |
-| 29/10 | "Meu amigo tá tendo esse problema no GitHub pra atualizar, corrija isso" (com a captura da verificação "Publicar no GitHub Pages" falhando) | Workflow do Pages deixou de falhar quando o Pages não está ativado (`c9decb6`) |
-| 03/12 | "Veja oq falta fazer aqui e faça" (com a foto da rubrica do MVP "AI-Powered") | Documentação de IA, guia de implantação, histórico de prompts e prompts que falharam (`cdca4cc`) |
-| 03/12 | "Faça a documentação" e depois "Tire o ai slop da documentação" | `DOCUMENTACAO.md` e a versão enxuta dela (`8c12149`, `b475b0e`) |
 
 O que se vê nessa lista:
 
@@ -176,26 +173,6 @@ O que se vê nessa lista:
 - Pedir para assumir um papel ("pense como um agente de cada área", "como se fosse um usuário de cada um dos perfis") levou a uma busca por telas e regras que faltavam. Isso gerou o `ANALISE-POR-PERFIL.md` e a lista de funcionalidades da segunda rodada.
 
 Os prompts que falharam, com o ajuste de cada um, estão em `prompts/FALHAS-DE-PROMPT.md`.
-
-### Outros pedidos
-
-Pedidos de publicação, entrega de arquivos e documentação, também copiados como foram escritos. Os de 07/10 vêm do resumo da conversa e os de 15/10 em diante, do registro original.
-
-| Data | Prompt | O que resultou |
-| --- | --- | --- |
-| 07/10 | "aplique isso ao modelo anterior e me gere um preview de como está, atualize o github e o netlify" | Visual v2 aplicado ao portal e enviado ao GitHub (`9839ac9`) |
-| 07/10 | "o site não foi atualizado com a nova interface q vc criou" | Criado o `netlify.toml`, que publica a raiz do repositório sem etapa de build (`ce00ad9`) |
-| 07/10 | "aplique no main pra que eu consiga ver" | Alterações enviadas ao `main`, a branch que o Netlify publica |
-| 07/10 | "O aluno do enceja está no sistema?" | Pergunta de conferência. A resposta foi que não, e nada foi criado para o ENCCEJA |
-| 07/10 | "compacte o wireframe para até 8mb", "consegue fazer um unico arquivo pdf leve, ou então um unico html" e "remova" (a capa do PDF) | Wireframes em ZIP de 200 KB, em um HTML único e em um PDF sem capa. Os arquivos foram entregues no chat e não estão no repositório |
-| 15/10 | "voce adicionou telas de por exemplo adicionar escolas?" | Pergunta de conferência sobre o pedido anterior. A resposta apontou as telas de cadastro de escola, ato, professor e equipe do PROFIN (`39e258e`) |
-| 15/10 e 22/11 | "Me de o link do netlify" | Endereço do site informado. A publicação no Netlify não pôde ser conferida de dentro do ambiente |
-| 29/10 | "coloque o sistema no github e mantenha ele atualizado" | Cada rodada passou a ser enviada ao `main` de `st2700779-cpu/projeto-squad-6` |
-| 29/10 | "como faco pra compartilhar esa conversa pra outra pessao de forma q ela tbm possa fazer solicitacoes" | Orientação de como compartilhar a sessão. Nenhum código |
-| 17/11 | "atualize o sistema com oq esta no github, e me o link atualizado" | Trabalho dos colegas (`190250e`, `b4bdd36`) trazido para o projeto, com as páginas conferidas e os testes rodados |
-| 19/11 | "deixe o projeto publico no github" | O ambiente não permite mudar a visibilidade do repositório, e a mudança foi feita por você, nas configurações do GitHub |
-| 22/11 | "vc atualizou o site com os updates do github?", "reconecte" e "o repo ja ta publico" | Explicado o bloqueio "Unrecognized Git contributor" do Netlify em repositório privado, com nota no README (`42fd84b`) |
-| 03/12 | "coloque no documento os principais prompts que eu utilizei", "faca o documento em word", "eu quero que vc faca um documento com tudo, e deixe uma aba pros principais prompts q eu usei no desenvolvimento do projeto", "consegue deixar mais encuto" (e "enxuto") e "agr deixe a cor de tudo preto e branco" | `DOCUMENTACAO-COMPLETA.docx`, com a Parte E dos prompts (`eedd7cc`, `42b1c74`, `be0519c`, `7e6d264`) |
 
 ## 8. Limitações
 
