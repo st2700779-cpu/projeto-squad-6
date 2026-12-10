@@ -1,6 +1,6 @@
-# Portal Acadêmico: documentação do projeto
+# SAGEF: documentação do projeto
 
-Protótipo de portal acadêmico para a rede estadual de ensino de Sergipe (SEED/SE e as Diretorias Regionais, as DREs). Junta no mesmo sistema matrícula, diário de classe, notas e frequência, vagas, turmas, atos autorizativos, prestação de contas do PROFIN e um assistente de dúvidas. Serve para testar telas e regras de negócio com dados simulados, não para uso real.
+O SAGEF (Sistema de Acompanhamento da Gestão Escolar e Financeira) é um protótipo para a rede estadual de ensino de Sergipe (SEED/SE e as Diretorias Regionais, as DREs). Até 03/12/2026 o sistema se chamava Portal Acadêmico. Junta no mesmo sistema matrícula, diário de classe, notas e frequência, vagas, turmas, atos autorizativos, prestação de contas do PROFIN e um assistente de dúvidas. Serve para testar telas e regras de negócio com dados simulados, não para uso real.
 
 Três coisas valem para o projeto inteiro:
 
@@ -15,14 +15,14 @@ Os menus abaixo são os de `MENUS`, em `assets/js/app.js`.
 | Perfil | Para que serve | Telas |
 | --- | --- | --- |
 | Família (sem login) | Matricular um estudante e acompanhar o pedido | Matrícula, Acompanhar pedido, Escolas com vaga, Ouvir instruções |
-| Aluno | Notas, frequência, horário, rotina, documentos | Início, Notas e faltas, Frequência, Meu horário, Provas e rotina, Quiz, Carteirinha, Vida escolar, Boletim falado, Documentos, Calendário e avisos, Meus dados, Configurações |
+| Aluno | Notas, frequência, horário, rotina, documentos | Início, Notas e faltas, Frequência, Meu horário, Provas e rotina, Quiz, Banco ENEM, Carteirinha, Vida escolar, Boletim falado, Documentos, Calendário e avisos, Meus dados, Configurações |
 | Responsável | Acompanhar os estudantes e justificar faltas | Início, Notas e faltas, Justificar falta, Calendário e avisos, Matrícula e documentos, Configurações |
 | Professor | Diário, notas, registro e plano de aula | Minhas turmas, Diário de classe, Notas, Registro de aula, Plano de aula, Mapa de calor, Meu horário, Materiais e planos, Comunicados, Avisos, Configurações |
 | Coordenação pedagógica | Desempenho das turmas e horários | Turmas e desempenho, Comparar turmas, Registros de aula, Reunião pedagógica, Horários, Configurações |
-| Direção | Estrutura da escola, turmas, vagas, financeiro | Visão da escola, Estrutura da escola, Turmas, Vagas, Mapa de calor, Tela de reunião, Comunicados, Financeiro (PROFIN), Prestação de contas, Atos autorizativos, Configurações |
+| Direção | Estrutura da escola, turmas, vagas, financeiro | Visão da escola, Avisos e pendências, Calendário escolar, Estrutura da escola, Turmas, Vagas, Mapa de calor, Tela de reunião, Comunicados, Financeiro (PROFIN), Prestação de contas, Atos autorizativos, Configurações |
 | Secretaria | Matrículas e vida escolar dos estudantes | Início, Solicitações, Justificativas, Matrículas, Estudantes, Transferências, Enturmação, Alocação, Professores, Acessos e senhas, Equivalências, Avisos, Configurações |
 | Rede (SEED e DRE) | Cadastros da rede, atos e vagas | Atos autorizativos, Escolas, Cadastros, Cursos, Mapa de vagas, Professores, Matrizes e carga horária, Equipe do PROFIN, Acessos e senhas, Configurações |
-| PROFIN | Análise financeira das escolas | Painel por escola, Ficha da escola, Análise das declarações, Relatório consolidado, Equipe do PROFIN, Configurações |
+| PROFIN | Análise financeira das escolas | Painel por escola, Situação por DR, Ficha da escola, Análise das declarações, Relatório consolidado, Equipe do PROFIN, Configurações |
 
 Além das telas de cada perfil, o portal tem:
 
@@ -37,6 +37,11 @@ Além das telas de cada perfil, o portal tem:
 - Modo balcão: o mesmo formulário de matrícula da família, em layout ampliado, para atendimento presencial.
 - Continuar a matrícula em outro aparelho: o rascunho vai no fragmento `#` do endereço, com link e QR Code.
 - Histórico de ações: confirmações, recusas, aprovações, enturmações, alocações, chamadas e declarações guardam quem fez e quando.
+- Banco ENEM, para o aluno do Ensino Médio: 24 questões no formato da prova, com a explicação de cada alternativa errada, e simulado com tempo (200 segundos por questão).
+- Quiz de reforço: quando a nota mais recente cai abaixo de 6,0 no mapa de calor, o painel do aluno e o do responsável indicam o quiz da mesma matéria e do mesmo bimestre. Cada pergunta traz a habilidade da BNCC.
+- Avisos e pendências da direção, com confirmação de leitura (ver Fluxos).
+- Calendário escolar da direção: dias letivos do ano e de cada bimestre contra o mínimo de 200 da LDB, e datas da escola que aparecem para alunos e responsáveis.
+- Situação por DR, no PROFIN: tabela com todas as escolas de uma DR e uma coluna por recurso (custeio, emenda, merenda e capital), em verde ou vermelho.
 
 ### 1.1 Fluxos
 
@@ -46,7 +51,7 @@ Justificativa de falta. O responsável envia a justificativa (do anexo, só nome
 
 Transferência e cancelamento. Na transferência, o estudante sai da escola de origem na hora e a vaga é liberada. Um pedido do tipo "Transferência" vai para a escola de destino, que confirma ou recusa. Enquanto o destino não confirma, a origem pode desfazer. O cancelamento também libera a vaga, exige um motivo da lista e pode ser desfeito.
 
-Registro de aula. O professor registra a aula e a chamada. A coordenação vê há quanto tempo cada turma está sem registro: verde até 7 dias, amarelo de 8 a 14, vermelho acima disso ou sem nenhum registro.
+Registro de aula. O professor registra a aula e a chamada, com um campo de observação para o que não cabe nela. O plano de aula pesquisa as habilidades da BNCC por código ou palavra, filtradas pelo componente e pelo ano da turma, e tem a visão aula a aula do ano inteiro, de onde o registro puxa a próxima aula. A coordenação vê há quanto tempo cada turma está sem registro: verde até 7 dias, amarelo de 8 a 14, vermelho acima disso ou sem nenhum registro.
 
 Prestação de contas. A direção declara os gastos de uma categoria de recurso. O PROFIN analisa item a item e devolve como aprovada, aprovada com ressalvas (itens glosados) ou devolvida para correção. Se devolvida, a escola corrige e reenvia.
 
@@ -78,9 +83,9 @@ projeto-squad-6/
 │   ├── img/    ícones do PWA e imagens
 │   └── js/
 │       ├── (raiz)        app, auth, dados, estado, regras, ui, acessibilidade, tour, offline, idb, arquivos, qr e outros
-│       ├── dominio/      regras de negócio (34 módulos)
-│       ├── componentes/  peças de tela reutilizadas (14)
-│       ├── paginas/      um módulo por página (73)
+│       ├── dominio/      regras de negócio (42 módulos)
+│       ├── componentes/  peças de tela reutilizadas (16)
+│       ├── paginas/      um módulo por página (77)
 │       ├── assistente/   chat, chamada à IA, perguntas frequentes, voz, filtro de dados pessoais
 │       ├── matricula/    formulário de matrícula e rascunho por link
 │       └── mapa/         mapas de escolas e de vagas
@@ -180,16 +185,16 @@ Os tokens (cores, espaçamentos, raios e tipografia dos quatro temas) estão em 
 
 ## 6. Arquivos de dados
 
-`data/` tem 61 arquivos JSON.
+`data/` tem 68 arquivos JSON.
 
 | Grupo | Arquivos |
 | --- | --- |
 | Rede e escolas | `escolas`, `escolas-novas`, `dres`, `localidades`, `atos`, `atos-novos`, `cursos`, `niveis`, `matrizes`, `carga-horaria`, `componentes-etapa`, `censo-escolar` |
 | Pessoas | `usuarios`, `estudantes`, `professores`, `professores-novos`, `professor`, `vinculos`, `rh-servidores`, `equipe-profin` |
 | Matrícula e vagas | `matriculas`, `matricula-online`, `solicitacoes`, `vagas`, `lista-espera`, `demanda`, `renovacoes`, `movimentacoes`, `equivalencias` |
-| Turmas e aulas | `turmas`, `turmas-rede`, `turmas-rede-novas`, `salas`, `enturmacao`, `alocacoes`, `horarios`, `agenda`, `calendario`, `letivo` |
-| Diário e desempenho | `chamadas`, `diario-meta`, `desempenho`, `atencao-turmas`, `registros-aula`, `planos-aula`, `justificativas`, `historico`, `historicos`, `trajetorias` |
-| Comunicação | `avisos`, `avisos-lidos`, `comunicados`, `materiais`, `quiz` |
+| Turmas e aulas | `turmas`, `turmas-rede`, `turmas-rede-novas`, `salas`, `enturmacao`, `alocacoes`, `horarios`, `agenda`, `calendario`, `calendario-escola`, `calendario-rede`, `letivo` |
+| Diário e desempenho | `chamadas`, `diario-meta`, `desempenho`, `atencao-turmas`, `registros-aula`, `planos-aula`, `justificativas`, `historico`, `historicos`, `trajetorias`, `aula-a-aula`, `bncc` |
+| Comunicação | `avisos`, `avisos-lidos`, `comunicados`, `materiais`, `quiz`, `quiz-resultados`, `enem`, `avisos-confirmacoes` |
 | Financeiro | `profin`, `profin-notas`, `declaracoes-gastos`, `repasses-lancados` |
 | Assistente e guias | `base-conhecimento`, `arvore-voz`, `tour` |
 
@@ -197,13 +202,13 @@ Os tokens (cores, espaçamentos, raios e tipografia dos quatro temas) estão em 
 
 ## 7. Assistente de IA
 
-O assistente responde dúvidas de matrícula e do portal. A pergunta passa por um filtro de dados pessoais no navegador, vai ao Worker em `worker/src/index.js` e de lá ao Gemini (`gemini-flash-lite-latest`) ou ao Groq (`llama-3.3-70b-versatile`). O prompt é `prompts/assistente/v1.md` mais a base de conhecimento (20 itens, versão 1.3). A resposta volta em JSON, com `resposta`, `acao` e `na_base`.
+O assistente responde dúvidas de matrícula e do portal. A pergunta passa por um filtro de dados pessoais no navegador, vai ao Worker em `worker/src/index.js` e de lá ao Gemini (`gemini-flash-lite-latest`) ou ao Groq (`llama-3.3-70b-versatile`). O prompt é `prompts/assistente/v1.md` mais a base de conhecimento (22 itens, versão 1.4). A resposta volta em JSON, com `resposta`, `acao` e `na_base`.
 
 Sem `assistenteUrl` em `config.js`, o assistente responde por palavras-chave na mesma base, sem IA (`assets/js/assistente/faqLocal.js`).
 
 Painéis, semáforos, médias, vagas, prazos e relatórios não usam IA. São regras fixas e modelos de texto.
 
-A bateria de 30 perguntas (`prompts/testes/perguntas-teste.json`) ainda não foi executada com a IA real. Parâmetros, proteções, o prompt completo e os testes estão em `DOCUMENTACAO-IA.md`.
+A bateria de 32 perguntas (`prompts/testes/perguntas-teste.json`) ainda não foi executada com a IA real. Parâmetros, proteções, o prompt completo e os testes estão em `DOCUMENTACAO-IA.md`.
 
 ## 8. Regras de negócio
 
@@ -240,7 +245,16 @@ Semáforo (sempre com cor, símbolo e palavra):
 - Nota: verde com 6,0 ou mais, amarelo de 4,0 a 5,9, vermelho abaixo de 4,0.
 - Frequência: verde com 85% ou mais, amarelo de 75% a 84,9%, vermelho abaixo de 75%.
 - Prazo: vermelho se vencido ou a até 3 dias.
+- Mapa de calor: média de 5,0 a 5,9 chama atenção (amarelo) e abaixo de 5,0 é risco (vermelho). A situação oficial da matéria continua pelas faixas de 6 e de 4.
 - PROFIN: prestação entregue é verde, atrasada é vermelha (e pode suspender o repasse) e a que vence em até 30 dias é amarela. O pior caso define a situação da escola.
+
+Calendário, avisos e estudo:
+
+- A SEED define feriados, recessos e bimestres, e a direção organiza as datas da escola dentro disso. Dia letivo é dia de semana dentro de um bimestre, sem feriado nem dia sem aula, mais os sábados letivos. O mínimo é de 200 (LDB, art. 24, I).
+- Prova, reunião de pais, sábado letivo e evento não podem cair em feriado, recesso ou domingo.
+- Aviso de pendência: prestação atrasada ou perto do prazo, saldo parado, declaração devolvida, valor glosado, pendência anotada pelo PROFIN e ato vencido ou perto de vencer. A direção confirma a leitura de cada aviso, não existe confirmar todos, e confirmar não resolve a pendência.
+- Quiz de reforço: vale a nota mais recente abaixo de 6,0. O quiz indicado é o da mesma matéria e do mesmo bimestre, e sem quiz para aquele bimestre não há indicação.
+- Situação por DR: vermelho só para o que segura o repasse no fechamento do ano, que é prestação vencida sem entrega, declaração devolvida, valor glosado ou pendência anotada pelo PROFIN ainda aberta. Prazo que ainda não venceu, saldo parado e rascunho sem enviar ficam verdes ali.
 
 Documentos:
 
@@ -258,7 +272,7 @@ node tools/testar-cadastros.mjs      # níveis, estrutura, turmas, alocação, m
 node tools/verificar-contraste.mjs   # contraste dos tokens nos quatro temas
 node tools/gerar-prototipo.mjs       # atualiza o protótipo em arquivo único com os dados e regras atuais
 node tools/gerar-sw.mjs              # recalcula a lista e a versão do cache do sw.js
-node tools/testar-assistente.mjs <proxy> <site>   # as 30 perguntas, com a IA real
+node tools/testar-assistente.mjs <proxy> <site>   # as 32 perguntas, com a IA real
 ```
 
 As telas foram percorridas no Chromium com Playwright em 360, 768 e 1440 px, sem erro de console, sem rolagem lateral e sem `id` repetido. Esses roteiros não estão no repositório.
@@ -278,7 +292,8 @@ Chaves e variáveis do assistente estão no `GUIA-DE-IMPLANTACAO.md`.
 - Senha trocada, justificativa de falta, transferência e pedidos de balcão valem só no aparelho em que foram feitos.
 - A transferência chega à secretaria de destino, mas a demonstração só tem a secretaria de uma escola. A outra ponta só é testada.
 - O diário só tem Matemática. As outras matérias vêm de `data/desempenho.json`.
-- O plano de aula confere o formato do código da BNCC e se ele combina com o ano da turma, não o texto da habilidade.
+- O plano de aula confere se o código da BNCC existe e se combina com o ano da turma. O texto das 1.487 habilidades vem do dataset aberto bncc.dev, em `data/bncc.json`.
+- As questões do Banco ENEM são inéditas, no formato da prova, e não cópias das provas do Inep. Os acertos da turma por habilidade (`data/quiz-resultados.json`) são tentativas de demonstração.
 - O CPF é conferido só pelos dígitos verificadores.
 - As datas da matrícula on-line seguem o calendário 2026 da SEDUC, mas o portal não bloqueia pedidos fora delas.
 - O código de verificação de um documento prova que o conteúdo bate com `data/`, não quem o emitiu nem quando.

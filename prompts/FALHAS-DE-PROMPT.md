@@ -1,6 +1,6 @@
 # Exemplos de prompts que falharam
 
-Portal Acadêmico · Squad 6 · entrega 1.5 do MVP “AI-Powered”. Os três casos vieram do desenvolvimento com Claude Code e estão registrados nos commits e documentos do repositório.
+SAGEF · Squad 6 · entrega 1.5 do MVP “AI-Powered”. Os três casos vieram do desenvolvimento com Claude Code e estão registrados nos commits e documentos do repositório.
 
 ## 1. Design “mais parecido com o vídeo” saiu redondo e colorido demais
 
@@ -23,4 +23,4 @@ Portal Acadêmico · Squad 6 · entrega 1.5 do MVP “AI-Powered”. Os três ca
 - **Ajuste:** A IA recebeu o resultado do teste de navegador e trocou o atributo para `data-escola-id`, limitando o clique da lista aos botões. O mesmo teste achou ids de campo repetidos entre formulários, também corrigidos (`ANALISE-POR-PERFIL.md`, tabela de erros).
 - **Como validamos a saída:** Roteiro automatizado com Playwright preenchendo e enviando o formulário, mais os testes de regras de `tools/testar-cadastros.mjs`; depois, varredura de todas as telas sem erro.
 
-**Assistente em produção:** a bateria de 30 perguntas com a IA real ainda não foi executada, então ainda não há falha dele para relatar. Quando rodar, os casos entram aqui (modelo no `prompts/CHANGELOG.md`).
+**Assistente em produção:** a bateria de 32 perguntas com a IA real ainda não foi executada, então ainda não há falha dele para relatar. Quando rodar, os casos entram aqui (modelo no `prompts/CHANGELOG.md`).

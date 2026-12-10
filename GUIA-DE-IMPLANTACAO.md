@@ -104,7 +104,7 @@ O QR Code, o PWA (funcionar sem internet) e a verificação de documentos exigem
 node tools/testar-assistente.mjs https://assistente-squad6.SEU-USUARIO.workers.dev/api/assistente https://SEU-SITE
 ```
 
-Faz as 30 perguntas de `prompts/testes/perguntas-teste.json`, mostra acertos e tempo mediano e salva o resultado em `prompts/testes/`. Registre o resultado e cada ajuste no `prompts/CHANGELOG.md` e revise à mão todas as datas e prazos. Para ver o comportamento em falha sem gastar cota, abra qualquer página com `?simular=cota`, `?simular=erro`, `?simular=lento` ou `?simular=invalida`.
+Faz as 32 perguntas de `prompts/testes/perguntas-teste.json`, mostra acertos e tempo mediano e salva o resultado em `prompts/testes/`. Registre o resultado e cada ajuste no `prompts/CHANGELOG.md` e revise à mão todas as datas e prazos. Para ver o comportamento em falha sem gastar cota, abra qualquer página com `?simular=cota`, `?simular=erro`, `?simular=lento` ou `?simular=invalida`.
 
 ## 9. Problemas comuns
 

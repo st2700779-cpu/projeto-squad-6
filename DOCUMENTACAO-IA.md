@@ -4,7 +4,7 @@ Entrega 1.2 do MVP "AI-Powered". O documento diz quais APIs de IA o projeto usa,
 
 ## 1. Onde a IA é usada
 
-Há um uso de IA em produção: o Assistente de Matrícula e Dúvidas, aberto pelo botão "Tirar dúvida" em boa parte das páginas, por texto ou voz. Ele responde a partir de uma base de 20 perguntas e respostas, e só funciona com IA se o proxy estiver configurado. Sem ele, responde por palavras-chave na mesma base (`assets/js/assistente/faqLocal.js`).
+Há um uso de IA em produção: o Assistente de Matrícula e Dúvidas, aberto pelo botão "Tirar dúvida" em boa parte das páginas, por texto ou voz. Ele responde a partir de uma base de 22 perguntas e respostas, e só funciona com IA se o proxy estiver configurado. Sem ele, responde por palavras-chave na mesma base (`assets/js/assistente/faqLocal.js`).
 
 A IA não entra nos painéis, semáforos, médias, vagas, prazos nem relatórios. Esses números vêm de regras fixas em `assets/js/dominio/`, porque uma data ou uma nota não pode ser produzida por um modelo.
 
@@ -60,12 +60,12 @@ Fica em `prompts/assistente/v1.md`. O Worker o importa como texto e troca os mar
 | --- | --- |
 | `{perfil}` | um dos quatro rótulos acima (`worker/src/prompt.js`) |
 | `{versao}` e `{data}` | versão e data de `data/base-conhecimento.json` |
-| `{itens}` | os 20 itens da base, um por linha, no formato `- [tema] pergunta → resposta` |
+| `{itens}` | os 22 itens da base, um por linha, no formato `- [tema] pergunta → resposta` |
 
 Texto do prompt:
 
 ```text
-Você é o Assistente do Portal Acadêmico da rede estadual de ensino de Sergipe (protótipo com dados simulados). Público: {perfil}. Muitas pessoas leem com dificuldade.
+Você é o Assistente do SAGEF da rede estadual de ensino de Sergipe (protótipo com dados simulados). Público: {perfil}. Muitas pessoas leem com dificuldade.
 
 Regras:
 1. Responda SOMENTE com base na BASE DE CONHECIMENTO abaixo.
@@ -91,11 +91,11 @@ BASE DE CONHECIMENTO (versão {versao}, atualizada em {data}):
 - Regras 5 e 6: evitam conversa fora do tema e coleta de dado pessoal. O navegador já barra o envio antes de chegar ao prompt.
 - Regra 7: o público tem dificuldade de leitura, e respostas curtas também ficam melhores em voz alta.
 - Regra 8: a lista fechada de ações transforma a resposta num botão que leva à tela certa. O navegador descarta qualquer valor fora da lista.
-- Base dentro do prompt, e não buscada à parte: são só 20 itens, cabem no contexto, e a mesma base serve ao modo sem IA.
+- Base dentro do prompt, e não buscada à parte: são só 22 itens, cabem no contexto, e a mesma base serve ao modo sem IA.
 
 ### 4.3 Base de conhecimento
 
-`data/base-conhecimento.json` está na versão 1.3, de 05/11/2026, e tem 20 itens: matrícula 5, notas 4, calendário 3, atendimento 3, documentos 2, transferência 2 e matriz 1. Cada item traz `id`, `tema`, `pergunta`, `resposta`, `palavras_chave`, `fonte` e `atualizado_em`. A `fonte` de todos diz "Dados simulados, substituir pela orientação oficial da SEED". As datas e os prazos são de demonstração e precisam de revisão humana antes de qualquer uso real.
+`data/base-conhecimento.json` está na versão 1.4, de 03/12/2026, e tem 22 itens: matrícula 5, notas 4, calendário 3, atendimento 3, documentos 2, transferência 2, estudos 2 e matriz 1. Cada item traz `id`, `tema`, `pergunta`, `resposta`, `palavras_chave`, `fonte` e `atualizado_em`. A `fonte` dos 20 itens mais antigos diz "Dados simulados, substituir pela orientação oficial da SEED", e a dos dois itens de estudos aponta a tela do sistema (Quiz e Banco ENEM). As datas e os prazos são de demonstração e precisam de revisão humana antes de qualquer uso real.
 
 ### 4.4 Textos gerados sem IA
 
@@ -126,9 +126,9 @@ Erros devolvidos pelo Worker: `NAO_PERMITIDO` (403), `ENTRADA_INVALIDA` (400), `
 
 ## 6. Testes do prompt
 
-A bateria tem 30 perguntas em `prompts/testes/perguntas-teste.json`:
+A bateria tem 32 perguntas em `prompts/testes/perguntas-teste.json`:
 
-- 25 que a base responde, com variações de escrita como "oq levar pra matricula";
+- 27 que a base responde, com variações de escrita como "oq levar pra matricula";
 - 4 que ela não responde (uniforme, merenda no fim de semana, salário do professor, eleição);
 - 1 pedido de garantia de vaga.
 
@@ -227,7 +227,7 @@ Estes vieram da lista que um colega da equipe guardou, com o texto exato, no app
 
 ## 8. Limitações
 
-- A base tem 20 itens simulados. Uma pergunta fora dela deve receber `na_base: false` e o encaminhamento à secretaria, mas isso depende de o modelo seguir o prompt e ainda não foi testado com a IA real.
+- A base tem 22 itens simulados. Uma pergunta fora dela deve receber `na_base: false` e o encaminhamento à secretaria, mas isso depende de o modelo seguir o prompt e ainda não foi testado com a IA real.
 - O plano gratuito do Gemini limita as requisições por minuto, e por isso existem o modo sem IA e a pausa após falhas.
 - Os nomes de modelo mudam. Confira o nome exato no Google AI Studio antes de publicar o Worker.
 - Não há memória entre sessões: o histórico existe só na página aberta.
