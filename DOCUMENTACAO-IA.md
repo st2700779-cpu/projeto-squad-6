@@ -149,9 +149,46 @@ Parte do código foi escrita com o Claude Code. O que ele escreve passa por esta
 
 ### Principais prompts usados
 
-Estes são os pedidos que mais mudaram o projeto, na ordem em que foram feitos. Estão copiados como foram escritos, com abreviações e erros de digitação. O código que cada um gerou está no commit indicado. Os de 07/10 foram recuperados do resumo da conversa, que os cita entre aspas.
+Estes são os pedidos que mais mudaram o sistema, em ordem de data. Só entram pedidos de construção do sistema. Ficam de fora os de publicação, entrega de arquivos e documentação, e os que só geraram um documento, como a auditoria, o plano de funcionalidades e o levantamento de sinais de IA.
 
-Os pedidos de antes de 07/10 não tiveram o texto guardado. Dessa fase só restam as mensagens de commit, como as de 29/09 sobre a interface sóbria e as funcionalidades de acesso, matrícula e documentos.
+### De 24/09 a 07/10: resumo do pedido
+
+O texto original destes pedidos não foi guardado. A tabela traz o resumo do que cada commit fez, na ordem em que foram feitos.
+
+| Data | Pedido (resumo do que o commit fez) | Commits |
+| --- | --- | --- |
+| 24/09 | Criar o Portal Acadêmico completo: visões de família, professor, escola e rede, dados simulados, assistente com IA (proxy) e prompts versionados | `73f68fa` |
+| 24/09 | Criar uma API de dados local que grava matrículas, vagas, turmas e diário | `9b6d50b` |
+| 24/09 | Aplicar os wireframes W1–W17 ao portal, com layout mobile primeiro | `b228515` |
+| 24/09 | Criar a versão mobile do protótipo e deixá-la no visual dos wireframes | `ea77597`, `90e5b54` |
+| 24/09 | Adicionar modo escuro ao portal e ao protótipo | `2ed937c` |
+| 24/09 | Fechar as lacunas do TAP e da EAP com as ideias básicas do MVP: declarações, rematrícula, vários estudantes por responsável, chamada rápida e enturmação | `1adff51` |
+| 29/09 | Executar as melhorias da auditoria: regras separadas por domínio, turmas unificadas, interface padronizada e acessibilidade | não consta neste histórico |
+| 29/09 | Redesenhar o visual: tokens de design, componentes, cabeçalho e menu institucionais, áreas de toque e contraste | não consta neste histórico |
+| 29/09 | Corrigir os sinais de interface "gerada por IA": visual sóbrio, tabelas no lugar de cartões, textos revisados e dados fictícios mais críveis, com as mesmas chaves dos JSON | `5c5ede5`, `d1d28dc`, `592bf5a` |
+| 29/09 | Entrada com cinco acessos e login por perfil, com proteção das páginas | `b7bfc0f` |
+| 29/09 | Tour de primeiro acesso com leitura em voz alta | `57f74e2` |
+| 29/09 | Tirar texto de enchimento e elementos repetidos | `201bb08` |
+| 29/09 | Modo balcão e matrícula para continuar em outro aparelho | `63fd738` |
+| 29/09 | Navegação guiada por voz no portal da família | `24a03be` |
+| 29/09 | Mapa de vagas para a família e para a rede | `38aa5ab` |
+| 29/09 | Declaração com QR Code e página pública de verificação | `df404fa` |
+| 29/09 | Linha do tempo da vida escolar e ficha do estudante | `25f97ec` |
+| 29/09 | Boletim falado semanal | `0782272` |
+| 29/09 | Carteirinha digital do estudante e app instalável (PWA) | `f300f6e` |
+| 29/09 | Painel de impacto dos atos por urgência | `de53dc1` |
+| 29/09 | Mapa de falta de professores habilitados | `1140ee4` |
+| 29/09 | Diário offline com fila e sincronização | `9a9ad1c` |
+| 29/09 | Tirar das telas novas os textos que explicam a implementação e o ruído visual | `1ecd277` |
+| 07/10 | Checklist de prototipação: perfis Responsável, Direção, Coordenação e PROFIN, e painel do aluno por faixa etária | `fd0dfb0` |
+| 07/10 | Checklist do professor (mapa de calor, painel de hoje, observações rápidas), da direção e da coordenação | `7b6267a` |
+| 07/10 | Checklist da secretaria (prazos em cor, central de solicitações, busca com dois códigos) e do PROFIN | `30afba8` |
+| 07/10 | Regras transversais e acabamento; rematrícula dos anos iniciais | `8245e67`, `dad8516`, `8bb38d0` |
+| 07/10 | "Visual vivo": cores mais chamativas, cantos arredondados e relevo nos cartões | `5e218ac`, `848f38b`, `ace565d` |
+
+### De 07/10 a 15/10: texto como foi escrito
+
+Copiados como foram escritos, com abreviações e erros de digitação. Os de 07/10 vêm do resumo da conversa, que os cita entre aspas, e os de 15/10, do registro original.
 
 | Data | Prompt | O que gerou |
 | --- | --- | --- |
@@ -173,6 +210,20 @@ O que se vê nessa lista:
 - Pedir para assumir um papel ("pense como um agente de cada área", "como se fosse um usuário de cada um dos perfis") levou a uma busca por telas e regras que faltavam. Isso gerou o `ANALISE-POR-PERFIL.md` e a lista de funcionalidades da segunda rodada.
 
 Os prompts que falharam, com o ajuste de cada um, estão em `prompts/FALHAS-DE-PROMPT.md`.
+
+### De 19/11 a 09/12: pedidos de um colega
+
+Estes vieram da lista que um colega da equipe guardou, com o texto exato, no app do Claude. As quebras de linha do pedido de 09/12 aparecem como " / ". Ficaram de fora o pedido de 26/11 que era um texto para um slide da apresentação e as frases sobre o pitch nos pedidos de 02/12 e 03/12 (19:27), porque não mudam o sistema.
+
+| Data | Prompt | O que gerou |
+| --- | --- | --- |
+| 19/11 | "agora no projeto quero que faça as seguintes alterações: Falta na matriz da carga horários os componentes curriculares ex história matemática e poder incluir e retirar, no registro de aula acrescentar um campo de observação(exemplo o aluno está na sala mas n na lista ou teve confusão), no plano de aula botar pras pessoas poderem pesquisar os códigos da bncc(clicar ou digitar ele saber oq está informando e se a turma for só de matemática filtrar só os exemplo de matemática),no plano de aula tbm incluir o aula aula(para se referir para o ano todo) e no registro de aula el dise que normalmente puxa do aula aula, alterar no mapa de calor pra já chamar atenção de 5 a 6 pq se baixar da ruim" | Componentes curriculares editáveis em Rede › Matrizes, campo de observação no registro de aula, pesquisa da BNCC (`data/bncc.json`), plano aula a aula com o registro puxando o conteúdo e mapa de calor com atenção de 5,0 a 5,9 e risco abaixo de 5,0 |
+| 23/11 | "Estava olhando o perfil do profin e acho que fica bom colocar  no que aparece no “ver como” do técnico do profin aparecer no do gestor da escola a parte que tem uma tabela de categoria,recebido,executado,saldo e prestação de contas. E pensei para enriquecer a apresentação no perfil do aluno colocar as alunos de ensino medio um banco de questões com questões do enem e com explicações do erro." | Tabela de recursos do PROFIN em uma peça só (`assets/js/componentes/recursos-profin.js`), usada no “Ver como › Gestor da escola” e na Visão da escola; Banco ENEM (`aluno/enem.html`, `assets/js/dominio/enem.js`) com 24 questões no formato da prova, só para o Ensino Médio |
+| 26/11 | "No caso quero que vc faça as alterações no site" (resposta, depois que a IA conferiu a fala de um slide com o portal e apontou três pontos que o sistema ainda não fazia) | Quiz de reforço indicado pelo mapa de calor, habilidade da BNCC em cada pergunta do quiz, simulado com tempo no Banco ENEM e acertos da turma por habilidade no mapa de calor |
+| 02/12 | "“Eu pensei na parte do gestor colocar uma parte de avisos que notifica se a escola dele está com pendências e teria uma confirmação de mensagem lida “ altere isso no sistema" | Tela Avisos e pendências da direção, com Confirmar leitura (`diretor/avisos.html`, `assets/js/dominio/avisos-gestao.js`) |
+| 03/12 | "SAGEF , quero q mude o site todo para esse nome" | O sistema passou a se chamar SAGEF, Sistema de Acompanhamento da Gestão Escolar e Financeira, nas páginas, no cabeçalho e no prompt do assistente |
+| 03/12 | "Quero que altere no sistema um sistema de organização do calendario escolar para o diretor da escola e tambem altere o nome do sistema que está como  “Secretaria de Estado da Educação · Sergipe”" | Calendário escolar da direção (`diretor/calendario.html`, `assets/js/dominio/calendario-escolar.js`); a linha acima do nome no cabeçalho passou a dizer “Gestão Escolar e Financeira” |
+| 09/12 | "Acesso a parte do técnico financeiro apenas / Roupa / Uma parte de tabela consolidada contendo isso / 1 - escolher a dr / 2- aparecer a dr escolhida com todas as escolas daquela dr / -vai aparecer uma tabela de todas as escolas daquela DR com verde se tiver tudo ok e vermelho com as pendências e isso de cada recurso (custeio ,emenda ,merenda,capital ) / Pq um problema que temos que fazer um relatório de olhar escola por escola ,nota por nota , quando fecha o ano precisamos saber se tem alguma escola com pendência se não o profin não libera aquele recurso , então isso iria reduzir o trabalho / Seria um campo mais simplificado ,intuitivo , e sem muitas informações sabe? Se quiser saber clica na pendência que seria o motivo do não repasse do recurso" | Tela Situação por DR no PROFIN, com uma tabela por escola e uma coluna por recurso (`profin/consolidado.html`, `assets/js/dominio/profin-consolidado.js`) |
 
 ## 8. Limitações
 
