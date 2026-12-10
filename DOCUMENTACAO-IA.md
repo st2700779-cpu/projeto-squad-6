@@ -149,42 +149,21 @@ Parte do código foi escrita com o Claude Code. O que ele escreve passa por esta
 
 ### Principais prompts usados
 
-Estes são os pedidos que mais mudaram o sistema, em ordem de data. Só entram pedidos de construção do sistema. Ficam de fora os de publicação, entrega de arquivos e documentação, e os que só geraram um documento, como a auditoria, o plano de funcionalidades e o levantamento de sinais de IA.
+Só os pedidos essenciais para construir o sistema, em ordem de data. Ficam de fora os de publicação, entrega de arquivos e documentação, os que só geraram um documento e os ajustes pequenos.
 
-### De 24/09 a 07/10: resumo do pedido
+### De 24/09 a 07/10: prompts reconstruídos
 
-O texto original destes pedidos não foi guardado. A tabela traz o resumo do que cada commit fez, na ordem em que foram feitos.
+O texto original destes pedidos não foi guardado. Os prompts abaixo foram reconstruídos a partir das mensagens dos commits e dos documentos do projeto: dizem o que foi pedido, mas não são o texto original. Cada linha traz o commit que mostra o resultado.
 
-| Data | Pedido (resumo do que o commit fez) | Commits |
+| Data | Prompt reconstruído | O que gerou |
 | --- | --- | --- |
-| 24/09 | Criar o Portal Acadêmico completo: visões de família, professor, escola e rede, dados simulados, assistente com IA (proxy) e prompts versionados | `73f68fa` |
-| 24/09 | Criar uma API de dados local que grava matrículas, vagas, turmas e diário | `9b6d50b` |
-| 24/09 | Aplicar os wireframes W1–W17 ao portal, com layout mobile primeiro | `b228515` |
-| 24/09 | Criar a versão mobile do protótipo e deixá-la no visual dos wireframes | `ea77597`, `90e5b54` |
-| 24/09 | Adicionar modo escuro ao portal e ao protótipo | `2ed937c` |
-| 24/09 | Fechar as lacunas do TAP e da EAP com as ideias básicas do MVP: declarações, rematrícula, vários estudantes por responsável, chamada rápida e enturmação | `1adff51` |
-| 29/09 | Executar as melhorias da auditoria: regras separadas por domínio, turmas unificadas, interface padronizada e acessibilidade | não consta neste histórico |
-| 29/09 | Redesenhar o visual: tokens de design, componentes, cabeçalho e menu institucionais, áreas de toque e contraste | não consta neste histórico |
-| 29/09 | Corrigir os sinais de interface "gerada por IA": visual sóbrio, tabelas no lugar de cartões, textos revisados e dados fictícios mais críveis, com as mesmas chaves dos JSON | `5c5ede5`, `d1d28dc`, `592bf5a` |
-| 29/09 | Entrada com cinco acessos e login por perfil, com proteção das páginas | `b7bfc0f` |
-| 29/09 | Tour de primeiro acesso com leitura em voz alta | `57f74e2` |
-| 29/09 | Tirar texto de enchimento e elementos repetidos | `201bb08` |
-| 29/09 | Modo balcão e matrícula para continuar em outro aparelho | `63fd738` |
-| 29/09 | Navegação guiada por voz no portal da família | `24a03be` |
-| 29/09 | Mapa de vagas para a família e para a rede | `38aa5ab` |
-| 29/09 | Declaração com QR Code e página pública de verificação | `df404fa` |
-| 29/09 | Linha do tempo da vida escolar e ficha do estudante | `25f97ec` |
-| 29/09 | Boletim falado semanal | `0782272` |
-| 29/09 | Carteirinha digital do estudante e app instalável (PWA) | `f300f6e` |
-| 29/09 | Painel de impacto dos atos por urgência | `de53dc1` |
-| 29/09 | Mapa de falta de professores habilitados | `1140ee4` |
-| 29/09 | Diário offline com fila e sincronização | `9a9ad1c` |
-| 29/09 | Tirar das telas novas os textos que explicam a implementação e o ruído visual | `1ecd277` |
-| 07/10 | Checklist de prototipação: perfis Responsável, Direção, Coordenação e PROFIN, e painel do aluno por faixa etária | `fd0dfb0` |
-| 07/10 | Checklist do professor (mapa de calor, painel de hoje, observações rápidas), da direção e da coordenação | `7b6267a` |
-| 07/10 | Checklist da secretaria (prazos em cor, central de solicitações, busca com dois códigos) e do PROFIN | `30afba8` |
-| 07/10 | Regras transversais e acabamento; rematrícula dos anos iniciais | `8245e67`, `dad8516`, `8bb38d0` |
-| 07/10 | "Visual vivo": cores mais chamativas, cantos arredondados e relevo nos cartões | `5e218ac`, `848f38b`, `ace565d` |
+| 24/09 | "Crie o Portal Acadêmico da rede estadual de Sergipe, com as visões de família, professor, escola e rede, dados simulados, um assistente de matrícula com IA atrás de um proxy e os prompts versionados." | Portal com quatro visões, `worker/`, `prompts/assistente/v1.md` e a bateria de testes (`73f68fa`) |
+| 24/09 | "Aplique os wireframes W1 a W17 ao portal, começando pelo celular." | Telas da família, do assistente, do professor e da secretaria no visual dos wireframes (`b228515`) |
+| 24/09 | "Feche as lacunas do TAP e da EAP com as ideias básicas do MVP: declarações, rematrícula, vários estudantes por responsável, chamada rápida e enturmação." | Essas funções no portal (`1adff51`) |
+| 29/09 | "Faça uma auditoria do sistema e execute as melhorias: regras separadas por domínio, turmas unificadas, interface padronizada e acessibilidade. Depois redesenhe o visual com design tokens, componentes e cabeçalho e menu institucionais." | `assets/js/dominio/`, janelas acessíveis, `MELHORIAS-UI.md` e `tools/verificar-contraste.mjs` |
+| 29/09 | "Levante o que na interface e nos dados parece gerado por IA e corrija: visual sóbrio, tabelas no lugar de cartões, textos revisados e dados fictícios mais críveis, com as mesmas chaves dos JSON." | Interface e dados corrigidos (`5c5ede5`, `d1d28dc`, `592bf5a`); é o caso 2 de `prompts/FALHAS-DE-PROMPT.md` |
+| 29/09 | "Implemente as funcionalidades do plano: login por perfil, tour de primeiro acesso com voz, modo balcão, guia por voz, mapa de vagas, declaração com QR Code, linha do tempo, boletim falado, carteirinha digital (PWA), painel de impacto dos atos, mapa de professores habilitados e diário offline." | Doze funcionalidades novas, em um commit cada, de `b7bfc0f` a `9a9ad1c` |
+| 07/10 | "Confira o checklist de prototipação por perfil (responsável, direção, coordenação, professor, secretaria e PROFIN) e implemente o que falta: painel do aluno por faixa etária, mapa de calor, painel de hoje, prazos em cor, central de solicitações e painel do PROFIN." | Novos perfis e regras de painel, com testes (`fd0dfb0`, `7b6267a`, `30afba8`, `8245e67`) |
 
 ### De 07/10 a 15/10: texto como foi escrito
 
@@ -197,7 +176,6 @@ Copiados como foram escritos, com abreviações e erros de digitação. Os de 07
 | 07/10 | "deixe a ui mais semelhante ao video, lembre das animações também" | Azul-marinho e verde, botão sólido, cartões que aparecem ao rolar (`92ce0ee`). Passou do ponto: ficou redondo e colorido demais (caso 1 de `prompts/FALHAS-DE-PROMPT.md`) |
 | 07/10 | "os layouts estão muito redondos e coloridos, está tirando o profissionalismo da pagina, deixe ela com uma cara mais seria" | Cantos menores, uma só cor de destaque, sem degradês (`9e11e7f`, `cf116e0`) |
 | 07/10 | "faça animações mais dinamicas e suaves, e volte as bordas arredondas anteriores" | Animações com curvas de mola e bordas arredondadas de volta (`b60b6a4`) |
-| 07/10 | "deixe a tela de login centralizada, e adicione as animações dinamicas com o passar do mouse" | Login centralizado e efeitos ao passar o mouse (`ea15ef4`) |
 | 07/10 | "deixe os designs de menu da versão mobile mais enxuto, adicione uma aba de configurações tbm, adicione funcionalidades basicas de  configurações padrão, mas na versão mobile  adicione a aba de modo escuro e claro nas confiugurações apenas na versão mobile" | Menu mobile enxuto, página Configurações e tema claro e escuro só no celular (`f7f732b`) |
 | 07/10 | "faça o wireframe e fluxos" | Pasta `wireframes/` (`51d0068`; `ac57435` chegou a 81 quadros, hoje são 110) |
 | 15/10 | "pense como um dos agentes do sistema, confira esses topicos, analise o sistema e adicione opcoes basicas que vc nao adicionou anteriormente,. certifiquisse de pensar como um agente de cada area que voce colocou antes de fazer para que nao acontecam erros ou coisas faltosas, qualquer duvida estou a disposicao" (com a foto de uma nota da SEED) | Cadastro de escola com ato autorizativo, carga horária por série, cadastro de professor, equipe do PROFIN, declaração de gastos e retorno do PROFIN (`39e258e`) |
