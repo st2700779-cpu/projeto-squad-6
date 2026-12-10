@@ -151,19 +151,19 @@ Parte do código foi escrita com o Claude Code. O que ele escreve passa por esta
 
 Só os pedidos essenciais para construir o sistema, em ordem de data. Ficam de fora os de publicação, entrega de arquivos e documentação, os que só geraram um documento e os ajustes pequenos.
 
-### De 24/09 a 07/10: prompts reconstruídos
+### De 24/09 a 07/10: resumo dos pedidos
 
-O texto original destes pedidos não foi guardado. Os prompts abaixo foram reconstruídos a partir das mensagens dos commits e dos documentos do projeto: dizem o que foi pedido, mas não são o texto original. Cada linha traz o commit que mostra o resultado.
+Resumo do que foi pedido em cada etapa, na ordem em que foi feito. Cada linha traz o commit que mostra o resultado.
 
-| Data | Prompt reconstruído | O que gerou |
+| Data | Pedido (resumo) | O que gerou |
 | --- | --- | --- |
-| 24/09 | "Crie o Portal Acadêmico da rede estadual de Sergipe, com as visões de família, professor, escola e rede, dados simulados, um assistente de matrícula com IA atrás de um proxy e os prompts versionados." | Portal com quatro visões, `worker/`, `prompts/assistente/v1.md` e a bateria de testes (`73f68fa`) |
-| 24/09 | "Aplique os wireframes W1 a W17 ao portal, começando pelo celular." | Telas da família, do assistente, do professor e da secretaria no visual dos wireframes (`b228515`) |
-| 24/09 | "Feche as lacunas do TAP e da EAP com as ideias básicas do MVP: declarações, rematrícula, vários estudantes por responsável, chamada rápida e enturmação." | Essas funções no portal (`1adff51`) |
-| 29/09 | "Faça uma auditoria do sistema e execute as melhorias: regras separadas por domínio, turmas unificadas, interface padronizada e acessibilidade. Depois redesenhe o visual com design tokens, componentes e cabeçalho e menu institucionais." | `assets/js/dominio/`, janelas acessíveis, `MELHORIAS-UI.md` e `tools/verificar-contraste.mjs` |
-| 29/09 | "Levante o que na interface e nos dados parece gerado por IA e corrija: visual sóbrio, tabelas no lugar de cartões, textos revisados e dados fictícios mais críveis, com as mesmas chaves dos JSON." | Interface e dados corrigidos (`5c5ede5`, `d1d28dc`, `592bf5a`); é o caso 2 de `prompts/FALHAS-DE-PROMPT.md` |
-| 29/09 | "Implemente as funcionalidades do plano: login por perfil, tour de primeiro acesso com voz, modo balcão, guia por voz, mapa de vagas, declaração com QR Code, linha do tempo, boletim falado, carteirinha digital (PWA), painel de impacto dos atos, mapa de professores habilitados e diário offline." | Doze funcionalidades novas, em um commit cada, de `b7bfc0f` a `9a9ad1c` |
-| 07/10 | "Confira o checklist de prototipação por perfil (responsável, direção, coordenação, professor, secretaria e PROFIN) e implemente o que falta: painel do aluno por faixa etária, mapa de calor, painel de hoje, prazos em cor, central de solicitações e painel do PROFIN." | Novos perfis e regras de painel, com testes (`fd0dfb0`, `7b6267a`, `30afba8`, `8245e67`) |
+| 24/09 | Criar o Portal Acadêmico da rede estadual de Sergipe, com as visões de família, professor, escola e rede, dados simulados, um assistente de matrícula com IA atrás de um proxy e os prompts versionados. | Portal com quatro visões, `worker/`, `prompts/assistente/v1.md` e a bateria de testes (`73f68fa`) |
+| 24/09 | Aplicar os wireframes W1 a W17 ao portal, começando pelo celular. | Telas da família, do assistente, do professor e da secretaria no visual dos wireframes (`b228515`) |
+| 24/09 | Fechar as lacunas do TAP e da EAP com as ideias básicas do MVP: declarações, rematrícula, vários estudantes por responsável, chamada rápida e enturmação. | Essas funções no portal (`1adff51`) |
+| 29/09 | Fazer uma auditoria do sistema e executar as melhorias: regras separadas por domínio, turmas unificadas, interface padronizada e acessibilidade. Depois, redesenhar o visual com design tokens, componentes e cabeçalho e menu institucionais. | `assets/js/dominio/`, janelas acessíveis, `MELHORIAS-UI.md` e `tools/verificar-contraste.mjs` |
+| 29/09 | Levantar o que na interface e nos dados parece gerado por IA e corrigir: visual sóbrio, tabelas no lugar de cartões, textos revisados e dados fictícios mais críveis, com as mesmas chaves dos JSON. | Interface e dados corrigidos (`5c5ede5`, `d1d28dc`, `592bf5a`); é o caso 2 de `prompts/FALHAS-DE-PROMPT.md` |
+| 29/09 | Implementar as funcionalidades do plano: login por perfil, tour de primeiro acesso com voz, modo balcão, guia por voz, mapa de vagas, declaração com QR Code, linha do tempo, boletim falado, carteirinha digital (PWA), painel de impacto dos atos, mapa de professores habilitados e diário offline. | Doze funcionalidades novas, em um commit cada, de `b7bfc0f` a `9a9ad1c` |
+| 07/10 | Conferir o checklist de prototipação por perfil (responsável, direção, coordenação, professor, secretaria e PROFIN) e implementar o que falta: painel do aluno por faixa etária, mapa de calor, painel de hoje, prazos em cor, central de solicitações e painel do PROFIN. | Novos perfis e regras de painel, com testes (`fd0dfb0`, `7b6267a`, `30afba8`, `8245e67`) |
 
 ### De 07/10 a 15/10: texto como foi escrito
 
