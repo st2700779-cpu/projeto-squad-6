@@ -1,0 +1,21 @@
+{
+  "ano": 2026,
+  "fonte": "Calendário da rede estadual para o protótipo: feriados nacionais, o estadual de 8 de julho, os municipais de Aracaju e os pontos facultativos em que a rede não tem aula. Os bimestres vêm de data/letivo.json.",
+  "datas": [
+    { "inicio": "2026-02-16", "fim": "2026-02-17", "titulo": "Carnaval (ponto facultativo)", "tipo": "facultativo", "semAula": true },
+    { "inicio": "2026-03-17", "titulo": "Aniversário de Aracaju", "tipo": "feriado", "abrangencia": "municipal", "municipio": "Aracaju", "semAula": true },
+    { "inicio": "2026-04-03", "titulo": "Sexta-feira da Paixão", "tipo": "feriado", "abrangencia": "nacional", "semAula": true },
+    { "inicio": "2026-04-21", "titulo": "Tiradentes", "tipo": "feriado", "abrangencia": "nacional", "semAula": true },
+    { "inicio": "2026-05-01", "titulo": "Dia do Trabalhador", "tipo": "feriado", "abrangencia": "nacional", "semAula": true },
+    { "inicio": "2026-06-04", "titulo": "Corpus Christi (ponto facultativo)", "tipo": "facultativo", "semAula": true },
+    { "inicio": "2026-07-08", "titulo": "Emancipação Política de Sergipe", "tipo": "feriado", "abrangencia": "estadual", "semAula": true },
+    { "inicio": "2026-07-13", "fim": "2026-07-24", "titulo": "Recesso escolar do meio do ano", "tipo": "recesso", "semAula": true },
+    { "inicio": "2026-09-07", "titulo": "Independência do Brasil", "tipo": "feriado", "abrangencia": "nacional", "semAula": true },
+    { "inicio": "2026-10-12", "titulo": "Nossa Senhora Aparecida", "tipo": "feriado", "abrangencia": "nacional", "semAula": true },
+    { "inicio": "2026-11-02", "titulo": "Finados", "tipo": "feriado", "abrangencia": "nacional", "semAula": true },
+    { "inicio": "2026-11-15", "titulo": "Proclamação da República", "tipo": "feriado", "abrangencia": "nacional", "semAula": true },
+    { "inicio": "2026-11-20", "titulo": "Dia da Consciência Negra", "tipo": "feriado", "abrangencia": "nacional", "semAula": true },
+    { "inicio": "2026-12-08", "titulo": "Nossa Senhora da Conceição", "tipo": "feriado", "abrangencia": "municipal", "municipio": "Aracaju", "semAula": true },
+    { "inicio": "2026-12-25", "titulo": "Natal", "tipo": "feriado", "abrangencia": "nacional", "semAula": true }
+  ]
+}

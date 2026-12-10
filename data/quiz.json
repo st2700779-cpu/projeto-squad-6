@@ -1,0 +1,141 @@
+{
+  "bancos": [
+    {
+      "id": "mat-1em-b2", "serie": "1ª série EM", "componente": "Matemática", "unidade": "2º bimestre", "topico": "Conjuntos numéricos",
+      "perguntas": [
+        { "enunciado": "Qual das alternativas tem apenas números racionais?", "opcoes": ["√2, π e 0,5", "1/3, 0,25 e −4", "√3, 2 e 5", "π, 1/2 e 7"], "correta": 1, "explicacao": "Número racional é o que pode ser escrito como fração de inteiros. √2, √3 e π não podem.", "habilidade": "EF09MA02" },
+        { "enunciado": "Qual destes números é irracional?", "opcoes": ["0,75", "√9", "√5", "−2/3"], "correta": 2, "explicacao": "√5 não é um quadrado perfeito: a sua forma decimal é infinita e não periódica, por isso é irracional. √9 = 3, 0,75 = 3/4 e −2/3 já são frações de inteiros.", "habilidade": "EF09MA02" },
+        { "enunciado": "Entre quais números inteiros consecutivos está √20?", "opcoes": ["3 e 4", "4 e 5", "5 e 6", "19 e 21"], "correta": 1, "explicacao": "4² = 16 e 5² = 25. Como 20 está entre 16 e 25, √20 está entre 4 e 5 (é cerca de 4,47).", "habilidade": "EF09MA02" },
+        { "enunciado": "Qual é o resultado de (−3) · (−4) + 2?", "opcoes": ["14", "−10", "10", "−14"], "correta": 0, "explicacao": "Menos vezes menos dá mais: (−3) · (−4) = 12, e 12 + 2 = 14.", "habilidade": "EF07MA04" },
+        { "enunciado": "Qual destes números é o maior?", "opcoes": ["−0,5", "−5", "−0,55", "−0,05"], "correta": 3, "explicacao": "Entre números negativos, o maior é o que está mais perto de zero: −0,05.", "habilidade": "EF07MA10" }
+      ]
+    },
+    {
+      "id": "mat-1em-b3", "serie": "1ª série EM", "componente": "Matemática", "unidade": "3º bimestre", "topico": "Funções afim e quadrática",
+      "perguntas": [
+        { "enunciado": "Na função f(x) = 2x + 3, qual é o valor de f(4)?", "opcoes": ["8", "11", "14", "5"], "correta": 1, "explicacao": "Troque x por 4: 2 · 4 + 3 = 11.", "habilidade": "EM13MAT302" },
+        { "enunciado": "O gráfico de uma função afim é:", "opcoes": ["Uma parábola", "Uma circunferência", "Uma reta", "Uma hipérbole"], "correta": 2, "explicacao": "A função afim, f(x) = ax + b, sempre desenha uma reta.", "habilidade": "EM13MAT401" },
+        { "enunciado": "Quais são as raízes de f(x) = x² − 5x + 6?", "opcoes": ["1 e 6", "−2 e −3", "−1 e 6", "2 e 3"], "correta": 3, "explicacao": "x² − 5x + 6 = (x − 2)(x − 3). Os valores que zeram a função são 2 e 3.", "habilidade": "EM13MAT302" },
+        { "enunciado": "A parábola y = x² + 2x + 1 tem a concavidade voltada para:", "opcoes": ["Baixo", "Cima", "A direita", "Nenhum lado"], "correta": 1, "explicacao": "Quando o número que multiplica x² é positivo (aqui, 1), a parábola abre para cima.", "habilidade": "EM13MAT402" },
+        { "enunciado": "Em que ponto a reta f(x) = −3x + 9 corta o eixo x?", "opcoes": ["x = −3", "x = 9", "x = 3", "x = 0"], "correta": 2, "explicacao": "No eixo x, f(x) = 0. Então −3x + 9 = 0, e x = 3.", "habilidade": "EM13MAT401" }
+      ]
+    },
+    {
+      "id": "port-1em-b3", "serie": "1ª série EM", "componente": "Língua Portuguesa", "unidade": "3º bimestre", "topico": "Gêneros textuais e figuras de linguagem",
+      "perguntas": [
+        { "enunciado": "Qual gênero tem como objetivo principal convencer o leitor a comprar um produto?", "opcoes": ["Notícia", "Receita", "Anúncio publicitário", "Verbete de dicionário"], "correta": 2, "explicacao": "O anúncio publicitário usa texto e imagem para persuadir o público a consumir algo.", "habilidade": "EM13LP01" },
+        { "enunciado": "Em “O tempo é um rio que corre”, que figura de linguagem aparece?", "opcoes": ["Metáfora", "Hipérbole", "Ironia", "Onomatopeia"], "correta": 0, "explicacao": "Metáfora compara dois elementos sem usar “como”: o tempo é tratado como se fosse um rio.", "habilidade": "EM13LGG103" },
+        { "enunciado": "Qual é a função principal de uma notícia?", "opcoes": ["Expressar os sentimentos do autor", "Ensinar a fazer algo", "Contar uma história inventada", "Informar sobre fatos recentes"], "correta": 3, "explicacao": "A notícia relata fatos recentes e de interesse público, de forma objetiva.", "habilidade": "EM13LP45" },
+        { "enunciado": "“Choveu tanto que a rua virou um rio.” O exagero nessa frase é uma:", "opcoes": ["Eufemismo", "Hipérbole", "Antítese", "Pleonasmo"], "correta": 1, "explicacao": "Hipérbole é o exagero usado para dar mais força à ideia.", "habilidade": "EM13LGG103" },
+        { "enunciado": "Qual frase está de acordo com a norma-padrão?", "opcoes": ["Fazem dois anos que moro aqui.", "Houveram muitos problemas.", "Faz dois anos que moro aqui.", "Aluga-se casas."], "correta": 2, "explicacao": "Com tempo decorrido, o verbo fazer fica no singular: “Faz dois anos”.", "habilidade": "EM13LGG402" }
+      ]
+    },
+    {
+      "id": "bio-1em-b3", "serie": "1ª série EM", "componente": "Biologia", "unidade": "3º bimestre", "topico": "Citologia",
+      "perguntas": [
+        { "enunciado": "Qual organela produz energia (ATP) na respiração celular?", "opcoes": ["Ribossomo", "Lisossomo", "Complexo golgiense", "Mitocôndria"], "correta": 3, "explicacao": "A mitocôndria é a “usina” da célula: ali a glicose é aproveitada para produzir ATP.", "habilidade": "EM13CNT202" },
+        { "enunciado": "Que estrutura controla a entrada e a saída de substâncias da célula?", "opcoes": ["Membrana plasmática", "Núcleo", "Citoesqueleto", "Parede celular"], "correta": 0, "explicacao": "A membrana plasmática é seletiva: deixa passar umas substâncias e barra outras.", "habilidade": "EM13CNT202" },
+        { "enunciado": "Qual organela existe só em células vegetais e faz a fotossíntese?", "opcoes": ["Mitocôndria", "Centríolo", "Cloroplasto", "Retículo endoplasmático"], "correta": 2, "explicacao": "O cloroplasto tem clorofila e transforma luz em alimento.", "habilidade": "EM13CNT202" },
+        { "enunciado": "Onde fica o DNA em uma célula eucarionte?", "opcoes": ["Nos lisossomos", "No núcleo", "Na membrana", "Nos ribossomos"], "correta": 1, "explicacao": "Nas células eucariontes o material genético fica protegido dentro do núcleo.", "habilidade": "EM13CNT202" },
+        { "enunciado": "Qual é a principal função dos ribossomos?", "opcoes": ["Digerir substâncias", "Armazenar água", "Produzir lipídios", "Fabricar proteínas"], "correta": 3, "explicacao": "Os ribossomos leem as instruções do RNA e montam as proteínas.", "habilidade": "EM13CNT202" }
+      ]
+    },
+    {
+      "id": "fis-1em-b2", "serie": "1ª série EM", "componente": "Física", "unidade": "2º bimestre", "topico": "Grandezas, unidades e notação científica",
+      "perguntas": [
+        { "enunciado": "Qual destas é uma grandeza vetorial?", "opcoes": ["Massa", "Temperatura", "Velocidade", "Tempo"], "correta": 2, "explicacao": "A velocidade precisa de valor, direção e sentido para ficar completa. Massa, temperatura e tempo ficam definidos só pelo valor e pela unidade (são grandezas escalares).", "habilidade": "EM13CNT301" },
+        { "enunciado": "No Sistema Internacional de Unidades (SI), a unidade de massa é o:", "opcoes": ["grama", "quilograma", "newton", "litro"], "correta": 1, "explicacao": "A unidade de massa do SI é o quilograma (kg). O newton mede força, e o litro mede volume.", "habilidade": "EM13CNT301" },
+        { "enunciado": "Como se escreve 0,00045 em notação científica?", "opcoes": ["4,5 × 10⁻⁴", "4,5 × 10⁴", "45 × 10⁻⁵", "0,45 × 10⁻³"], "correta": 0, "explicacao": "Na notação científica, o número antes da potência fica entre 1 e 10: 4,5. A vírgula andou 4 casas para a direita, então o expoente é −4. As opções com 45 e 0,45 têm o mesmo valor, mas não estão na forma científica.", "habilidade": "EM13CNT301" },
+        { "enunciado": "Quantos metros tem 2,5 km?", "opcoes": ["25 m", "250 m", "2 500 m", "25 000 m"], "correta": 2, "explicacao": "1 km = 1 000 m, então 2,5 km = 2,5 × 1 000 = 2 500 m.", "habilidade": "EM13CNT301" },
+        { "enunciado": "Um atleta corre 100 m em 10 s. Qual é a velocidade média dele em km/h?", "opcoes": ["10 km/h", "27,8 km/h", "36 km/h", "360 km/h"], "correta": 2, "explicacao": "100 m em 10 s são 10 m/s. Para passar de m/s para km/h, multiplica-se por 3,6: 10 × 3,6 = 36 km/h. Dividir por 3,6 (27,8) é a conversão ao contrário.", "habilidade": "EM13CNT204" }
+      ]
+    },
+    {
+      "id": "fis-1em-b3", "serie": "1ª série EM", "componente": "Física", "unidade": "3º bimestre", "topico": "Cinemática",
+      "perguntas": [
+        { "enunciado": "Um carro percorre 120 km em 2 h. Qual é a velocidade média?", "opcoes": ["40 km/h", "60 km/h", "80 km/h", "240 km/h"], "correta": 1, "explicacao": "Velocidade média = distância ÷ tempo = 120 ÷ 2 = 60 km/h.", "habilidade": "EM13CNT204" },
+        { "enunciado": "No movimento retilíneo uniforme (MRU), a velocidade é:", "opcoes": ["Constante", "Crescente", "Nula", "Variável"], "correta": 0, "explicacao": "“Uniforme” quer dizer que a velocidade não muda.", "habilidade": "EM13CNT204" },
+        { "enunciado": "Um corpo parte do repouso com aceleração de 3 m/s². Qual é a velocidade após 4 s?", "opcoes": ["7 m/s", "0,75 m/s", "12 m/s", "15 m/s"], "correta": 2, "explicacao": "v = a · t = 3 · 4 = 12 m/s.", "habilidade": "EM13CNT204" },
+        { "enunciado": "Qual é a unidade de aceleração no Sistema Internacional?", "opcoes": ["m/s", "km/h", "m²/s", "m/s²"], "correta": 3, "explicacao": "Aceleração mede quanto a velocidade (m/s) muda a cada segundo: m/s².", "habilidade": "EM13CNT204" },
+        { "enunciado": "72 km/h equivalem a quantos m/s?", "opcoes": ["10 m/s", "20 m/s", "36 m/s", "72 m/s"], "correta": 1, "explicacao": "Divida por 3,6: 72 ÷ 3,6 = 20 m/s.", "habilidade": "EM13CNT204" }
+      ]
+    },
+    {
+      "id": "mat-7-b3", "serie": "7º ano", "componente": "Matemática", "unidade": "3º bimestre", "topico": "Equações do 1º grau",
+      "perguntas": [
+        { "enunciado": "Qual é o valor de x em x + 7 = 15?", "opcoes": ["6", "7", "8", "22"], "correta": 2, "explicacao": "Tire 7 dos dois lados: x = 15 − 7 = 8.", "habilidade": "EF07MA18" },
+        { "enunciado": "Resolva 3x = 21.", "opcoes": ["x = 7", "x = 18", "x = 24", "x = 63"], "correta": 0, "explicacao": "Divida os dois lados por 3: x = 21 ÷ 3 = 7.", "habilidade": "EF07MA18" },
+        { "enunciado": "O dobro de um número, mais 4, é 20. Que número é esse?", "opcoes": ["6", "10", "12", "8"], "correta": 3, "explicacao": "2x + 4 = 20, então 2x = 16 e x = 8.", "habilidade": "EF07MA18" },
+        { "enunciado": "Se 2x − 5 = 9, quanto vale x?", "opcoes": ["2", "7", "4", "14"], "correta": 1, "explicacao": "2x = 9 + 5 = 14, então x = 7.", "habilidade": "EF07MA18" },
+        { "enunciado": "Quanto é (−6) + 10?", "opcoes": ["−16", "−4", "4", "16"], "correta": 2, "explicacao": "Comece em −6 e ande 10 para a direita: chega em 4.", "habilidade": "EF07MA04" }
+      ]
+    },
+    {
+      "id": "cie-7-b3", "serie": "7º ano", "componente": "Ciências", "unidade": "3º bimestre", "topico": "Ecossistemas e cadeia alimentar",
+      "perguntas": [
+        { "enunciado": "Em uma cadeia alimentar, os produtores são:", "opcoes": ["Animais carnívoros", "Seres que fazem fotossíntese, como as plantas", "Fungos decompositores", "Animais herbívoros"], "correta": 1, "explicacao": "Produtores fabricam o próprio alimento usando a luz do sol.", "habilidade": "EF04CI04" },
+        { "enunciado": "Qual é o papel dos decompositores?", "opcoes": ["Transformar restos de seres vivos em nutrientes", "Produzir alimento com a luz", "Caçar outros animais", "Polinizar flores"], "correta": 0, "explicacao": "Fungos e bactérias devolvem os nutrientes ao solo.", "habilidade": "EF04CI04" },
+        { "enunciado": "Um animal que se alimenta só de plantas é:", "opcoes": ["Carnívoro", "Onívoro", "Herbívoro", "Decompositor"], "correta": 2, "explicacao": "Herbívoros comem plantas, como a vaca e o coelho.", "habilidade": "EF04CI04" },
+        { "enunciado": "O conjunto de seres vivos e do ambiente que interagem em um local se chama:", "opcoes": ["População", "Espécie", "Órgão", "Ecossistema"], "correta": 3, "explicacao": "Ecossistema inclui os seres vivos e também a água, o solo, o ar e a luz.", "habilidade": "EF07CI07" },
+        { "enunciado": "Qual destes é um ecossistema aquático?", "opcoes": ["Caatinga", "Rio", "Cerrado", "Deserto"], "correta": 1, "explicacao": "Rios, lagos e mares são ecossistemas aquáticos.", "habilidade": "EF07CI07" }
+      ]
+    },
+    {
+      "id": "geo-7-b2", "serie": "7º ano", "componente": "Geografia", "unidade": "2º bimestre", "topico": "População e regiões do Brasil",
+      "perguntas": [
+        { "enunciado": "Em quantas grandes regiões o IBGE divide o Brasil?", "opcoes": ["3", "4", "5", "27"], "correta": 2, "explicacao": "São 5 grandes regiões: Norte, Nordeste, Centro-Oeste, Sudeste e Sul. O número 27 é o de unidades da federação (26 estados e o Distrito Federal).", "habilidade": "EF07GE09" },
+        { "enunciado": "Sergipe fica em qual região do Brasil?", "opcoes": ["Norte", "Nordeste", "Sudeste", "Centro-Oeste"], "correta": 1, "explicacao": "Sergipe, o menor estado do Brasil em área, fica no Nordeste, entre Alagoas e a Bahia.", "habilidade": "EF07GE09" },
+        { "enunciado": "Onde se concentra a maior parte da população brasileira?", "opcoes": ["No interior da Amazônia", "Na faixa mais próxima do litoral", "No Pantanal", "Distribuída por igual em todo o território"], "correta": 1, "explicacao": "A ocupação do território começou pelo litoral, onde surgiram as maiores cidades. Por isso a população se concentra perto da costa, e regiões como a Amazônia têm baixa densidade.", "habilidade": "EF07GE04" },
+        { "enunciado": "Qual região brasileira tem a maior população?", "opcoes": ["Sudeste", "Nordeste", "Sul", "Norte"], "correta": 0, "explicacao": "O Sudeste (São Paulo, Minas Gerais, Rio de Janeiro e Espírito Santo) é a região mais populosa. O Nordeste vem em segundo lugar.", "habilidade": "EF07GE04" },
+        { "enunciado": "O que é êxodo rural?", "opcoes": ["A saída de pessoas do campo para as cidades", "A saída de pessoas da cidade para o campo", "A chegada de imigrantes estrangeiros ao Brasil", "A mudança de pessoas entre países vizinhos"], "correta": 0, "explicacao": "Êxodo rural é a migração do campo para a cidade, muito forte no Brasil a partir da década de 1950, com a industrialização.", "habilidade": "EF07GE02" }
+      ]
+    },
+    {
+      "id": "geo-7-b3", "serie": "7º ano", "componente": "Geografia", "unidade": "3º bimestre", "topico": "Cartografia",
+      "perguntas": [
+        { "enunciado": "Em um mapa de escala 1:100.000, 1 cm representa quanto na realidade?", "opcoes": ["1 km", "10 km", "100 km", "0,1 km"], "correta": 0, "explicacao": "100.000 cm são 1.000 m, ou seja, 1 km.", "habilidade": "EF06GE08" },
+        { "enunciado": "Que instrumento indica norte, sul, leste e oeste?", "opcoes": ["Termômetro", "Bússola", "Barômetro", "Relógio"], "correta": 1, "explicacao": "A agulha da bússola aponta para o norte magnético.", "habilidade": "EF04GE09" },
+        { "enunciado": "As linhas imaginárias que dividem a Terra em leste e oeste, a partir de Greenwich, são os:", "opcoes": ["Paralelos", "Trópicos", "Meridianos", "Círculos polares"], "correta": 2, "explicacao": "Os meridianos vão de polo a polo; o de Greenwich é o de referência.", "habilidade": "EF07GE09" },
+        { "enunciado": "A linha do Equador divide a Terra em dois hemisférios:", "opcoes": ["Norte e Sul", "Leste e Oeste", "Oriental e Ocidental", "Tropical e Polar"], "correta": 0, "explicacao": "O Equador separa o hemisfério norte do hemisfério sul.", "habilidade": "EF07GE09" },
+        { "enunciado": "Para que serve a legenda de um mapa?", "opcoes": ["Mostrar o nome do autor", "Medir distâncias", "Explicar os símbolos e as cores usados", "Indicar o clima"], "correta": 2, "explicacao": "A legenda diz o que cada símbolo e cada cor significam.", "habilidade": "EF04GE10" }
+      ]
+    },
+    {
+      "id": "port-7-b2", "serie": "7º ano", "componente": "Língua Portuguesa", "unidade": "2º bimestre", "topico": "Notícia, verbo e concordância",
+      "perguntas": [
+        { "enunciado": "Que parte da notícia resume, logo no começo, o fato principal (o quê, quem, quando e onde)?", "opcoes": ["A manchete", "O lide", "A legenda", "O rodapé"], "correta": 1, "explicacao": "O lide é o primeiro parágrafo da notícia e responde às perguntas principais: o quê, quem, quando, onde, como e por quê. A manchete é o título.", "habilidade": "EF69LP03" },
+        { "enunciado": "Em “Os alunos organizaram a feira de ciências”, qual palavra é o verbo?", "opcoes": ["alunos", "organizaram", "feira", "ciências"], "correta": 1, "explicacao": "O verbo indica a ação e é o núcleo da oração: “organizaram”. “Os alunos” é o sujeito, e “a feira de ciências” é o complemento.", "habilidade": "EF07LP04" },
+        { "enunciado": "Qual frase segue a concordância da norma-padrão?", "opcoes": ["Os meninos chegou cedo.", "Faltou dois alunos hoje.", "As provas foram corrigidas ontem.", "Nós vai ao jogo."], "correta": 2, "explicacao": "O verbo concorda com o sujeito: “as provas foram corrigidas”. Nas outras, o certo seria “os meninos chegaram”, “faltaram dois alunos” e “nós vamos”.", "habilidade": "EF07LP06" },
+        { "enunciado": "Qual é o objetivo principal de uma notícia?", "opcoes": ["Convencer o leitor a comprar um produto", "Informar sobre um fato recente de interesse público", "Contar uma história inventada", "Ensinar a fazer uma receita"], "correta": 1, "explicacao": "A notícia relata um fato real e recente. Convencer a comprar é papel do anúncio; contar uma história inventada, do conto; ensinar o passo a passo, da receita.", "habilidade": "EF69LP03" },
+        { "enunciado": "Em “É proibida a entrada de animais”, a palavra “proibida” concorda com:", "opcoes": ["animais", "a entrada", "é", "de"], "correta": 1, "explicacao": "“Proibida” está no feminino singular porque concorda com “a entrada”. Sem o artigo (“É proibido entrada de animais”), a forma fica no masculino.", "habilidade": "EF07LP06" }
+      ]
+    },
+    {
+      "id": "mat-3-b3", "serie": "3º ano", "componente": "Matemática", "unidade": "3º bimestre", "topico": "Somar, subtrair e tabuada",
+      "perguntas": [
+        { "enunciado": "Quanto é 8 + 7?", "opcoes": ["14", "15", "16", "13"], "correta": 1, "explicacao": "8 + 7 = 15.", "habilidade": "EF03MA03" },
+        { "enunciado": "Quanto é 15 − 6?", "opcoes": ["8", "10", "7", "9"], "correta": 3, "explicacao": "15 − 6 = 9.", "habilidade": "EF03MA05" },
+        { "enunciado": "Quanto é 3 × 4?", "opcoes": ["12", "7", "10", "14"], "correta": 0, "explicacao": "3 × 4 é o mesmo que 3 + 3 + 3 + 3 = 12.", "habilidade": "EF03MA03" },
+        { "enunciado": "Maria tinha 20 figurinhas e deu 5 para o irmão. Com quantas ela ficou?", "opcoes": ["25", "10", "15", "16"], "correta": 2, "explicacao": "20 − 5 = 15 figurinhas.", "habilidade": "EF03MA06" }
+      ]
+    },
+    {
+      "id": "port-3-b3", "serie": "3º ano", "componente": "Língua Portuguesa", "unidade": "3º bimestre", "topico": "Sílabas, letras e plural",
+      "perguntas": [
+        { "enunciado": "Quantas sílabas tem a palavra BORBOLETA?", "opcoes": ["3", "4", "5", "2"], "correta": 1, "explicacao": "BOR-BO-LE-TA: quatro sílabas.", "habilidade": "EF03LP05" },
+        { "enunciado": "Qual palavra começa com a mesma letra de CASA?", "opcoes": ["Gato", "Bola", "Dado", "Cavalo"], "correta": 3, "explicacao": "CAVALO começa com C, como CASA.", "habilidade": "EF03LP01" },
+        { "enunciado": "Qual é o plural de FLOR?", "opcoes": ["Flores", "Flors", "Florzes", "Flor"], "correta": 0, "explicacao": "Quando a palavra termina em R, o plural leva ES: flores.", "habilidade": "EF35LP07" },
+        { "enunciado": "Qual palavra está escrita certinha?", "opcoes": ["Chícara", "Xicára", "Xícara", "Chicara"], "correta": 2, "explicacao": "A escrita certa é XÍCARA, com X e acento no I.", "habilidade": "EF35LP13" }
+      ]
+    },
+    {
+      "id": "cie-3-b3", "serie": "3º ano", "componente": "Ciências", "unidade": "3º bimestre", "topico": "Seres vivos",
+      "perguntas": [
+        { "enunciado": "Qual destes é um ser vivo?", "opcoes": ["Pedra", "Mesa", "Árvore", "Carro"], "correta": 2, "explicacao": "A árvore nasce, cresce e morre. Pedra, mesa e carro não.", "habilidade": "EF02CI04" },
+        { "enunciado": "O que as plantas precisam para crescer?", "opcoes": ["Só barulho", "Água, luz do sol e ar", "Só areia", "Nada"], "correta": 1, "explicacao": "Sem água, luz e ar a planta não consegue fazer o próprio alimento.", "habilidade": "EF02CI05" },
+        { "enunciado": "Qual animal vive na água?", "opcoes": ["Peixe", "Cachorro", "Galinha", "Vaca"], "correta": 0, "explicacao": "O peixe respira na água com as brânquias.", "habilidade": "EF03CI04" },
+        { "enunciado": "Que parte da planta fica embaixo da terra?", "opcoes": ["Folha", "Flor", "Fruto", "Raiz"], "correta": 3, "explicacao": "A raiz prende a planta no solo e absorve água.", "habilidade": "EF02CI06" }
+      ]
+    }
+  ]
+}

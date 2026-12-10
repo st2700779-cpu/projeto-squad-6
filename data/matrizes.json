@@ -1,0 +1,466 @@
+{
+  "curso": "Ensino Médio — Formação Geral Básica",
+  "versoes": [
+    {
+      "versao": "2025",
+      "aplicacao": "Estudantes que entraram a partir de 2025 (1ª e 2ª séries)",
+      "componentes": [
+        [
+          "Língua Portuguesa",
+          4,
+          3,
+          3
+        ],
+        [
+          "Matemática",
+          4,
+          3,
+          3
+        ],
+        [
+          "Física",
+          2,
+          2,
+          2
+        ],
+        [
+          "Química",
+          2,
+          2,
+          2
+        ],
+        [
+          "Biologia",
+          2,
+          2,
+          2
+        ],
+        [
+          "História",
+          2,
+          2,
+          2
+        ],
+        [
+          "Geografia",
+          2,
+          2,
+          2
+        ],
+        [
+          "Filosofia",
+          1,
+          1,
+          1
+        ],
+        [
+          "Sociologia",
+          1,
+          1,
+          1
+        ],
+        [
+          "Inglês",
+          2,
+          2,
+          1
+        ],
+        [
+          "Educação Física",
+          2,
+          1,
+          1
+        ],
+        [
+          "Arte",
+          1,
+          1,
+          1
+        ],
+        [
+          "Educação Digital e Computação",
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "versao": "2023",
+      "aplicacao": "Estudantes que entraram em 2024 (3ª série)",
+      "componentes": [
+        [
+          "Língua Portuguesa",
+          3,
+          3,
+          3
+        ],
+        [
+          "Matemática",
+          3,
+          3,
+          3
+        ],
+        [
+          "Física",
+          2,
+          2,
+          2
+        ],
+        [
+          "Química",
+          2,
+          2,
+          2
+        ],
+        [
+          "Biologia",
+          2,
+          2,
+          2
+        ],
+        [
+          "História",
+          2,
+          2,
+          2
+        ],
+        [
+          "Geografia",
+          2,
+          2,
+          2
+        ],
+        [
+          "Filosofia",
+          1,
+          1,
+          1
+        ],
+        [
+          "Sociologia",
+          1,
+          1,
+          1
+        ],
+        [
+          "Inglês",
+          2,
+          2,
+          2
+        ],
+        [
+          "Educação Física",
+          2,
+          2,
+          1
+        ],
+        [
+          "Arte",
+          1,
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "fundamental": {
+    "curso": "Ensino Fundamental — Anos Finais",
+    "versao": "2025",
+    "aplicacao": "Todas as turmas do 6º ao 9º ano",
+    "series": [
+      "6º ano",
+      "7º ano",
+      "8º ano",
+      "9º ano"
+    ],
+    "componentes": [
+      [
+        "Língua Portuguesa",
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        "Matemática",
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        "Ciências",
+        3,
+        3,
+        3,
+        3
+      ],
+      [
+        "História",
+        3,
+        3,
+        3,
+        3
+      ],
+      [
+        "Geografia",
+        3,
+        3,
+        3,
+        3
+      ],
+      [
+        "Arte",
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        "Inglês",
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        "Educação Física",
+        2,
+        2,
+        2,
+        2
+      ]
+    ]
+  },
+  "porEtapa": {
+    "Ensino Fundamental — Anos Iniciais": {
+      "versao": "2025",
+      "aplicacao": "Todas as turmas do 1º ao 5º ano",
+      "series": [
+        "1º ano",
+        "2º ano",
+        "3º ano",
+        "4º ano",
+        "5º ano"
+      ],
+      "componentes": [
+        [
+          "Língua Portuguesa",
+          7,
+          7,
+          7,
+          6,
+          6
+        ],
+        [
+          "Matemática",
+          7,
+          7,
+          7,
+          6,
+          6
+        ],
+        [
+          "Ciências",
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        [
+          "História",
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          "Geografia",
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          "Arte",
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          "Educação Física",
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          "Inglês",
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      ]
+    },
+    "EJA — Ensino Fundamental": {
+      "versao": "2025",
+      "aplicacao": "Todas as turmas da EJA Fundamental",
+      "series": [
+        "EJA EF — Etapa I",
+        "EJA EF — Etapa II",
+        "EJA EF — Etapa III",
+        "EJA EF — Etapa IV"
+      ],
+      "componentes": [
+        [
+          "Língua Portuguesa",
+          8,
+          8,
+          6,
+          6
+        ],
+        [
+          "Matemática",
+          8,
+          8,
+          6,
+          6
+        ],
+        [
+          "Ciências",
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          "História",
+          2,
+          2,
+          3,
+          3
+        ],
+        [
+          "Geografia",
+          2,
+          2,
+          3,
+          3
+        ],
+        [
+          "Arte",
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          "Inglês",
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          "Educação Física",
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "EJA — Ensino Médio": {
+      "versao": "2025",
+      "aplicacao": "Todas as turmas da EJA Médio",
+      "series": [
+        "EJA EM — Etapa I",
+        "EJA EM — Etapa II",
+        "EJA EM — Etapa III"
+      ],
+      "componentes": [
+        [
+          "Língua Portuguesa",
+          4,
+          4,
+          4
+        ],
+        [
+          "Matemática",
+          4,
+          4,
+          4
+        ],
+        [
+          "Física",
+          2,
+          2,
+          2
+        ],
+        [
+          "Química",
+          2,
+          2,
+          2
+        ],
+        [
+          "Biologia",
+          2,
+          2,
+          2
+        ],
+        [
+          "História",
+          2,
+          2,
+          2
+        ],
+        [
+          "Geografia",
+          2,
+          2,
+          2
+        ],
+        [
+          "Filosofia",
+          1,
+          1,
+          1
+        ],
+        [
+          "Sociologia",
+          1,
+          1,
+          1
+        ],
+        [
+          "Inglês",
+          2,
+          2,
+          2
+        ],
+        [
+          "Arte",
+          1,
+          1,
+          1
+        ],
+        [
+          "Educação Física",
+          2,
+          2,
+          2
+        ]
+      ]
+    }
+  }
+}

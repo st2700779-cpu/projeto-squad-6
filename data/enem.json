@@ -1,0 +1,788 @@
+{
+  "sobre": "Questões inéditas no estilo do ENEM (texto-base, 5 alternativas, uma habilidade da BNCC do Ensino Médio), escritas para o protótipo. Não são itens oficiais do Inep. Cada alternativa errada traz o porquê do erro; a correta traz a resolução.",
+  "provasOficiais": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos",
+  "questoes": [
+    {
+      "id": "mat-01",
+      "area": "matematica",
+      "componente": "Matemática",
+      "assunto": "Porcentagem: aumentos e descontos sucessivos",
+      "habilidade": "EM13MAT104",
+      "dificuldade": "facil",
+      "enunciado": "Em um município, o preço médio da cesta básica era de R$ 600,00. No mês seguinte, subiu 10%. No outro mês, caiu 10% em relação ao preço do mês anterior. Ao fim desses dois meses, o preço médio da cesta básica era de",
+      "alternativas": [
+        {
+          "texto": "R$ 540,00.",
+          "porque": "Você aplicou a queda de 10% direto sobre o preço inicial (600 − 60) e deixou de fora o aumento do primeiro mês."
+        },
+        {
+          "texto": "R$ 594,00."
+        },
+        {
+          "texto": "R$ 600,00.",
+          "porque": "Aumento e queda de mesma porcentagem não se anulam. A queda de 10% é calculada sobre R$ 660,00, um valor maior que o inicial: o preço cai R$ 66,00, mais do que os R$ 60,00 que tinha subido."
+        },
+        {
+          "texto": "R$ 606,00.",
+          "porque": "Você percebeu que a variação total é de 1%, mas trocou o sinal: 1,10 × 0,90 = 0,99, ou seja, o preço final é 1% menor que o inicial, não maior."
+        },
+        {
+          "texto": "R$ 660,00.",
+          "porque": "Esse é o preço depois do aumento. Faltou aplicar a queda de 10% do segundo mês."
+        }
+      ],
+      "correta": 1,
+      "resolucao": "Cada variação percentual multiplica o preço: subir 10% é multiplicar por 1,10, e cair 10% é multiplicar por 0,90. Então 600 × 1,10 = 660 e 660 × 0,90 = 594. Atalho: 600 × 1,10 × 0,90 = 600 × 0,99 = 594, isto é, 1% abaixo do preço inicial."
+    },
+    {
+      "id": "mat-02",
+      "area": "matematica",
+      "componente": "Matemática",
+      "assunto": "Média, moda e mediana",
+      "habilidade": "EM13MAT316",
+      "dificuldade": "media",
+      "texto": "Tempo, em minutos, que um estudante levou de casa até a escola em sete dias de aula: 18, 20, 20, 22, 25, 25 e 45. No último dia, o ônibus quebrou no caminho.",
+      "enunciado": "O estudante quer informar à escola o tempo típico do trajeto, sem que o dia do ônibus quebrado distorça o valor. A medida mais adequada e o seu valor são",
+      "alternativas": [
+        {
+          "texto": "a mediana, 22 minutos."
+        },
+        {
+          "texto": "a média, 25 minutos.",
+          "porque": "A média é mesmo 25 minutos (175 ÷ 7), mas ela é puxada para cima justamente pelo dia atípico de 45 minutos, que o estudante queria deixar de fora."
+        },
+        {
+          "texto": "a moda, 20 minutos.",
+          "porque": "Este conjunto tem duas modas, 20 e 25 (cada uma aparece duas vezes). Uma medida com dois valores não serve para indicar um único tempo típico."
+        },
+        {
+          "texto": "a média, 22 minutos.",
+          "porque": "Você chegou ao valor certo, mas com o nome trocado: 22 é a mediana. A média dos sete tempos é 175 ÷ 7 = 25."
+        },
+        {
+          "texto": "a mediana, 25 minutos.",
+          "porque": "A medida está certa, mas o valor não: com os sete tempos em ordem, a mediana é o 4º valor, que é 22. O valor 25 é a média."
+        }
+      ],
+      "correta": 0,
+      "resolucao": "Em ordem: 18, 20, 20, 22, 25, 25, 45. Com 7 valores, a mediana é o 4º: 22 minutos. A mediana não muda se o maior valor aumentar (troque 45 por 90 e ela continua 22), por isso resiste a valores atípicos. A média seria 175 ÷ 7 = 25, influenciada pelo dia de 45 minutos."
+    },
+    {
+      "id": "mat-03",
+      "area": "matematica",
+      "componente": "Matemática",
+      "assunto": "Função afim",
+      "habilidade": "EM13MAT302",
+      "dificuldade": "facil",
+      "enunciado": "Um aplicativo de transporte cobra uma taxa fixa de R$ 5,00 por corrida mais R$ 2,50 por quilômetro rodado. Com R$ 40,00, a maior distância, em quilômetro, que uma pessoa consegue percorrer em uma única corrida é",
+      "alternativas": [
+        {
+          "texto": "7",
+          "porque": "Você dividiu os R$ 35,00 pela taxa fixa (R$ 5,00). A taxa fixa é paga uma vez só; o que depende da distância é o valor por quilômetro, R$ 2,50."
+        },
+        {
+          "texto": "14"
+        },
+        {
+          "texto": "16",
+          "porque": "Você dividiu os R$ 40,00 por R$ 2,50 e esqueceu a taxa fixa: dos R$ 40,00, R$ 5,00 já vão para ela."
+        },
+        {
+          "texto": "18",
+          "porque": "Você somou a taxa fixa ao dinheiro disponível (40 + 5) em vez de descontá-la."
+        },
+        {
+          "texto": "87,5",
+          "porque": "Você multiplicou R$ 35,00 por R$ 2,50. Para saber quantos quilômetros cabem no dinheiro, é preciso dividir o valor pelo preço de cada quilômetro."
+        }
+      ],
+      "correta": 1,
+      "resolucao": "O preço da corrida é P(x) = 5 + 2,5x, com x em quilômetros. Para P(x) = 40: 2,5x = 40 − 5 = 35, então x = 35 ÷ 2,5 = 14 km. Confira: 5 + 2,5 × 14 = 5 + 35 = 40."
+    },
+    {
+      "id": "mat-04",
+      "area": "matematica",
+      "componente": "Matemática",
+      "assunto": "Probabilidade em retiradas sem reposição",
+      "habilidade": "EM13MAT312",
+      "dificuldade": "media",
+      "enunciado": "Para sortear quem vai apresentar um trabalho, uma professora coloca em uma caixa 5 fichas iguais: 3 com nomes de meninas e 2 com nomes de meninos. Ela retira duas fichas, uma depois da outra, sem devolver a primeira à caixa. A probabilidade de as duas fichas serem de meninas é",
+      "alternativas": [
+        {
+          "texto": "3/20",
+          "porque": "Você contou os pares de meninas sem levar em conta a ordem (são 3) e dividiu pelo total de retiradas em ordem (5 × 4 = 20). As duas contagens precisam seguir o mesmo critério: com ordem, são 3 × 2 = 6 casos favoráveis em 20."
+        },
+        {
+          "texto": "6/25",
+          "porque": "Na segunda retirada você tirou uma menina do numerador (2), mas manteve 5 fichas no total. Sem devolver a primeira, sobram 4 fichas na caixa."
+        },
+        {
+          "texto": "3/10"
+        },
+        {
+          "texto": "9/25",
+          "porque": "Você calculou como se a primeira ficha voltasse para a caixa (3/5 × 3/5). Sem reposição, a segunda retirada tem uma menina e uma ficha a menos: 2/4."
+        },
+        {
+          "texto": "3/5",
+          "porque": "Essa é a chance de só a primeira ficha ser de menina. A pergunta pede as duas, então é preciso multiplicar pela chance da segunda, 2/4."
+        }
+      ],
+      "correta": 2,
+      "resolucao": "Primeira ficha de menina: 3/5. Depois dela, sobram 4 fichas, 2 de meninas: 2/4. Como as duas coisas precisam acontecer, multiplicamos: 3/5 × 2/4 = 6/20 = 3/10, ou seja, 30%."
+    },
+    {
+      "id": "mat-05",
+      "area": "matematica",
+      "componente": "Matemática",
+      "assunto": "Volume do cilindro",
+      "habilidade": "EM13MAT309",
+      "dificuldade": "media",
+      "enunciado": "Uma escola do semiárido sergipano vai construir uma cisterna cilíndrica para guardar a água da chuva. Por dentro, ela terá 2 m de raio e 1,5 m de altura. Considere π = 3 e 1 m³ = 1 000 litros. Cheia, a cisterna guardará",
+      "alternativas": [
+        {
+          "texto": "18 litros.",
+          "porque": "Você calculou o volume certo, 18 m³, mas esqueceu de converter para litros: cada metro cúbico tem 1 000 litros."
+        },
+        {
+          "texto": "1 800 litros.",
+          "porque": "A conversão está errada: 1 m³ equivale a 1 000 litros, não a 100. São 18 × 1 000 = 18 000 litros."
+        },
+        {
+          "texto": "9 000 litros.",
+          "porque": "Você usou o raio sem elevar ao quadrado (3 × 2 × 1,5 = 9). O volume do cilindro é π · r² · h: o raio entra ao quadrado, 2² = 4."
+        },
+        {
+          "texto": "18 000 litros."
+        },
+        {
+          "texto": "72 000 litros.",
+          "porque": "Você usou o diâmetro (4 m) no lugar do raio: 3 × 4² × 1,5 = 72. O raio é a metade do diâmetro e já foi dado: 2 m."
+        }
+      ],
+      "correta": 3,
+      "resolucao": "V = π · r² · h = 3 × 2² × 1,5 = 3 × 4 × 1,5 = 18 m³. Como 1 m³ = 1 000 L, a cisterna guarda 18 × 1 000 = 18 000 litros."
+    },
+    {
+      "id": "mat-06",
+      "area": "matematica",
+      "componente": "Matemática",
+      "assunto": "Juros compostos",
+      "habilidade": "EM13MAT303",
+      "dificuldade": "dificil",
+      "enunciado": "Uma pessoa pegou R$ 1 000,00 emprestados a juros compostos de 10% ao mês e vai pagar tudo de uma vez ao fim de 3 meses. O valor dos juros, isto é, o que ela pagará além dos R$ 1 000,00, é",
+      "alternativas": [
+        {
+          "texto": "R$ 100,00.",
+          "porque": "Esses são os juros de um mês só. O empréstimo dura 3 meses."
+        },
+        {
+          "texto": "R$ 210,00.",
+          "porque": "Esses são os juros compostos de 2 meses (1 000 × 1,1 × 1,1 − 1 000). Faltou o terceiro mês."
+        },
+        {
+          "texto": "R$ 300,00.",
+          "porque": "Esse seria o valor com juros simples (10% de 1 000 por mês, três vezes). Nos juros compostos, cada mês cobra 10% sobre o valor que já inclui os juros anteriores."
+        },
+        {
+          "texto": "R$ 331,00."
+        },
+        {
+          "texto": "R$ 1 331,00.",
+          "porque": "Esse é o montante, ou seja, o total a pagar (empréstimo mais juros). A pergunta pede só os juros: 1 331 − 1 000."
+        }
+      ],
+      "correta": 3,
+      "resolucao": "Nos juros compostos, cada mês multiplica a dívida por 1,10: 1 000 → 1 100 → 1 210 → 1 331. Em uma conta só: 1 000 × 1,1³ = 1 000 × 1,331 = 1 331. Os juros são o montante menos o valor emprestado: 1 331 − 1 000 = R$ 331,00."
+    },
+    {
+      "id": "nat-01",
+      "area": "natureza",
+      "componente": "Física",
+      "assunto": "Velocidade média",
+      "habilidade": "EM13CNT204",
+      "dificuldade": "media",
+      "enunciado": "Um ônibus faz uma viagem de 120 km entre duas cidades. Nos primeiros 60 km, mantém velocidade média de 60 km/h. Nos 60 km restantes, por causa de obras na pista, a velocidade média cai para 40 km/h. A velocidade média do ônibus na viagem inteira foi de",
+      "alternativas": [
+        {
+          "texto": "40 km/h.",
+          "porque": "Essa é a velocidade só do trecho em obras. A velocidade média da viagem considera a distância total e o tempo total."
+        },
+        {
+          "texto": "48 km/h."
+        },
+        {
+          "texto": "50 km/h.",
+          "porque": "Você tirou a média das duas velocidades ((60 + 40) ÷ 2). Isso só daria certo se o ônibus passasse o mesmo tempo em cada trecho; aqui ele passa mais tempo no trecho lento (1,5 h contra 1 h)."
+        },
+        {
+          "texto": "60 km/h.",
+          "porque": "Essa é a velocidade só do primeiro trecho. O trecho em obras deixa a viagem mais lenta."
+        },
+        {
+          "texto": "100 km/h.",
+          "porque": "Você somou as duas velocidades. Velocidade média é a distância total dividida pelo tempo total."
+        }
+      ],
+      "correta": 1,
+      "resolucao": "Tempo no 1º trecho: 60 ÷ 60 = 1 h. No 2º: 60 ÷ 40 = 1,5 h. Tempo total: 2,5 h. Velocidade média = distância total ÷ tempo total = 120 ÷ 2,5 = 48 km/h."
+    },
+    {
+      "id": "nat-02",
+      "area": "natureza",
+      "componente": "Física",
+      "assunto": "Energia elétrica e consumo",
+      "habilidade": "EM13CNT106",
+      "dificuldade": "media",
+      "enunciado": "Em uma casa, um chuveiro elétrico de 5 500 W fica ligado 20 minutos por dia, durante 30 dias. A tarifa de energia é de R$ 0,80 por quilowatt-hora (kWh). O custo mensal dos banhos com esse chuveiro é de, aproximadamente,",
+      "alternativas": [
+        {
+          "texto": "R$ 1,47.",
+          "porque": "Esse é o custo de um dia só (5,5 kW × 1/3 h × R$ 0,80). O enunciado pede o mês: 30 dias."
+        },
+        {
+          "texto": "R$ 26,40.",
+          "porque": "Você escreveu 20 minutos como 0,2 hora. Uma hora tem 60 minutos, então 20 minutos são 20/60 = 1/3 de hora (cerca de 0,33 h)."
+        },
+        {
+          "texto": "R$ 44,00."
+        },
+        {
+          "texto": "R$ 55,00.",
+          "porque": "55 é a energia consumida no mês, em kWh, e não o custo. Falta multiplicar pela tarifa: 55 × R$ 0,80."
+        },
+        {
+          "texto": "R$ 2 640,00.",
+          "porque": "Você usou 20 horas por dia em vez de 20 minutos. Converta o tempo para horas antes: 20 min = 1/3 h."
+        }
+      ],
+      "correta": 2,
+      "resolucao": "Potência: 5 500 W = 5,5 kW. Tempo no mês: 20 min × 30 = 600 min = 10 h. Energia: E = P · t = 5,5 × 10 = 55 kWh. Custo: 55 × 0,80 = R$ 44,00."
+    },
+    {
+      "id": "nat-03",
+      "area": "natureza",
+      "componente": "Química",
+      "assunto": "Concentração e diluição de soluções",
+      "habilidade": "EM13CNT104",
+      "dificuldade": "facil",
+      "enunciado": "O rótulo de um desinfetante concentrado informa que ele tem 60 g/L de princípio ativo e orienta: para limpar pisos, coloque 250 mL do produto em um balde e complete com água até 1 L. Na solução pronta para uso, a concentração do princípio ativo é de",
+      "alternativas": [
+        {
+          "texto": "15 g/L."
+        },
+        {
+          "texto": "20 g/L.",
+          "porque": "Você dividiu a massa de princípio ativo (15 g) pela água acrescentada (750 mL). A concentração usa o volume final da solução, que é 1 L."
+        },
+        {
+          "texto": "45 g/L.",
+          "porque": "Você subtraiu (60 − 15). Diluir não é tirar uma quantidade da concentração: a mesma massa de princípio ativo passa a ocupar um volume maior."
+        },
+        {
+          "texto": "60 g/L.",
+          "porque": "Essa é a concentração do produto antes de diluir. Ao acrescentar água, a massa de princípio ativo continua a mesma, mas o volume aumenta, então a concentração diminui."
+        },
+        {
+          "texto": "240 g/L.",
+          "porque": "Você dividiu 60 por 0,25 em vez de multiplicar. Diluir sempre diminui a concentração; um resultado maior que 60 g/L é sinal de conta invertida."
+        }
+      ],
+      "correta": 0,
+      "resolucao": "Em 250 mL (0,25 L) do concentrado há 60 × 0,25 = 15 g de princípio ativo. Essa massa fica em 1 L de solução: 15 g ÷ 1 L = 15 g/L. Pela fórmula da diluição: C1 · V1 = C2 · V2 → 60 × 0,25 = C2 × 1 → C2 = 15 g/L."
+    },
+    {
+      "id": "nat-04",
+      "area": "natureza",
+      "componente": "Química",
+      "assunto": "Estequiometria",
+      "habilidade": "EM13CNT101",
+      "dificuldade": "dificil",
+      "texto": "Equação da combustão completa do metano, principal componente do gás natural: CH4 + 2 O2 → CO2 + 2 H2O. Massas molares: C = 12 g/mol; H = 1 g/mol; O = 16 g/mol.",
+      "enunciado": "A queima completa de 32 g de metano produz uma massa de gás carbônico (CO2) de",
+      "alternativas": [
+        {
+          "texto": "32 g.",
+          "porque": "Você supôs que a massa de CO2 seria igual à de metano. A massa se conserva na reação como um todo (reagentes = produtos), e não de uma substância para outra."
+        },
+        {
+          "texto": "44 g.",
+          "porque": "44 g é a massa de 1 mol de CO2. Mas 32 g de metano são 2 mols (32 ÷ 16), e cada mol de metano forma 1 mol de CO2."
+        },
+        {
+          "texto": "72 g.",
+          "porque": "Essa é a massa de água formada (2 mols de CH4 → 4 mols de H2O → 4 × 18 g). A pergunta pede o gás carbônico."
+        },
+        {
+          "texto": "88 g."
+        },
+        {
+          "texto": "176 g.",
+          "porque": "Você usou o coeficiente do oxigênio (2) como se fosse a proporção entre metano e CO2. Na equação, 1 CH4 forma 1 CO2."
+        }
+      ],
+      "correta": 3,
+      "resolucao": "Massa molar do CH4 = 12 + 4 × 1 = 16 g/mol, então 32 g = 2 mol. Pela equação, 1 mol de CH4 forma 1 mol de CO2, logo 2 mol de CO2. Massa molar do CO2 = 12 + 2 × 16 = 44 g/mol: 2 × 44 = 88 g. Confira pela conservação da massa: 32 g de CH4 + 128 g de O2 = 160 g = 88 g de CO2 + 72 g de H2O."
+    },
+    {
+      "id": "nat-05",
+      "area": "natureza",
+      "componente": "Biologia",
+      "assunto": "Genética: herança recessiva",
+      "habilidade": "EM13CNT205",
+      "dificuldade": "media",
+      "texto": "O tipo mais comum de albinismo é condicionado por um alelo recessivo (a): só a pessoa com genótipo aa é albina.",
+      "enunciado": "Um casal em que nenhum dos dois é albino teve o primeiro filho albino. A probabilidade de o segundo filho do casal também ser albino é de",
+      "alternativas": [
+        {
+          "texto": "0%.",
+          "porque": "Talvez você tenha pensado que, como o “um em quatro” já aconteceu, não se repete. Cada gestação é independente: a chance é a mesma a cada filho. E pais sem albinismo podem ter filhos albinos, como mostra o primeiro filho."
+        },
+        {
+          "texto": "12,5%.",
+          "porque": "Você multiplicou 1/4 por 1/2, como se a pergunta pedisse também o sexo da criança (por exemplo, “menina albina”). A pergunta pede só ser albino."
+        },
+        {
+          "texto": "25%."
+        },
+        {
+          "texto": "50%.",
+          "porque": "50% seria o resultado se um dos pais fosse albino (Aa × aa). Aqui, nenhum dos dois é albino, mas os dois têm o alelo a: o cruzamento é Aa × Aa."
+        },
+        {
+          "texto": "75%.",
+          "porque": "75% é a chance de o filho NÃO ser albino (AA ou Aa). A pergunta pede a chance de ser albino (aa)."
+        }
+      ],
+      "correta": 2,
+      "resolucao": "Se o primeiro filho é aa, ele recebeu um alelo a de cada um dos pais. Como os pais não são albinos, os dois são Aa. No cruzamento Aa × Aa, os filhos podem ser AA (1/4), Aa (2/4) ou aa (1/4). A chance de ser albino é 1/4 = 25%, em cada gestação."
+    },
+    {
+      "id": "nat-06",
+      "area": "natureza",
+      "componente": "Biologia",
+      "assunto": "Cadeias alimentares e acúmulo de poluentes",
+      "habilidade": "EM13CNT203",
+      "dificuldade": "media",
+      "texto": "Cadeia alimentar de uma lagoa: fitoplâncton → zooplâncton → peixe pequeno → peixe grande → garça. Um agrotóxico que não é degradado pelos organismos e se acumula na gordura dos tecidos chegou à água da lagoa.",
+      "enunciado": "Depois de algum tempo, a maior concentração desse agrotóxico nos tecidos é esperada",
+      "alternativas": [
+        {
+          "texto": "no fitoplâncton, porque ele absorve o agrotóxico direto da água.",
+          "porque": "O fitoplâncton é o primeiro a absorver, mas cada organismo do nível seguinte come muitos deles e acumula o que todos tinham. A concentração aumenta a cada nível da cadeia."
+        },
+        {
+          "texto": "no zooplâncton, porque ele se alimenta do fitoplâncton contaminado.",
+          "porque": "O zooplâncton acumula mais que o fitoplâncton, mas ainda está no começo da cadeia; os níveis de cima concentram ainda mais."
+        },
+        {
+          "texto": "no peixe pequeno, porque é o organismo mais numeroso da lagoa.",
+          "porque": "O número de indivíduos não define a concentração. O que pesa é a posição na cadeia: quanto mais alto o nível, mais o agrotóxico se acumula."
+        },
+        {
+          "texto": "no peixe grande, porque passa a vida inteira dentro da água.",
+          "porque": "Viver na água não é o que mais pesa: o agrotóxico chega principalmente pela alimentação. A garça come muitos peixes grandes e acumula o que todos eles tinham."
+        },
+        {
+          "texto": "na garça, porque ocupa o nível mais alto da cadeia alimentar."
+        }
+      ],
+      "correta": 4,
+      "resolucao": "É a magnificação trófica: como o agrotóxico não é degradado nem eliminado, cada consumidor acumula o que estava em todos os organismos que comeu. Assim, a concentração cresce a cada nível e é maior no último, a garça."
+    },
+    {
+      "id": "hum-01",
+      "area": "humanas",
+      "componente": "Geografia",
+      "assunto": "Escala cartográfica",
+      "habilidade": "EM13CHS106",
+      "dificuldade": "facil",
+      "enunciado": "Em um mapa na escala 1 : 250 000, a distância em linha reta entre duas cidades é de 12 cm. Na realidade, essa distância é de",
+      "alternativas": [
+        {
+          "texto": "0,2 km.",
+          "porque": "Você dividiu o denominador da escala pela medida no mapa (250 000 ÷ 12). A escala diz que 1 cm no mapa vale 250 000 cm no terreno, então é preciso multiplicar."
+        },
+        {
+          "texto": "3 km.",
+          "porque": "A conversão de centímetro para quilômetro está errada: você dividiu por 1 000 000. Como 1 km = 100 000 cm, o certo é 3 000 000 ÷ 100 000 = 30 km."
+        },
+        {
+          "texto": "30 km."
+        },
+        {
+          "texto": "300 km.",
+          "porque": "A conversão de centímetro para quilômetro está errada: você dividiu por 10 000. Como 1 km = 100 000 cm, o certo é 3 000 000 ÷ 100 000 = 30 km."
+        },
+        {
+          "texto": "3 000 km.",
+          "porque": "Você converteu como se os 3 000 000 estivessem em metros (dividiu por 1 000). O resultado da escala está em centímetros: divida por 100 000."
+        }
+      ],
+      "correta": 2,
+      "resolucao": "Escala 1 : 250 000: 1 cm no mapa = 250 000 cm no terreno. 12 × 250 000 = 3 000 000 cm. Como 1 km = 100 000 cm, 3 000 000 ÷ 100 000 = 30 km."
+    },
+    {
+      "id": "hum-02",
+      "area": "humanas",
+      "componente": "Geografia",
+      "assunto": "Convivência com o semiárido",
+      "habilidade": "EM13CHS306",
+      "dificuldade": "facil",
+      "texto": "No semiárido brasileiro, que inclui o sertão de Sergipe, as chuvas se concentram em poucos meses do ano e variam muito de um ano para outro. A evaporação é alta, e muitos rios secam no período de estiagem.",
+      "enunciado": "Uma ação de convivência com o semiárido coerente com essas características é",
+      "alternativas": [
+        {
+          "texto": "construir cisternas para guardar a água da chuva e usá-la na estiagem."
+        },
+        {
+          "texto": "substituir a vegetação de caatinga por pastagens para ampliar a criação de gado.",
+          "porque": "Retirar a caatinga deixa o solo exposto ao sol e à erosão e acelera a desertificação. A caatinga é adaptada à seca e protege o solo."
+        },
+        {
+          "texto": "drenar as lagoas temporárias para aumentar a área de plantio.",
+          "porque": "As lagoas temporárias guardam água para os meses secos. Drená-las tira uma das poucas reservas de água da estiagem."
+        },
+        {
+          "texto": "irrigar as lavouras por inundação com água de poços.",
+          "porque": "Inundar o terreno em clima quente e seco faz muita água evaporar, e os sais da água ficam no solo (salinização). Métodos que economizam água, como o gotejamento, são mais adequados."
+        },
+        {
+          "texto": "incentivar a saída da população rural para as capitais.",
+          "porque": "Isso é êxodo rural, e não convivência com o semiárido. Conviver é adaptar o uso da água e do solo para que as pessoas possam viver bem na região."
+        }
+      ],
+      "correta": 0,
+      "resolucao": "Como a chuva é concentrada e irregular, a estratégia central é guardar a água quando chove para usar quando não chove. As cisternas que captam a água do telhado são uma das tecnologias sociais mais difundidas no semiárido."
+    },
+    {
+      "id": "hum-03",
+      "area": "humanas",
+      "componente": "História",
+      "assunto": "Revolução Industrial e o mundo do trabalho",
+      "habilidade": "EM13CHS404",
+      "dificuldade": "media",
+      "texto": "Relato imaginado de um operário de uma fábrica de tecidos inglesa no início do século XIX: “Entro na fábrica quando ainda está escuro e saio quando já escureceu de novo. É o apito que marca a hora de comer, e o contramestre desconta do pagamento cada minuto de atraso.”",
+      "enunciado": "O relato expressa uma transformação no mundo do trabalho trazida pelo sistema fabril:",
+      "alternativas": [
+        {
+          "texto": "a preservação do trabalho artesanal, em que cada trabalhador controlava o próprio ritmo.",
+          "porque": "É o oposto: no artesanato, o trabalhador controlava o ritmo e o tempo da produção. No relato, quem controla é a fábrica, com o apito e os descontos."
+        },
+        {
+          "texto": "a conquista da jornada de oito horas, garantida por lei aos operários.",
+          "porque": "Anacronismo: no início do século XIX não havia lei de jornada de oito horas. A redução da jornada veio depois, com as lutas do movimento operário."
+        },
+        {
+          "texto": "o retorno da servidão, em que o trabalhador ficava preso à terra do senhor.",
+          "porque": "O operário do relato é assalariado: recebe pagamento (com descontos) e não está preso à terra. Servidão é uma relação típica do feudalismo."
+        },
+        {
+          "texto": "a imposição da disciplina do relógio e o controle do tempo do trabalhador pela fábrica."
+        },
+        {
+          "texto": "a substituição completa do trabalho humano pelas máquinas.",
+          "porque": "As máquinas não eliminaram o trabalho humano nas fábricas do século XIX: elas aumentaram o ritmo e a jornada de quem as operava, como mostra o relato."
+        }
+      ],
+      "correta": 3,
+      "resolucao": "O apito, o horário de entrada e de saída e o desconto por minuto de atraso mostram o tempo de trabalho sendo medido e controlado pelo relógio da fábrica, e não mais pelo trabalhador. Essa disciplina do tempo é uma das marcas da Revolução Industrial."
+    },
+    {
+      "id": "hum-04",
+      "area": "humanas",
+      "componente": "História",
+      "assunto": "Abolição da escravidão e pós-abolição",
+      "habilidade": "EM13CHS601",
+      "dificuldade": "media",
+      "texto": "A Lei Áurea, de 13 de maio de 1888, tinha dois artigos: o primeiro declarava extinta a escravidão no Brasil; o segundo revogava as disposições em contrário. Ela não previa terras, trabalho, escola nem qualquer forma de reparação para as pessoas libertadas.",
+      "enunciado": "Com base no texto e no contexto histórico, é correto afirmar que",
+      "alternativas": [
+        {
+          "texto": "o fim legal da escravidão não veio acompanhado de políticas de inclusão, o que contribuiu para a marginalização da população negra."
+        },
+        {
+          "texto": "os libertos receberam do Estado indenização pelos anos de trabalho escravizado.",
+          "porque": "Nenhuma indenização foi paga aos libertos. O que se discutiu na época foi o oposto: parte dos antigos senhores pedia indenização para si."
+        },
+        {
+          "texto": "a abolição foi uma decisão exclusiva da família imperial, sem participação de movimentos sociais.",
+          "porque": "A abolição resultou de décadas de pressão: o movimento abolicionista, a resistência das pessoas escravizadas (fugas, quilombos) e leis anteriores. Não foi um ato isolado da monarquia."
+        },
+        {
+          "texto": "o Brasil foi um dos primeiros países da América a abolir a escravidão.",
+          "porque": "Foi o contrário: o Brasil foi o último país das Américas a abolir a escravidão."
+        },
+        {
+          "texto": "a lei garantiu vagas em escolas públicas para os libertos e seus filhos.",
+          "porque": "O texto informa que a lei tinha só dois artigos e não previa escola. A falta de acesso à educação foi uma das barreiras enfrentadas pela população liberta."
+        }
+      ],
+      "correta": 0,
+      "resolucao": "A lei acabou com a escravidão, mas não criou nenhuma política de acesso à terra, ao trabalho ou à educação. Sem isso, grande parte da população negra liberta ficou em situação de exclusão, com efeitos que aparecem até hoje nos indicadores sociais. Por isso o texto destaca o que a lei não previa."
+    },
+    {
+      "id": "hum-05",
+      "area": "humanas",
+      "componente": "Filosofia",
+      "assunto": "Argumentação e falácias",
+      "habilidade": "EM13CHS103",
+      "dificuldade": "facil",
+      "texto": "“Comprei dois celulares dessa marca e os dois quebraram em menos de um ano. Portanto, todos os celulares dessa marca são de má qualidade.”",
+      "enunciado": "O problema do raciocínio apresentado é que ele",
+      "alternativas": [
+        {
+          "texto": "ataca a pessoa que fabrica os celulares em vez de discutir os aparelhos.",
+          "porque": "Isso seria um argumento contra a pessoa (ad hominem). O texto não ataca ninguém: fala dos aparelhos."
+        },
+        {
+          "texto": "se apoia na opinião de uma autoridade sem apresentar provas.",
+          "porque": "Isso seria um apelo à autoridade. O texto se apoia na experiência de quem fala, e não na opinião de um especialista."
+        },
+        {
+          "texto": "apresenta só duas opções quando existem outras possíveis.",
+          "porque": "Isso seria um falso dilema (“ou isto ou aquilo”). O texto não oferece duas opções: tira uma conclusão geral."
+        },
+        {
+          "texto": "usa a conclusão como se fosse a prova dela mesma.",
+          "porque": "Isso seria um raciocínio circular. Aqui a premissa (dois celulares quebraram) é diferente da conclusão (todos são ruins)."
+        },
+        {
+          "texto": "tira uma conclusão sobre todos os casos a partir de poucos exemplos."
+        }
+      ],
+      "correta": 4,
+      "resolucao": "É uma generalização apressada: dois casos são poucos para concluir algo sobre todos os celulares da marca. Para uma conclusão geral, seria preciso uma amostra muito maior e representativa, como os dados de defeitos de milhares de aparelhos."
+    },
+    {
+      "id": "hum-06",
+      "area": "humanas",
+      "componente": "Sociologia",
+      "assunto": "Etnocentrismo e relativismo cultural",
+      "habilidade": "EM13CHS502",
+      "dificuldade": "facil",
+      "texto": "Trecho do diário de um viajante (imaginado): “Os moradores da aldeia comem com as mãos, sem nenhuma educação. Ainda vão aprender a se comportar como gente civilizada.”",
+      "enunciado": "A postura do viajante é um exemplo de",
+      "alternativas": [
+        {
+          "texto": "relativismo cultural, porque reconhece que cada cultura tem seus próprios costumes.",
+          "porque": "Relativismo cultural é o oposto: procurar entender os costumes de um povo pelos valores dele. O viajante julga a aldeia pelos costumes do seu próprio país."
+        },
+        {
+          "texto": "aculturação, porque mostra duas culturas se misturando.",
+          "porque": "Aculturação é a mudança de costumes quando culturas convivem por muito tempo. O texto não mostra mistura, mas um julgamento."
+        },
+        {
+          "texto": "alteridade, porque o viajante se coloca no lugar do outro.",
+          "porque": "Alteridade é reconhecer o outro como diferente e legítimo. O viajante faz o contrário: trata a diferença como falta de educação."
+        },
+        {
+          "texto": "multiculturalismo, porque valoriza a convivência entre culturas diferentes.",
+          "porque": "Multiculturalismo defende a convivência e o reconhecimento das diferentes culturas. O viajante não valoriza a cultura da aldeia: quer que ela mude."
+        },
+        {
+          "texto": "etnocentrismo, porque julga outra cultura tomando a sua como padrão."
+        }
+      ],
+      "correta": 4,
+      "resolucao": "Etnocentrismo é tomar a própria cultura como medida de tudo e ver os costumes diferentes como errados ou inferiores. Comer com as mãos é um costume comum em muitas culturas; chamar isso de “falta de educação” e esperar que o outro aprenda a ser “civilizado” é julgar pelo próprio padrão."
+    },
+    {
+      "id": "lin-01",
+      "area": "linguagens",
+      "componente": "Língua Portuguesa",
+      "assunto": "Variação linguística",
+      "habilidade": "EM13LP10",
+      "dificuldade": "facil",
+      "texto": "Diálogo entre mãe e filho, em casa, no interior de Sergipe:\n— Ô, menino, tu vai na feira mais eu?\n— Vou não, mainha. Tô arretado de cansado.",
+      "enunciado": "As expressões “mainha”, “vou não” e “arretado” mostram",
+      "alternativas": [
+        {
+          "texto": "erros de português que deveriam ser corrigidos em qualquer situação.",
+          "porque": "Esse julgamento é preconceito linguístico. As expressões seguem as regras da variedade falada na região e são adequadas a uma conversa em família."
+        },
+        {
+          "texto": "uma variação histórica, porque são formas do português antigo que caíram em desuso.",
+          "porque": "Variação histórica compara a língua em épocas diferentes. Essas expressões estão em uso hoje; o que elas marcam é a região de quem fala."
+        },
+        {
+          "texto": "uma linguagem técnica, própria de um grupo profissional.",
+          "porque": "Jargão profissional é o vocabulário de uma profissão (médicos, advogados etc.). As expressões do diálogo são do dia a dia de uma região."
+        },
+        {
+          "texto": "falhas de coesão, porque as falas não se ligam umas às outras.",
+          "porque": "As falas se ligam bem: o filho responde à pergunta da mãe. Coesão é a ligação entre as partes do texto, e ela está presente."
+        },
+        {
+          "texto": "uma variação regional, adequada à situação informal da conversa."
+        }
+      ],
+      "correta": 4,
+      "resolucao": "“Mainha” (mãe), “arretado” (aqui, intensifica o cansaço) e a negação depois do verbo (“vou não”) são marcas do português falado no Nordeste. É variação regional (geográfica) da língua, e o registro informal combina com uma conversa entre mãe e filho em casa."
+    },
+    {
+      "id": "lin-02",
+      "area": "linguagens",
+      "componente": "Língua Portuguesa",
+      "assunto": "Funções da linguagem",
+      "habilidade": "EM13LGG103",
+      "dificuldade": "facil",
+      "texto": "Cartaz de uma campanha: “Feche a torneira enquanto escova os dentes. Cada minuto com ela aberta é água limpa indo embora pelo ralo. Faça a sua parte!”",
+      "enunciado": "No cartaz, predomina a função da linguagem",
+      "alternativas": [
+        {
+          "texto": "referencial, porque o objetivo principal é informar de forma neutra.",
+          "porque": "O cartaz traz uma informação (a água que se perde), mas ela serve a um objetivo maior: convencer o leitor a agir. Os verbos no imperativo mostram isso."
+        },
+        {
+          "texto": "apelativa (conativa), porque busca convencer o leitor a mudar um comportamento."
+        },
+        {
+          "texto": "emotiva, porque expressa os sentimentos de quem escreve.",
+          "porque": "Na função emotiva, o foco é o emissor (eu sinto, eu acho). O cartaz se dirige ao leitor (“feche”, “faça a sua parte”)."
+        },
+        {
+          "texto": "metalinguística, porque explica o significado das palavras.",
+          "porque": "Função metalinguística é usar a língua para falar da própria língua, como em um dicionário. O cartaz fala de economia de água."
+        },
+        {
+          "texto": "poética, porque o foco está na forma e no ritmo das palavras.",
+          "porque": "Não há jogo de sons, rimas ou ritmo em destaque. O foco está no leitor e na ação que se espera dele."
+        }
+      ],
+      "correta": 1,
+      "resolucao": "Os verbos no imperativo (“feche”, “faça”) e o apelo direto ao leitor (“a sua parte”) mostram que o texto quer mudar um comportamento. Esse foco no receptor é a função apelativa, também chamada de conativa, típica de campanhas e propagandas."
+    },
+    {
+      "id": "lin-03",
+      "area": "linguagens",
+      "componente": "Língua Portuguesa",
+      "assunto": "Coesão e conectivos",
+      "habilidade": "EM13LP02",
+      "dificuldade": "media",
+      "enunciado": "Leia: “A prefeitura aumentou o número de ônibus nos horários de pico; ________, o tempo de espera nos pontos continuou alto, porque o trânsito ficou mais lento.” A expressão que completa a frase mantendo o sentido é",
+      "alternativas": [
+        {
+          "texto": "portanto",
+          "porque": "“Portanto” indica conclusão. Mas o tempo de espera alto não é consequência de haver mais ônibus: é um resultado contrário ao esperado."
+        },
+        {
+          "texto": "por exemplo",
+          "porque": "“Por exemplo” introduz um caso que ilustra o que foi dito. A segunda parte não é exemplo da primeira; ela a contraria."
+        },
+        {
+          "texto": "além disso",
+          "porque": "“Além disso” soma uma informação na mesma direção. Aqui, a segunda parte quebra a expectativa criada pela primeira."
+        },
+        {
+          "texto": "ou seja",
+          "porque": "“Ou seja” reformula ou explica o que veio antes. A segunda parte não explica a primeira: mostra um resultado inesperado."
+        },
+        {
+          "texto": "no entanto"
+        }
+      ],
+      "correta": 4,
+      "resolucao": "Quem lê a primeira parte espera que a espera nos pontos diminua. A segunda parte diz o contrário. Para ligar ideias em oposição, usamos conectivos adversativos: no entanto, mas, porém, contudo, todavia."
+    },
+    {
+      "id": "lin-04",
+      "area": "linguagens",
+      "componente": "Língua Inglesa",
+      "assunto": "Leitura de avisos em inglês",
+      "habilidade": "EM13LGG403",
+      "dificuldade": "facil",
+      "texto": "NOTICE\nDue to maintenance work, Line 12 will not run between Central Station and Park Avenue this weekend. Free shuttle buses will replace the service. We apologize for any inconvenience.",
+      "enunciado": "De acordo com o aviso, neste fim de semana os passageiros da Linha 12",
+      "alternativas": [
+        {
+          "texto": "terão de pagar uma tarifa extra pelos ônibus que substituem o trecho.",
+          "porque": "“Free” quer dizer gratuito. Os ônibus substitutos não cobram tarifa."
+        },
+        {
+          "texto": "poderão usar a linha normalmente, porque a manutenção já terminou.",
+          "porque": "“Will not run” quer dizer “não vai funcionar”. A manutenção acontece neste fim de semana."
+        },
+        {
+          "texto": "ficarão sem a linha de forma definitiva.",
+          "porque": "O aviso fala de “this weekend” (este fim de semana). A interrupção é temporária."
+        },
+        {
+          "texto": "contarão com ônibus gratuitos no trecho entre Central Station e Park Avenue."
+        },
+        {
+          "texto": "receberão reembolso da empresa pelo transtorno.",
+          "porque": "“We apologize for any inconvenience” é um pedido de desculpas pelo transtorno, e não uma promessa de reembolso."
+        }
+      ],
+      "correta": 3,
+      "resolucao": "O aviso diz que, por causa de manutenção (“maintenance work”), a Linha 12 não vai funcionar (“will not run”) entre as duas estações neste fim de semana e que ônibus gratuitos (“free shuttle buses”) vão substituir o serviço (“replace the service”)."
+    },
+    {
+      "id": "lin-05",
+      "area": "linguagens",
+      "componente": "Educação Física",
+      "assunto": "Práticas corporais e estereótipos de gênero",
+      "habilidade": "EM13LGG502",
+      "dificuldade": "facil",
+      "texto": "Em uma aula de Educação Física, alguns estudantes dizem que as meninas “não sabem jogar futebol” e as deixam de fora dos times.",
+      "enunciado": "Considerando o papel das práticas corporais na escola, uma atitude adequada diante dessa situação é",
+      "alternativas": [
+        {
+          "texto": "manter as meninas fora dos times, já que a habilidade no futebol é determinada pelo sexo.",
+          "porque": "Habilidade esportiva depende de prática e de oportunidade, e não do sexo. Quem joga menos teve, muitas vezes, menos chance de jogar."
+        },
+        {
+          "texto": "formar os times só com os mais habilidosos, porque a aula deve priorizar a vitória.",
+          "porque": "Educação Física escolar não é seleção de atletas: o objetivo é que todos aprendam e participem. Excluir quem tem menos prática aumenta a diferença."
+        },
+        {
+          "texto": "garantir a participação de todos e discutir com a turma o estereótipo de que futebol é “coisa de menino”."
+        },
+        {
+          "texto": "separar meninos e meninas em todas as atividades para evitar conflitos.",
+          "porque": "Separar sempre evita o conflito, mas não enfrenta o preconceito. A turma perde a chance de discutir e mudar a ideia de que meninas não sabem jogar."
+        },
+        {
+          "texto": "dispensar as meninas da aula de futebol e oferecer a elas outra atividade.",
+          "porque": "Dispensá-las confirma o estereótipo e tira delas o direito de aprender a jogar, que é de todos os estudantes."
+        }
+      ],
+      "correta": 2,
+      "resolucao": "A ideia de que futebol é “de menino” é um estereótipo de gênero construído socialmente. A escola deve garantir que todos participem e usar a situação para discutir o preconceito; a habilidade se desenvolve com prática e oportunidade."
+    },
+    {
+      "id": "lin-06",
+      "area": "linguagens",
+      "componente": "Língua Portuguesa",
+      "assunto": "Modernismo brasileiro",
+      "habilidade": "EM13LP48",
+      "dificuldade": "media",
+      "texto": "A Semana de Arte Moderna, realizada em São Paulo em fevereiro de 1922, reuniu escritores, pintores e músicos que queriam renovar a arte brasileira.",
+      "enunciado": "Uma característica da primeira fase do Modernismo brasileiro, ligada a esse movimento, é",
+      "alternativas": [
+        {
+          "texto": "a ruptura com os padrões acadêmicos e a valorização da linguagem coloquial e de temas brasileiros."
+        },
+        {
+          "texto": "a volta à métrica rígida, às rimas ricas e ao vocabulário rebuscado.",
+          "porque": "Métrica rígida e vocabulário rebuscado são marcas do Parnasianismo, justamente o estilo que os modernistas de 1922 criticavam."
+        },
+        {
+          "texto": "a idealização do indígena como herói de valores medievais.",
+          "porque": "O indígena como herói idealizado, com valores de cavaleiro medieval, é marca do Romantismo, no século XIX."
+        },
+        {
+          "texto": "a linguagem objetiva e o determinismo, que explica o comportamento pelo meio e pela herança biológica.",
+          "porque": "Objetividade e determinismo são marcas do Realismo e do Naturalismo, no fim do século XIX."
+        },
+        {
+          "texto": "o jogo de contrastes e os temas religiosos, como culpa e salvação.",
+          "porque": "Contrastes (antíteses, paradoxos) e temas religiosos são marcas do Barroco, nos séculos XVII e XVIII."
+        }
+      ],
+      "correta": 0,
+      "resolucao": "Os modernistas da primeira fase romperam com as regras acadêmicas (verso livre, sem métrica obrigatória), aproximaram a literatura da fala do dia a dia e buscaram temas brasileiros, muitas vezes com humor e ironia."
+    }
+  ]
+}

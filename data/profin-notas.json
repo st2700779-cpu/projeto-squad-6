@@ -1,0 +1,20 @@
+{
+  "e1|Emenda Parlamentar": [
+    { "quando": "2026-10-05", "por": "Equipe PROFIN", "texto": "A direção avisou por telefone que as notas fiscais da obra do bloco B chegam até 15/10. Aguardar antes de notificar a escola." }
+  ],
+  "e4|Custeio": [
+    { "quando": "2026-09-28", "por": "Equipe PROFIN", "texto": "Troca de gestor em setembro. A nova direção pediu orientação sobre o modelo de prestação." }
+  ],
+  "ee018|Merenda": [
+    { "quando": "2026-10-01", "por": "Equipe PROFIN", "tipo": "pendencia", "nf": "NF 2231", "compartilhada": true, "aberta": true, "texto": "Nota fiscal sem o atesto de recebimento da mercadoria pela escola. Pedir a nota atestada e assinada pela direção." }
+  ],
+  "ee093|Custeio": [
+    { "quando": "2026-09-29", "por": "Equipe PROFIN", "tipo": "pendencia", "nf": "NF 0874", "compartilhada": true, "aberta": true, "texto": "Nota fiscal emitida para um CNPJ diferente do da unidade executora da escola. Pedir carta de correção ou nova nota." }
+  ],
+  "ee064|Geral": [
+    { "quando": "2026-09-22", "por": "Equipe PROFIN", "tipo": "pendencia", "nf": "", "compartilhada": true, "aberta": true, "texto": "Ata de eleição do conselho escolar vencida. A escola precisa enviar a ata do novo conselho para continuar recebendo." }
+  ],
+  "ee042|Custeio": [
+    { "quando": "2026-09-15", "por": "Equipe PROFIN", "tipo": "pendencia", "nf": "NF 1190", "compartilhada": true, "aberta": false, "resolvidaEm": "2026-09-30", "resolvidaPor": "Equipe PROFIN", "texto": "Nota fiscal sem a data de emissão legível. A escola enviou a segunda via." }
+  ]
+}
