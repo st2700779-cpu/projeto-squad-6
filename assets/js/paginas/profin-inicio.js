@@ -1,22 +1,15 @@
 // PROFIN · Prestação de contas: o painel no modelo combinado com a equipe. Os dados são os mesmos de antes (repasses, execução,
 // situação da prestação por categoria, declarações e anotações); muda a forma de mostrar.
 //  - Ver como: "Técnico do PROFIN" (todas as escolas, com as anotações internas) ou "Gestor da escola" (o que a direção vê em
-<<<<<<< HEAD
 //    Direção › Financeiro: só o que o PROFIN compartilhou). As duas visões mostram a mesma tabela de recursos por categoria
 //    (recebido, executado, saldo e prestação de contas), peça em componentes/recursos-profin.js.
-=======
-//    Direção › Financeiro: só o que o PROFIN compartilhou).
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 //  - Indicadores, busca, regional, município, situação, "só com pendências" e o rascunho do relatório no próprio painel.
 //  - Um cartão por escola, da situação mais grave para a menos grave: situação geral, pendências abertas, um chip por recurso
 //    (executado e prazo da prestação) e, aberto, os valores, as pendências (calculadas pelo portal e anotadas pelo PROFIN), o
 //    contexto da escola e a nova anotação. Pendência anotada tem documento (NF), pode ser interna ou compartilhada e é marcada
 //    como resolvida. Gastos, declarações e repasses ficam na ficha da escola (profin/escola.html).
-<<<<<<< HEAD
 //  - Confirmação de leitura: cada pendência que vira aviso para a direção mostra se a direção já confirmou a leitura (e quando);
 //    o cartão da escola resume "a direção leu X de Y avisos". Regras em dominio/avisos-gestao.js.
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 // As regras ficam em dominio/ficha-profin.js e dominio/notas-profin.js.
 import { iniciar, falhaDados, link } from '../app.js';
 import { sessao } from '../auth.js';
@@ -25,27 +18,17 @@ import { pendenciasDaEscola } from '../dominio/ficha-profin.js';
 import { notasDaEscola, pendenciasAbertas, contextos } from '../dominio/notas-profin.js';
 import { esc, numeroBR, dataBR, plural, vazio, icone, etiqueta, avisar, combina, baixarTexto, comEspera } from '../ui.js';
 import { carregar, conjunto, dataDeReferencia, registrarAcao } from '../dados.js';
-<<<<<<< HEAD
 import { situacaoDaPrestacao, adimplenciaDaEscola, percentualExecutado, reais, nomeCurto, rascunhoDoRelatorio } from '../regras.js';
 import { semaforo, legendaDeNiveis } from '../componentes/indicadores.js';
 import { tabelaDeRecursosHtml } from '../componentes/recursos-profin.js';
 import { notaHtml, pendenciaCalculadaHtml, formularioNotaHtml, salvarNotaDoFormulario, alternarNotaSalva } from '../componentes/notas-profin.js';
 import { leiturasDaDirecao } from '../avisos-gestao-dados.js';
 import { viraAvisoParaADirecao, notaViraAviso, chaveDePendencia, chaveDeNota } from '../dominio/avisos-gestao.js';
-=======
-import { situacaoDaPrestacao, adimplenciaDaEscola, saldo, percentualExecutado, reais, nomeCurto, rascunhoDoRelatorio } from '../regras.js';
-import { semaforo, legendaDeNiveis } from '../componentes/indicadores.js';
-import { notaHtml, pendenciaCalculadaHtml, formularioNotaHtml, salvarNotaDoFormulario, alternarNotaSalva } from '../componentes/notas-profin.js';
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 const main = await iniciar({ perfil: 'profin', pagina: 'profin/index.html', assistente: false });
 const GRAVE = { vermelho: 0, amarelo: 1, verde: 2, neutro: 3 };
 const SITUACOES = [['', 'Todas'], ['atraso', 'Com prestação atrasada'], ['vencendo', 'Vencendo em 30 dias'], ['dia', 'Em dia']];
-<<<<<<< HEAD
 let dados, escolas, notas, hoje, leituras = () => null;
-=======
-let dados, escolas, notas, hoje;
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 let visao = 'tecnico', busca = '', regional = '', municipio = '', filtro = '', soPendencias = false, gestorId = null;
 const abertas = new Set();
 let rascunho = null; // { texto, escolas, aprovado?: { por, quando } }
@@ -57,7 +40,6 @@ const calculadas = (id) => pendenciasDaEscola({ repasses: doEscola(id), declarac
 /** Pendências abertas: as calculadas para resolver (não as só "para acompanhar") e as anotadas pelo PROFIN ainda abertas. */
 const abertasDe = (id, { soCompartilhadas = false } = {}) => calculadas(id).filter((p) => p.gravidade !== 'info').length + pendenciasAbertas(notasDaEscola(notas, id, { soCompartilhadas })).length;
 const quem = () => sessao()?.nome || 'Equipe PROFIN';
-<<<<<<< HEAD
 /** Confirmação de leitura da direção para uma pendência calculada (undefined quando ela não vira aviso para a direção). */
 const leituraDaPendencia = (id, p) => (viraAvisoParaADirecao(p) ? leituras(id, chaveDePendencia(p)) : undefined);
 const leituraDaNota = (id, n) => (notaViraAviso(n) ? leituras(id, chaveDeNota(n)) : undefined);
@@ -68,8 +50,6 @@ function linhaDeLeituras(id) {
   const lidos = ls.filter(Boolean).length;
   return `<span class="${lidos < ls.length ? 'cor-alerta' : 'cor-sucesso'}">${icone(lidos < ls.length ? 'relogio' : 'lido', 16)} a direção leu ${lidos} de ${ls.length} ${plural(ls.length, 'aviso', 'avisos')}</span>`;
 }
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 const nomeDe = (id) => escolas.find((e) => e.id === id)?.nome || id;
 
 function lista() {
@@ -138,17 +118,8 @@ function linhaDePendencias(id) {
   const n = abertasDe(id), info = calculadas(id).filter((p) => p.gravidade === 'info').length;
   return `<span class="${n ? 'cor-perigo' : ''}">${n ? `${n} ${plural(n, 'pendência', 'pendências')}` : 'sem pendência'}${info ? ` · ${info} para acompanhar` : ''}</span>`;
 }
-<<<<<<< HEAD
 /** Categoria, recebido, executado, saldo e prestação: a mesma tabela nas duas visões (peça em componentes/recursos-profin.js). */
 const tabelaDeRecursos = (e) => tabelaDeRecursosHtml(doEscola(e.id), hoje, { nomeDaEscola: e.nome });
-=======
-function tabelaDeRecursos(e) {
-  const reps = doEscola(e.id);
-  return `<div class="tabela-rolagem sem-limite"><table class="tabela tabela-cartoes"><caption class="sr-only">Recursos de ${esc(e.nome)} por categoria</caption>
-    <thead><tr><th scope="col">Categoria</th><th scope="col" class="num">Recebido</th><th scope="col" class="num">Executado</th><th scope="col" class="num">Saldo</th><th scope="col">Prestação de contas</th></tr></thead>
-    <tbody>${reps.map((r) => `<tr><td class="titulo-linha"><strong>${esc(r.categoria)}</strong>${r.declaracoes?.length ? `<small>${r.declaracoes.length} ${plural(r.declaracoes.length, 'declaração', 'declarações')}: ${r.declaracoes.map((d) => esc(d.situacao)).join(', ')}</small>` : ''}</td><td class="num valor-reais" data-rotulo="Recebido"><div>${reais(r.recebido)}</div></td><td class="num valor-reais" data-rotulo="Executado"><div>${reais(r.executado)}<small>${numeroBR(percentualExecutado(r))}%</small>${r.emAnalise ? `<small>+ ${reais(r.emAnalise)} em análise</small>` : ''}</div></td><td class="num valor-reais" data-rotulo="Saldo"><div>${reais(saldo(r))}</div></td><td data-rotulo="Prestação"><div>${semaforo(situacaoDaPrestacao(r, hoje))}<small>prazo ${dataBR(r.prestacao.prazo)}</small></div></td></tr>`).join('')}</tbody></table></div>`;
-}
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 function corpoDaEscola(e) {
   const calc = calculadas(e.id);
   const ns = notasDaEscola(notas, e.id);
@@ -158,11 +129,7 @@ function corpoDaEscola(e) {
     <p>${semaforo(adimplenciaDaEscola(doEscola(e.id), hoje), { grande: true })}</p>
     ${tabelaDeRecursos(e)}
     <h3>Pendências e anotações</h3>
-<<<<<<< HEAD
     ${calc.length || ordem.length ? `${calc.map((p) => pendenciaCalculadaHtml(p, { leitura: leituraDaPendencia(e.id, p) })).join('')}${ordem.map((n) => notaHtml(n, { tecnico: true, leitura: leituraDaNota(e.id, n) })).join('')}` : '<p class="texto-suave">Sem anotações. Esta escola está em dia.</p>'}
-=======
-    ${calc.length || ordem.length ? `${calc.map(pendenciaCalculadaHtml).join('')}${ordem.map((n) => notaHtml(n, { tecnico: true })).join('')}` : '<p class="texto-suave">Sem anotações. Esta escola está em dia.</p>'}
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     ${formularioNotaHtml(e.id, dados.categorias)}
     <p class="esp-t-3"><a class="botao botao-secundario" href="${link(`profin/escola.html?escola=${encodeURIComponent(e.id)}`)}">${icone('documento', 20)}Abrir a ficha da escola</a> <span class="texto-suave texto-pequeno">gastos por natureza e fornecedor, declarações, contexto escolar, repasses e linha do tempo</span></p>
   </div>`;
@@ -174,11 +141,7 @@ function cartaoDaEscola({ e, adim, abertas: nAbertas }) {
   return `<section class="cartao-escola" aria-labelledby="esc-${esc(e.id)}">
     <div class="linha-entre"><h2 class="titulo-cartao esp-t-0"><button type="button" class="botao-expandir" id="esc-${esc(e.id)}" data-abrir="${esc(e.id)}" aria-expanded="${aberto}" aria-controls="corpo-${esc(e.id)}"><span class="seta-expandir" aria-hidden="true">${aberto ? '▾' : '▸'}</span><span>${esc(nomeCurto(e.nome))}</span></button></h2>
       <div class="selos-escola">${etiqueta(e.dre, 'neutra')}${seloPendencias(nAbertas)}</div></div>
-<<<<<<< HEAD
     <p class="linha-escola">${semaforo({ ...adim, texto: { vermelho: 'Com atraso', amarelo: 'Vencendo', verde: 'Em dia' }[adim.chave] || adim.texto })}<span>${esc(e.municipio)}</span><span>executado ${reais(executado)} de ${reais(recebido)}</span>${linhaDePendencias(e.id)}${linhaDeLeituras(e.id)}</p>
-=======
-    <p class="linha-escola">${semaforo({ ...adim, texto: { vermelho: 'Com atraso', amarelo: 'Vencendo', verde: 'Em dia' }[adim.chave] || adim.texto })}<span>${esc(e.municipio)}</span><span>executado ${reais(executado)} de ${reais(recebido)}</span>${linhaDePendencias(e.id)}</p>
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     ${chipsDeRecursos(e.id)}
     ${aberto ? corpoDaEscola(e) : ''}
   </section>`;
@@ -206,12 +169,9 @@ function visaoGestor() {
   return `<div class="ferramentas-tabela"><div class="campo"><label for="g-escola">Sua escola</label><select id="g-escola" class="entrada">${escolas.map((x) => `<option value="${x.id}" ${x.id === gestorId ? 'selected' : ''}>${esc(nomeCurto(x.nome))}</option>`).join('')}</select></div></div>
     <section class="cartao-escola" aria-labelledby="g-titulo"><div class="linha-entre"><h2 id="g-titulo" class="titulo-cartao">${esc(e.nome)}</h2><div class="selos-escola">${semaforo(adim)} ${seloPendencias(abertasDe(e.id, { soCompartilhadas: true }))}</div></div>
       <p class="texto-suave esp-b-0">A gestão da escola vê apenas o que o PROFIN compartilhou. É a mesma informação de Direção › Financeiro.</p></section>
-<<<<<<< HEAD
     <section class="cartao-escola" aria-labelledby="g-recursos"><h2 id="g-recursos" class="titulo-cartao">Recursos da escola por categoria</h2>
       ${tabelaDeRecursos(e)}
       <p class="contagem esp-b-0">Quanto a escola recebeu, quanto já executou e o saldo de cada recurso, com a situação da prestação de contas. A prestação em atraso pode suspender o próximo repasse.</p></section>
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     <section class="cartao-escola" aria-labelledby="g-falta"><h2 id="g-falta" class="titulo-cartao">O que falta regularizar</h2>
       ${calc.length || pen.length ? `${calc.map(pendenciaCalculadaHtml).join('')}${pen.map((n) => notaHtml(n)).join('')}` : '<p class="esp-b-0">Nenhuma pendência aberta. A prestação de contas está em dia.</p>'}</section>
     <section class="cartao-escola" aria-labelledby="g-info"><h2 id="g-info" class="titulo-cartao">Informações do PROFIN para a sua escola</h2>
@@ -232,13 +192,8 @@ function desenhar() {
 }
 async function mostrar() {
   try {
-<<<<<<< HEAD
     [dados, escolas, notas, hoje, leituras] = await Promise.all([profinComDeclaracoes(), carregar('escolas'), conjunto('profin-notas'), dataDeReferencia(), leiturasDaDirecao()]);
     // o PROFIN acompanha todas as escolas da rede; as 100 escolas reais têm repasses de demonstração desde 09/12/2026
-=======
-    [dados, escolas, notas, hoje] = await Promise.all([profinComDeclaracoes(), carregar('escolas'), conjunto('profin-notas'), dataDeReferencia()]);
-    escolas = escolas.filter((e) => !e.exemplo); // as escolas reais com vagas de exemplo não têm dados do PROFIN no protótipo
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     if (!abertas.size) { const primeira = lista()[0]; if (primeira) abertas.add(primeira.e.id); }
     desenhar();
   } catch { falhaDados(main, mostrar); }

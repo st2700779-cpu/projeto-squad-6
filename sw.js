@@ -1,18 +1,10 @@
-<<<<<<< HEAD
 // Service worker do SAGEF (JavaScript puro, sem biblioteca).
-=======
-// Service worker do Portal Acadêmico (JavaScript puro, sem biblioteca).
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 // - Instalação: guarda em cache as páginas e arquivos que a carteirinha digital e o diário do professor precisam para abrir
 //   sem internet, além de Bootstrap, fonte e qrcodejs das CDNs. A lista NUCLEO e a VERSAO são geradas: rode  node tools/gerar-sw.mjs  depois de acrescentar arquivos a essas telas.
 // - Uso: arquivos do próprio site vão "rede primeiro" (a versão nova aparece quando há internet e a guardada serve quando não há);
 //   arquivos de CDN vão "cache primeiro". A API local (/api/) nunca passa pelo cache.
 // Só funciona em https ou localhost.
-<<<<<<< HEAD
-const VERSAO = 'portal-988713f7';
-=======
-const VERSAO = 'portal-dbf5f5f5';
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
+const VERSAO = 'portal-ec3de06e';
 const NUCLEO = [
   "index.html",
   "login.html",
@@ -25,10 +17,7 @@ const NUCLEO = [
   "aluno/carteirinha.html",
   "aluno/declaracao.html",
   "aluno/documentos.html",
-<<<<<<< HEAD
   "aluno/enem.html",
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   "aluno/frequencia.html",
   "aluno/horario.html",
   "aluno/index.html",
@@ -65,14 +54,10 @@ const NUCLEO = [
   "assets/js/arquivos.js",
   "assets/js/auth.js",
   "assets/js/avisos-dados.js",
-<<<<<<< HEAD
   "assets/js/avisos-gestao-dados.js",
   "assets/js/calendario-escolar-dados.js",
   "assets/js/componentes/abas-bimestre.js",
   "assets/js/componentes/avisos-gestao.js",
-=======
-  "assets/js/componentes/abas-bimestre.js",
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   "assets/js/componentes/avisos.js",
   "assets/js/componentes/comparativo.js",
   "assets/js/componentes/data-br.js",
@@ -85,7 +70,6 @@ const NUCLEO = [
   "assets/js/componentes/linha-do-tempo.js",
   "assets/js/componentes/notas-profin.js",
   "assets/js/componentes/pedidos.js",
-<<<<<<< HEAD
   "assets/js/componentes/recursos-profin.js",
   "assets/js/componentes/reuniao.js",
   "assets/js/dados.js",
@@ -101,17 +85,6 @@ const NUCLEO = [
   "assets/js/dominio/demanda.js",
   "assets/js/dominio/diario-bimestral.js",
   "assets/js/dominio/enem.js",
-=======
-  "assets/js/componentes/reuniao.js",
-  "assets/js/dados.js",
-  "assets/js/dominio/alocacao.js",
-  "assets/js/dominio/avisos.js",
-  "assets/js/dominio/boletim-semanal.js",
-  "assets/js/dominio/cadastros.js",
-  "assets/js/dominio/codigos.js",
-  "assets/js/dominio/demanda.js",
-  "assets/js/dominio/diario-bimestral.js",
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   "assets/js/dominio/equivalencias.js",
   "assets/js/dominio/estrutura.js",
   "assets/js/dominio/ficha-profin.js",
@@ -121,10 +94,7 @@ const NUCLEO = [
   "assets/js/dominio/impacto-atos.js",
   "assets/js/dominio/matricula-online.js",
   "assets/js/dominio/matricula.js",
-<<<<<<< HEAD
   "assets/js/dominio/matriz-curricular.js",
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   "assets/js/dominio/movimentacao.js",
   "assets/js/dominio/niveis.js",
   "assets/js/dominio/notas-profin.js",
@@ -133,13 +103,9 @@ const NUCLEO = [
   "assets/js/dominio/plano-aula.js",
   "assets/js/dominio/portal-matricula.js",
   "assets/js/dominio/prestacao.js",
-<<<<<<< HEAD
   "assets/js/dominio/profin-consolidado.js",
   "assets/js/dominio/profin.js",
   "assets/js/dominio/quiz.js",
-=======
-  "assets/js/dominio/profin.js",
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   "assets/js/dominio/senha.js",
   "assets/js/dominio/sincronizacao.js",
   "assets/js/dominio/texto.js",
@@ -165,10 +131,7 @@ const NUCLEO = [
   "assets/js/paginas/aluno-calendario.js",
   "assets/js/paginas/aluno-carteirinha.js",
   "assets/js/paginas/aluno-documentos.js",
-<<<<<<< HEAD
   "assets/js/paginas/aluno-enem.js",
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   "assets/js/paginas/aluno-frequencia.js",
   "assets/js/paginas/aluno-horario.js",
   "assets/js/paginas/aluno-inicio.js",
@@ -205,7 +168,6 @@ const NUCLEO = [
   "data/atencao-turmas.json",
   "data/atos-novos.json",
   "data/atos.json",
-<<<<<<< HEAD
   "data/aula-a-aula.json",
   "data/avisos-confirmacoes.json",
   "data/avisos-lidos.json",
@@ -214,11 +176,6 @@ const NUCLEO = [
   "data/bncc.json",
   "data/calendario-escola.json",
   "data/calendario-rede.json",
-=======
-  "data/avisos-lidos.json",
-  "data/avisos.json",
-  "data/base-conhecimento.json",
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   "data/calendario.json",
   "data/carga-horaria.json",
   "data/censo-escolar.json",
@@ -231,10 +188,7 @@ const NUCLEO = [
   "data/desempenho.json",
   "data/diario-meta.json",
   "data/dres.json",
-<<<<<<< HEAD
   "data/enem.json",
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   "data/enturmacao.json",
   "data/equipe-profin.json",
   "data/equivalencias.json",
@@ -260,10 +214,7 @@ const NUCLEO = [
   "data/professores.json",
   "data/profin-notas.json",
   "data/profin.json",
-<<<<<<< HEAD
   "data/quiz-resultados.json",
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   "data/quiz.json",
   "data/registros-aula.json",
   "data/renovacoes.json",

@@ -2,11 +2,7 @@
 rem Abre a versao mobile do prototipo (sistema-academico-seed-prototipo.html)
 rem numa janela do tamanho de um celular, sem abas nem barra de endereco.
 rem Basta dar dois cliques. Para fechar, feche a janela.
-<<<<<<< HEAD
 title SAGEF - versao mobile
-=======
-title Portal Academico - versao mobile
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 cd /d "%~dp0"
 
 set "PAGINA=%~dp0sistema-academico-seed-prototipo.html"

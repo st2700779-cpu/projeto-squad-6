@@ -165,15 +165,12 @@
       "texto": "Estudantes, turmas e professores, frequência média, desempenho por turma e a situação da prestação de contas."
     },
     {
-<<<<<<< HEAD
       "alvo": "#titulo-avisos-gestao",
       "alternativa": "#pagina h1",
       "titulo": "Avisos da escola",
       "texto": "O portal avisa quando a escola tem pendência: prestação do PROFIN, declaração devolvida ou ato vencido. Confirme a leitura de cada aviso: o PROFIN e a SEED veem que a direção leu, com data e hora."
     },
     {
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
       "alvo": "#abrir-reuniao",
       "alternativa": "#pagina h1",
       "titulo": "Tela de reunião",
@@ -183,11 +180,7 @@
       "alvo": "#menu-lateral",
       "alternativa": ".topo-menu-botao",
       "titulo": "Menu",
-<<<<<<< HEAD
       "texto": "Avisos e pendências (com o número de avisos aguardando leitura), calendário escolar (provas, reuniões, eventos e sábados letivos, com a conta dos 200 dias letivos), estrutura da escola (séries, salas e turnos, só a direção mexe), turmas e vagas, financeiro do PROFIN, mapa de calor, tela de reunião, comunicados, prestação de contas e atos autorizativos."
-=======
-      "texto": "Estrutura da escola (séries, salas e turnos, só a direção mexe), turmas e vagas, financeiro do PROFIN, mapa de calor, tela de reunião, comunicados, prestação de contas e atos autorizativos."
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     },
     {
       "alvo": "[data-escala='0.1']",

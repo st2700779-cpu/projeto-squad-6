@@ -44,13 +44,9 @@ export function comprovacaoPorCategoria(repasses, declaracoes, hoje) {
  * O que falta para a escola ficar em dia com o PROFIN, do mais grave ao menos grave.
  * gravidade: 'erro' (resolver já), 'atencao' (resolver logo) ou 'info' (acompanhar).
  * @param {{repasses: object[], declaracoes: object[], hoje: string}} d repasses já com as declarações aplicadas (profinComDeclaracoes)
-<<<<<<< HEAD
  * tipo: 'atrasada' | 'a-vencer' | 'saldo-parado' | 'devolvida' | 'rascunho' | 'glosa' | 'espera' (não muda com o passar dos dias,
  *   ao contrário do título; os avisos para a direção usam o tipo para lembrar a confirmação de leitura).
  * @returns {Array<{tipo: string, gravidade: string, titulo: string, detalhe: string, categoria?: string, prazo?: string, declaracaoId?: string, documentos?: string[]}>}
-=======
- * @returns {Array<{gravidade: string, titulo: string, detalhe: string, categoria?: string, declaracaoId?: string, documentos?: string[]}>}
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
  */
 export function pendenciasDaEscola({ repasses, declaracoes, hoje }) {
   const p = [];
@@ -58,25 +54,16 @@ export function pendenciasDaEscola({ repasses, declaracoes, hoje }) {
     if (r.recebido <= 0) continue;
     const s = situacaoDaPrestacao(r, hoje);
     const semPrestacao = r.executado > 0 ? ` ${reais(r.executado)} já gastos estão sem prestação aceita.` : '';
-<<<<<<< HEAD
     if (s.chave === 'vermelho') p.push({ tipo: 'atrasada', prazo: r.prestacao.prazo, gravidade: 'erro', categoria: r.categoria, titulo: `Prestação de ${r.categoria} atrasada há ${-s.dias} ${-s.dias === 1 ? 'dia' : 'dias'}`, detalhe: `O prazo era ${br(r.prestacao.prazo)}.${semPrestacao} O próximo repasse pode ser suspenso.` });
     else if (s.chave === 'amarelo') p.push({ tipo: 'a-vencer', prazo: r.prestacao.prazo, gravidade: 'atencao', categoria: r.categoria, titulo: `Prestação de ${r.categoria} vence em ${s.dias} ${s.dias === 1 ? 'dia' : 'dias'}`, detalhe: `Prazo: ${br(r.prestacao.prazo)}.${semPrestacao} Declare os gastos com os comprovantes.` });
     const dias = diasEntre(hoje, r.prestacao.prazo);
     if (!r.prestacao.entregue && percentualExecutado(r) < EXECUCAO_BAIXA && dias >= 0 && dias <= DIAS_SALDO_PARADO) {
       p.push({ tipo: 'saldo-parado', prazo: r.prestacao.prazo, gravidade: 'atencao', categoria: r.categoria, titulo: `Saldo parado em ${r.categoria}: só ${percentualExecutado(r).toLocaleString('pt-BR')}% usado`, detalhe: `${reais(saldo(r))} sem uso a ${dias} ${dias === 1 ? 'dia' : 'dias'} do prazo da prestação. Planeje os gastos ou explique o motivo ao PROFIN.` });
-=======
-    if (s.chave === 'vermelho') p.push({ gravidade: 'erro', categoria: r.categoria, titulo: `Prestação de ${r.categoria} atrasada há ${-s.dias} ${-s.dias === 1 ? 'dia' : 'dias'}`, detalhe: `O prazo era ${br(r.prestacao.prazo)}.${semPrestacao} O próximo repasse pode ser suspenso.` });
-    else if (s.chave === 'amarelo') p.push({ gravidade: 'atencao', categoria: r.categoria, titulo: `Prestação de ${r.categoria} vence em ${s.dias} ${s.dias === 1 ? 'dia' : 'dias'}`, detalhe: `Prazo: ${br(r.prestacao.prazo)}.${semPrestacao} Declare os gastos com os comprovantes.` });
-    const dias = diasEntre(hoje, r.prestacao.prazo);
-    if (!r.prestacao.entregue && percentualExecutado(r) < EXECUCAO_BAIXA && dias >= 0 && dias <= DIAS_SALDO_PARADO) {
-      p.push({ gravidade: 'atencao', categoria: r.categoria, titulo: `Saldo parado em ${r.categoria}: só ${percentualExecutado(r).toLocaleString('pt-BR')}% usado`, detalhe: `${reais(saldo(r))} sem uso a ${dias} ${dias === 1 ? 'dia' : 'dias'} do prazo da prestação. Planeje os gastos ou explique o motivo ao PROFIN.` });
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     }
   }
   for (const d of declaracoes) {
     if (d.situacao === 'Devolvida') {
       const docs = (d.retorno?.glosas || []).map((g) => { const l = d.lancamentos[g.indice]; return l ? `${l.documento} (${l.fornecedor}): ${g.motivo}` : g.motivo; });
-<<<<<<< HEAD
       p.push({ tipo: 'devolvida', gravidade: 'erro', categoria: d.categoria, declaracaoId: d.id, titulo: `Declaração ${d.id} devolvida para correção`, detalhe: d.retorno?.parecer || 'O PROFIN pediu correções.', documentos: docs });
     }
     if (d.situacao === 'Rascunho') {
@@ -89,20 +76,6 @@ export function pendenciasDaEscola({ repasses, declaracoes, hoje }) {
     }
     if (PENDENTES_DE_ANALISE.includes(d.situacao) && d.enviadaEm && diasEntre(d.enviadaEm.slice(0, 10), hoje) > DIAS_ESPERA_LONGA) {
       p.push({ tipo: 'espera', gravidade: 'info', categoria: d.categoria, declaracaoId: d.id, titulo: `Declaração ${d.id} espera análise há ${diasEntre(d.enviadaEm.slice(0, 10), hoje)} dias`, detalhe: 'Enviada pela escola e ainda sem retorno do PROFIN.' });
-=======
-      p.push({ gravidade: 'erro', categoria: d.categoria, declaracaoId: d.id, titulo: `Declaração ${d.id} devolvida para correção`, detalhe: d.retorno?.parecer || 'O PROFIN pediu correções.', documentos: docs });
-    }
-    if (d.situacao === 'Rascunho') {
-      const sem = d.lancamentos.filter((l) => !l.comprovante?.nome).length;
-      p.push({ gravidade: 'atencao', categoria: d.categoria, declaracaoId: d.id, titulo: `Rascunho de ${d.categoria} ainda não enviado`, detalhe: sem ? `${sem} ${sem === 1 ? 'gasto está' : 'gastos estão'} sem comprovante anexado.` : 'Os gastos estão prontos: falta enviar ao PROFIN.' });
-    }
-    if (APROVADAS.includes(d.situacao) && valorGlosado(d) > 0) {
-      const docs = (d.retorno?.glosas || []).map((g) => { const l = d.lancamentos[g.indice]; return l ? `${l.documento} (${l.fornecedor}): ${g.motivo}` : g.motivo; });
-      p.push({ gravidade: 'info', categoria: d.categoria, declaracaoId: d.id, titulo: `${reais(valorGlosado(d))} glosados na declaração ${d.id}`, detalhe: 'Valor não aceito pelo PROFIN: não conta como gasto do recurso e precisa voltar para a conta da escola.', documentos: docs });
-    }
-    if (PENDENTES_DE_ANALISE.includes(d.situacao) && d.enviadaEm && diasEntre(d.enviadaEm.slice(0, 10), hoje) > DIAS_ESPERA_LONGA) {
-      p.push({ gravidade: 'info', categoria: d.categoria, declaracaoId: d.id, titulo: `Declaração ${d.id} espera análise há ${diasEntre(d.enviadaEm.slice(0, 10), hoje)} dias`, detalhe: 'Enviada pela escola e ainda sem retorno do PROFIN.' });
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     }
   }
   const peso = { erro: 0, atencao: 1, info: 2 };

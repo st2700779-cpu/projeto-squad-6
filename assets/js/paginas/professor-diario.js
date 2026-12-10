@@ -66,11 +66,7 @@ function aplicarChip(campo, texto) {
 
 async function mostrar() {
   try {
-<<<<<<< HEAD
     const [logado, professores, turmas, alocacoes, matrizes, pedidos, enturmacao, lv] = await Promise.all([carregar('professor'), carregar('professores'), turmasEscola(), conjunto('alocacoes'), conjunto('matrizes'), matriculas(), conjunto('enturmacao'), letivo()]);
-=======
-    const [logado, professores, turmas, alocacoes, matrizes, pedidos, enturmacao, lv] = await Promise.all([carregar('professor'), carregar('professores'), turmasEscola(), conjunto('alocacoes'), carregar('matrizes'), matriculas(), conjunto('enturmacao'), letivo()]);
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     recarregarDoServidor();
     [dados, escolas, chamadas, meta] = await Promise.all([diario(), carregar('escolas'), conjunto('chamadas'), conjunto('diario-meta')]);
     abonos = abonosPorEstudante(chamadas, await conjunto('justificativas'));

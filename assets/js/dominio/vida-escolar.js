@@ -4,10 +4,7 @@ import { diasEntreDatas } from './hoje.js';
 
 export const AULAS_POR_DIA_MAX = 6;
 export const CONTEUDO_MIN = 10;
-<<<<<<< HEAD
 export const OBSERVACAO_MAX = 400;
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 export const PRAZO_PARA_JUSTIFICAR_DIAS = 30;
 export const AFASTAMENTO_MAX_DIAS = 15;
 export const MOTIVOS_DE_FALTA = [
@@ -25,11 +22,7 @@ const dataValida = (v) => ISO.test(v || '') && !Number.isNaN(Date.parse(v + 'T00
 // ───── Registro de aula ─────
 
 /**
-<<<<<<< HEAD
  * @param {{turma?: string, data?: string, aulas?: string|number, conteudo?: string, tarefa?: string, observacao?: string}} f turma no formato "turmaId|componente"
-=======
- * @param {{turma?: string, data?: string, aulas?: string|number, conteudo?: string, tarefa?: string}} f turma no formato "turmaId|componente"
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
  * @param {{hoje: string, minhasTurmas: string[], existentes: Array<{id: string, turmaId: string, componente: string, data: string}>, editandoId?: string}} ctx
  */
 // daGrade: o número de aulas veio da grade de horários (o professor não digita). Sem aula na grade, o erro vai para a data.
@@ -47,17 +40,13 @@ export function validarRegistroDeAula(f, { hoje, minhasTurmas, existentes, edita
   if (conteudo.length < CONTEUDO_MIN) e.conteudo = `Descreva o conteúdo trabalhado (pelo menos ${CONTEUDO_MIN} letras).`;
   else if (conteudo.length > 600) e.conteudo = 'Resuma o conteúdo em até 600 letras.';
   if (String(f.tarefa ?? '').trim().length > 300) e.tarefa = 'A tarefa de casa pode ter até 300 letras.';
-<<<<<<< HEAD
   if (String(f.observacao ?? '').trim().length > OBSERVACAO_MAX) e.observacao = `A observação pode ter até ${OBSERVACAO_MAX} letras.`;
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   if (!e.turma && !e.data && existentes.some((r) => r.id !== editandoId && r.turmaId === turmaId && r.componente === componente && r.data === f.data)) {
     e.data = 'Já existe registro desta turma e deste componente nesta data. Use "Editar" na lista.';
   }
   return { ok: !Object.keys(e).length, erros: e };
 }
 
-<<<<<<< HEAD
 // observacao: o que aconteceu na aula e não cabe na chamada (estudante na sala mas fora da lista, ocorrência na turma).
 // aulasDoPlano: números das aulas do plano aula a aula que este registro cobre (ex.: [13, 14]).
 export function montarRegistroDeAula(f, { id, professorId, turmaNome, hoje, agora, aulasDoPlano = [] }) {
@@ -66,13 +55,6 @@ export function montarRegistroDeAula(f, { id, professorId, turmaNome, hoje, agor
     id, professorId, turmaId, turma: turmaNome, componente, data: f.data, aulas: Number(f.aulas),
     conteudo: String(f.conteudo).trim(), tarefa: String(f.tarefa ?? '').trim(), observacao: String(f.observacao ?? '').trim(),
     aulasDoPlano: [...aulasDoPlano], registradoEm: agora || hoje
-=======
-export function montarRegistroDeAula(f, { id, professorId, turmaNome, hoje, agora }) {
-  const [turmaId, componente] = String(f.turma).split('|');
-  return {
-    id, professorId, turmaId, turma: turmaNome, componente, data: f.data, aulas: Number(f.aulas),
-    conteudo: String(f.conteudo).trim(), tarefa: String(f.tarefa ?? '').trim(), registradoEm: agora || hoje
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   };
 }
 

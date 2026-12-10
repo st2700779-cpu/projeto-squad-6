@@ -5,10 +5,7 @@ import { definir } from './estado.js';
 import { RAIZ, letivo, estudantes, conjunto } from './dados.js';
 import { situacaoDoEstudante } from './dominio/movimentacao.js';
 import { faixaDaSerie } from './dominio/painel.js';
-<<<<<<< HEAD
 import { ehEnsinoMedio } from './dominio/enem.js';
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 import { definirDataBase } from './dominio/hoje.js';
 import { aplicarNiveis } from './dominio/niveis.js';
 import { aplicarVinculos } from './dominio/vinculos.js';
@@ -26,7 +23,6 @@ const DATA_DOS_DADOS = '07/10/2026'; // data de referência dos dados de demonst
 /** Itens do menu lateral de cada visão: [página, rótulo, ícone]. */
 export const MENUS = {
   familia: [['familia/matricula.html', 'Matrícula', 'formulario'], ['familia/acompanhar.html', 'Acompanhar pedido', 'lista'], ['familia/mapa.html', 'Escolas com vaga', 'mapa'], ['familia/guia.html', 'Ouvir instruções', 'alto']],
-<<<<<<< HEAD
   aluno: [['aluno/index.html', 'Início', 'usuario'], ['aluno/notas.html', 'Notas e faltas', 'livro'], ['aluno/frequencia.html', 'Frequência', 'grafico'], ['aluno/horario.html', 'Meu horário', 'relogio'], ['aluno/rotina.html', 'Provas e rotina', 'lista'], ['aluno/quiz.html', 'Quiz', 'pergunta'], ['aluno/enem.html', 'Banco ENEM', 'alvo'], ['aluno/carteirinha.html', 'Carteirinha', 'cartao'], ['aluno/linha-do-tempo.html', 'Vida escolar', 'linha'], ['aluno/boletim-falado.html', 'Boletim falado', 'alto'], ['aluno/documentos.html', 'Documentos', 'documento'], ['aluno/calendario.html', 'Calendário e avisos', 'calendario'], ['aluno/cadastro.html', 'Meus dados', 'cadastro'], ['configuracoes.html', 'Configurações', 'engrenagem']],
   responsavel: [['responsavel/index.html', 'Início', 'usuario'], ['responsavel/boletim.html', 'Notas e faltas', 'livro'], ['responsavel/justificar.html', 'Justificar falta', 'documento'], ['responsavel/calendario.html', 'Calendário e avisos', 'calendario'], ['responsavel/matricula.html', 'Matrícula e documentos', 'documento'], ['configuracoes.html', 'Configurações', 'engrenagem']],
   professor: [['professor/index.html', 'Minhas turmas', 'livro'], ['professor/diario.html', 'Diário de classe', 'formulario'], ['professor/notas.html', 'Notas', 'estrela'], ['professor/registro-aula.html', 'Registro de aula', 'lista'], ['professor/plano-aula.html', 'Plano de aula', 'formulario'], ['professor/mapa.html', 'Mapa de calor', 'grafico'], ['professor/horario.html', 'Meu horário', 'relogio'], ['professor/materiais.html', 'Materiais e planos', 'caixa'], ['professor/comunicados.html', 'Comunicados', 'megafone'], ['professor/avisos.html', 'Avisos', 'calendario'], ['configuracoes.html', 'Configurações', 'engrenagem']],
@@ -35,26 +31,13 @@ export const MENUS = {
   coordenador: [['coordenador/index.html', 'Turmas e desempenho', 'grafico'], ['coordenador/comparativo.html', 'Comparar turmas', 'trocar'], ['coordenador/registros-aula.html', 'Registros de aula', 'lista'], ['coordenador/reuniao.html', 'Reunião pedagógica', 'imprimir'], ['coordenador/horarios.html', 'Horários', 'relogio'], ['configuracoes.html', 'Configurações', 'engrenagem']],
   rede: [['rede/atos.html', 'Atos autorizativos', 'documento'], ['rede/escolas.html', 'Escolas', 'escola'], ['rede/cadastros.html', 'Cadastros', 'cadastro'], ['rede/cursos.html', 'Cursos', 'lista'], ['rede/mapa.html', 'Mapa de vagas', 'mapa'], ['rede/professores.html', 'Professores', 'pessoas'], ['rede/matrizes.html', 'Matrizes e carga horária', 'livro'], ['rede/equipe-profin.html', 'Equipe do PROFIN', 'pessoas'], ['rede/acessos.html', 'Acessos e senhas', 'usuario'], ['configuracoes.html', 'Configurações', 'engrenagem']],
   profin: [['profin/index.html', 'Painel por escola', 'moeda'], ['profin/consolidado.html', 'Situação por DR', 'grade'], ['profin/escola.html', 'Ficha da escola', 'escola'], ['profin/analise.html', 'Análise das declarações', 'lista'], ['profin/relatorio.html', 'Relatório consolidado', 'documento'], ['profin/equipe.html', 'Equipe do PROFIN', 'pessoas'], ['configuracoes.html', 'Configurações', 'engrenagem']]
-=======
-  aluno: [['aluno/index.html', 'Início', 'usuario'], ['aluno/notas.html', 'Notas e faltas', 'livro'], ['aluno/frequencia.html', 'Frequência', 'grafico'], ['aluno/horario.html', 'Meu horário', 'relogio'], ['aluno/rotina.html', 'Provas e rotina', 'lista'], ['aluno/quiz.html', 'Quiz', 'pergunta'], ['aluno/carteirinha.html', 'Carteirinha', 'cartao'], ['aluno/linha-do-tempo.html', 'Vida escolar', 'linha'], ['aluno/boletim-falado.html', 'Boletim falado', 'alto'], ['aluno/documentos.html', 'Documentos', 'documento'], ['aluno/calendario.html', 'Calendário e avisos', 'calendario'], ['aluno/cadastro.html', 'Meus dados', 'cadastro'], ['configuracoes.html', 'Configurações', 'engrenagem']],
-  responsavel: [['responsavel/index.html', 'Início', 'usuario'], ['responsavel/boletim.html', 'Notas e faltas', 'livro'], ['responsavel/justificar.html', 'Justificar falta', 'documento'], ['responsavel/calendario.html', 'Calendário e avisos', 'calendario'], ['responsavel/matricula.html', 'Matrícula e documentos', 'documento'], ['configuracoes.html', 'Configurações', 'engrenagem']],
-  professor: [['professor/index.html', 'Minhas turmas', 'livro'], ['professor/diario.html', 'Diário de classe', 'formulario'], ['professor/notas.html', 'Notas', 'estrela'], ['professor/registro-aula.html', 'Registro de aula', 'lista'], ['professor/plano-aula.html', 'Plano de aula', 'formulario'], ['professor/mapa.html', 'Mapa de calor', 'grafico'], ['professor/horario.html', 'Meu horário', 'relogio'], ['professor/materiais.html', 'Materiais e planos', 'caixa'], ['professor/comunicados.html', 'Comunicados', 'megafone'], ['professor/avisos.html', 'Avisos', 'calendario'], ['configuracoes.html', 'Configurações', 'engrenagem']],
-  escola: [['escola/index.html', 'Início', 'escola'], ['escola/solicitacoes.html', 'Solicitações', 'lista'], ['escola/justificativas.html', 'Justificativas', 'documento'], ['escola/matriculas.html', 'Matrículas', 'formulario'], ['escola/estudantes.html', 'Estudantes', 'usuario'], ['escola/movimentacoes.html', 'Transferências', 'trocar'], ['escola/enturmacao.html', 'Enturmação', 'pessoas'], ['escola/alocacao.html', 'Alocação', 'livro'], ['escola/professores.html', 'Professores', 'pessoas'], ['escola/acessos.html', 'Acessos e senhas', 'usuario'], ['escola/equivalencias.html', 'Equivalências', 'trocar'], ['escola/avisos.html', 'Avisos', 'calendario'], ['configuracoes.html', 'Configurações', 'engrenagem']],
-  diretor: [['diretor/index.html', 'Visão da escola', 'escola'], ['diretor/escola.html', 'Estrutura da escola', 'camadas'], ['diretor/turmas.html', 'Turmas', 'pessoas'], ['diretor/vagas.html', 'Vagas', 'grade'], ['diretor/mapa.html', 'Mapa de calor', 'grafico'], ['diretor/reuniao.html', 'Tela de reunião', 'imprimir'], ['diretor/comunicados.html', 'Comunicados', 'megafone'], ['diretor/financeiro.html', 'Financeiro (PROFIN)', 'moeda'], ['diretor/prestacao.html', 'Prestação de contas', 'formulario'], ['diretor/atos.html', 'Atos autorizativos', 'documento'], ['configuracoes.html', 'Configurações', 'engrenagem']],
-  coordenador: [['coordenador/index.html', 'Turmas e desempenho', 'grafico'], ['coordenador/comparativo.html', 'Comparar turmas', 'trocar'], ['coordenador/registros-aula.html', 'Registros de aula', 'lista'], ['coordenador/reuniao.html', 'Reunião pedagógica', 'imprimir'], ['coordenador/horarios.html', 'Horários', 'relogio'], ['configuracoes.html', 'Configurações', 'engrenagem']],
-  rede: [['rede/atos.html', 'Atos autorizativos', 'documento'], ['rede/escolas.html', 'Escolas', 'escola'], ['rede/cadastros.html', 'Cadastros', 'cadastro'], ['rede/cursos.html', 'Cursos', 'lista'], ['rede/mapa.html', 'Mapa de vagas', 'mapa'], ['rede/professores.html', 'Professores', 'pessoas'], ['rede/matrizes.html', 'Matrizes e carga horária', 'livro'], ['rede/equipe-profin.html', 'Equipe do PROFIN', 'pessoas'], ['rede/acessos.html', 'Acessos e senhas', 'usuario'], ['configuracoes.html', 'Configurações', 'engrenagem']],
-  profin: [['profin/index.html', 'Painel por escola', 'moeda'], ['profin/escola.html', 'Ficha da escola', 'escola'], ['profin/analise.html', 'Análise das declarações', 'lista'], ['profin/relatorio.html', 'Relatório consolidado', 'documento'], ['profin/equipe.html', 'Equipe do PROFIN', 'pessoas'], ['configuracoes.html', 'Configurações', 'engrenagem']]
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 };
 /** Telas da rede que são da SEED central (valem para o estado todo): a conta de uma DRE não as vê. */
 const SO_SEED_CENTRAL = ['rede/cadastros.html', 'rede/matrizes.html', 'rede/equipe-profin.html'];
 const bloqueadaParaDre = (h) => Boolean(sessao()?.dre) && SO_SEED_CENTRAL.includes(h);
-<<<<<<< HEAD
 /** Telas do aluno só para o Ensino Médio (a etapa vem da série, em aplicarFaixa): quem está no Fundamental não as vê no menu. */
 const SO_ENSINO_MEDIO = ['aluno/enem.html'];
 const foraDaEtapa = (h) => SO_ENSINO_MEDIO.includes(h) && document.body.dataset.etapa !== 'EM';
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 const NOMES = { familia: 'Matrícula', aluno: 'Aluno', responsavel: 'Responsável', professor: 'Professor', escola: 'Secretaria', diretor: 'Direção', coordenador: 'Coordenação', rede: 'Rede (SEED e DRE)', profin: 'PROFIN' };
 // Sessão de perfil com login encerra sozinha depois de 30 minutos sem uso (protege o aparelho compartilhado da escola).
 const LIMITE_DE_INATIVIDADE_MS = 30 * 60 * 1000;
@@ -77,13 +60,8 @@ function cabecalho({ perfil }) {
   topo.innerHTML = `
     <div class="topo-interno">
       ${perfil ? `<button type="button" class="ferramenta topo-menu-botao" aria-controls="menu-lateral" aria-expanded="false" aria-label="Abrir menu">${icone('menu', 22)}<span class="rotulo-menu">Menu</span></button>` : ''}
-<<<<<<< HEAD
       <a class="marca" href="${url('index.html')}" aria-label="SAGEF, Sistema de Acompanhamento da Gestão Escolar e Financeira: página inicial" title="SAGEF: Sistema de Acompanhamento da Gestão Escolar e Financeira">
         <span class="marca-texto"><small>Gestão Escolar e Financeira</small><strong>SAGEF</strong></span>
-=======
-      <a class="marca" href="${url('index.html')}" aria-label="Portal Acadêmico, página inicial">
-        <span class="marca-texto"><small>Secretaria de Estado da Educação · Sergipe</small><strong>Portal Acadêmico</strong></span>
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
       </a>
       <span class="topo-ano" id="topo-ano"></span>
       <div class="topo-direita">
@@ -173,10 +151,7 @@ async function aplicarFaixa() {
   try {
     const { atual } = await estudantes();
     document.body.dataset.faixaAuto = faixaDaSerie(atual.serie);
-<<<<<<< HEAD
     document.body.dataset.etapa = ehEnsinoMedio(atual.serie) ? 'EM' : 'EF';
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     document.body.dataset.faixa = faixaEscolhida() || document.body.dataset.faixaAuto;
   } catch { document.body.dataset.faixa = faixaEscolhida() || 'medio'; document.body.dataset.faixaAuto = 'medio'; }
 }
@@ -226,11 +201,7 @@ export async function iniciar({ perfil = null, pagina = '', assistente = false, 
   }).catch(() => { /* sem o dado, o cabeçalho segue sem essa linha */ });
   const rodape = document.createElement('footer');
   rodape.className = 'rodape-sistema';
-<<<<<<< HEAD
   rodape.innerHTML = `<span>SAGEF v${VERSAO} · SEED/SE</span><span>Protótipo com escolas, pessoas e dados fictícios · dados de ${DATA_DOS_DADOS}</span>`;
-=======
-  rodape.innerHTML = `<span>Portal Acadêmico v${VERSAO} · SEED/SE</span><span>Protótipo com escolas, pessoas e dados fictícios · dados de ${DATA_DOS_DADOS}</span>`;
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   document.body.append(rodape);
 
   // Entrada suave do conteúdo só na abertura da página (não repete a cada atualização da tela); desligada em "reduzir movimento".
@@ -243,11 +214,7 @@ export async function iniciar({ perfil = null, pagina = '', assistente = false, 
   }
   if (!semMovimento) { document.body.classList.add('entrando'); setTimeout(() => document.body.classList.remove('entrando'), 2200); }
   const main = document.querySelector('main');
-<<<<<<< HEAD
   const menu = (MENUS[perfil] || []).filter(([h]) => !bloqueadaParaDre(h) && !foraDaEtapa(h));
-=======
-  const menu = (MENUS[perfil] || []).filter(([h]) => !bloqueadaParaDre(h));
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   if (menu.length) {
     const atual = itemAtual(menu, pagina);
     const conteudo = main.innerHTML;
@@ -282,29 +249,18 @@ export async function iniciar({ perfil = null, pagina = '', assistente = false, 
   return document.querySelector('#pagina') || main;
 }
 
-<<<<<<< HEAD
 // Contador de avisos não lidos no item de avisos do menu (aluno, responsável, professor e secretaria). Na direção, conta os
 // avisos de pendência que ainda aguardam a confirmação de leitura.
 const ITEM_DE_AVISOS = { aluno: 'aluno/calendario.html', responsavel: 'responsavel/calendario.html', professor: 'professor/avisos.html', escola: 'escola/avisos.html', diretor: 'diretor/avisos.html' };
-=======
-// Contador de avisos não lidos no item de avisos do menu (aluno, responsável, professor e secretaria).
-const ITEM_DE_AVISOS = { aluno: 'aluno/calendario.html', responsavel: 'responsavel/calendario.html', professor: 'professor/avisos.html', escola: 'escola/avisos.html' };
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 export async function atualizarContadorDeAvisos() {
   try {
     const perfil = document.body.dataset.visao;
     const item = ITEM_DE_AVISOS[perfil] && document.querySelector(`#menu-lateral a[href$="${ITEM_DE_AVISOS[perfil]}"]`);
     if (!item || sessao()?.perfil !== perfil) return;
-<<<<<<< HEAD
     const n = perfil === 'diretor' ? await import('./avisos-gestao-dados.js').then((m) => m.contarAvisosAguardando(sessao().escolaId))
       : await import('./avisos-dados.js').then((m) => m.contarNaoLidos(perfil));
     item.querySelector('.menu-contador')?.remove();
     if (n) item.insertAdjacentHTML('beforeend', `<span class="menu-contador" aria-label="${n} ${perfil === 'diretor' ? (n === 1 ? 'aviso aguardando leitura' : 'avisos aguardando leitura') : n === 1 ? 'aviso não lido' : 'avisos não lidos'}">${n > 9 ? '9+' : n}</span>`);
-=======
-    const n = await import('./avisos-dados.js').then((m) => m.contarNaoLidos(perfil));
-    item.querySelector('.menu-contador')?.remove();
-    if (n) item.insertAdjacentHTML('beforeend', `<span class="menu-contador" aria-label="${n} ${n === 1 ? 'aviso não lido' : 'avisos não lidos'}">${n > 9 ? '9+' : n}</span>`);
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   } catch { /* sem o contador o menu funciona igual */ }
 }
 // Aviso para aluno e responsável quando a matrícula do estudante foi transferida ou cancelada (o acesso continua, só para consulta).

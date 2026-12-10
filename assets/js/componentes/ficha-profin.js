@@ -12,22 +12,14 @@ import { totaisDaEscola, comprovacaoPorCategoria, pendenciasDaEscola, gastosDaEs
 import { notasDaEscola, pendenciasAbertas, contextos } from '../dominio/notas-profin.js';
 import { semaforo, graficoDeBarras } from './indicadores.js';
 import { notaHtml } from './notas-profin.js';
-<<<<<<< HEAD
 import { linhaDeLeitura } from './avisos-gestao.js';
 import { viraAvisoParaADirecao, notaViraAviso, chaveDePendencia, chaveDeNota, confirmacaoDe } from '../dominio/avisos-gestao.js';
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 import { etiquetaDaDeclaracao, mesAno, tabelaLancamentos, blocoRetorno } from './declaracao.js';
 
 /** Carrega tudo o que a ficha usa. O desempenho escolar é opcional: sem diário, a ficha segue sem ele. */
 export async function carregarFicha() {
-<<<<<<< HEAD
   const [dados, escolas, notas, hoje, atos, confirmacoes] = await Promise.all([profinComDeclaracoes(), carregar('escolas'), conjunto('profin-notas'), dataDeReferencia(), carregar('atos'), conjunto('avisos-confirmacoes')]);
   return { dados, escolas, notas, hoje, atos, confirmacoes };
-=======
-  const [dados, escolas, notas, hoje, atos] = await Promise.all([profinComDeclaracoes(), carregar('escolas'), conjunto('profin-notas'), dataDeReferencia(), carregar('atos')]);
-  return { dados, escolas, notas, hoje, atos };
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 }
 export const desempenhoOpcional = (escolaId) => desempenhoDaEscola(escolaId).catch(() => null);
 
@@ -41,7 +33,6 @@ export function pendenciasDe(base, escolaId) {
 /** Anotações do PROFIN que esta visão pode ver: a equipe vê todas; a direção, só as compartilhadas. */
 export const notasVisiveis = (base, escolaId, { tecnico = false } = {}) => notasDaEscola(base.notas || {}, escolaId, { soCompartilhadas: !tecnico });
 
-<<<<<<< HEAD
 /** Para a equipe do PROFIN: se a direção já confirmou a leitura do aviso (undefined quando não vira aviso ou na visão da direção). */
 function leituraPara(base, escolaId, tecnico, item, ehNota) {
   if (!tecnico) return undefined;
@@ -50,21 +41,13 @@ function leituraPara(base, escolaId, tecnico, item, ehNota) {
 }
 function blocoPendencias(pend, { acaoDeclaracao }, anotadas = [], tecnico = false, leitura = () => undefined) {
   const manuais = anotadas.length ? `<div class="esp-t-2">${anotadas.map((n) => notaHtml(n, { tecnico, leitura: leitura(n, true) })).join('')}</div>` : '';
-=======
-function blocoPendencias(pend, { acaoDeclaracao }, anotadas = [], tecnico = false) {
-  const manuais = anotadas.length ? `<div class="esp-t-2">${anotadas.map((n) => notaHtml(n, { tecnico })).join('')}</div>` : '';
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   if (!pend.length && anotadas.length) return manuais;
   if (!pend.length) return `<p class="alerta-sucesso">${icone('ok', 20)}<span>Nada pendente: as prestações estão em dia e não há documento recusado.</span></p>`;
   return `<ul class="lista-pendencias">${pend.map((p) => `<li class="pendencia pendencia-${p.gravidade}">
     ${semaforo({ ...NIVEL_DA_GRAVIDADE[p.gravidade], texto: ROTULO_DA_GRAVIDADE[p.gravidade] })}
     <div><strong>${esc(p.titulo)}</strong><p class="esp-t-1 esp-b-0">${esc(p.detalhe)}</p>
     ${p.documentos?.length ? `<p class="esp-t-1 esp-b-0 texto-pequeno"><strong>Documentos com problema:</strong></p><ul class="texto-pequeno">${p.documentos.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
-<<<<<<< HEAD
     ${p.declaracaoId && acaoDeclaracao ? acaoDeclaracao(p) : ''}${linhaDeLeitura(leitura(p, false))}</div></li>`).join('')}</ul>${manuais}`;
-=======
-    ${p.declaracaoId && acaoDeclaracao ? acaoDeclaracao(p) : ''}</div></li>`).join('')}</ul>${manuais}`;
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 }
 function tabelaDeRecursos(linhas, descricoes) {
   return `<div class="tabela-rolagem sem-limite"><table class="tabela tabela-cartoes"><caption class="sr-only">Saldo e comprovação por recurso</caption>
@@ -142,11 +125,7 @@ export function fichaHtml(base, escolaId, { desempenho = null, acaoDeclaracao = 
       ${totais.emAnalise ? `<div class="atencao"><dd>${reais(totais.emAnalise)}</dd><dt>em análise no PROFIN</dt></div>` : ''}
     </dl>
     <h2>${tecnico ? 'O que falta' : 'O que falta regularizar'} <span class="texto-suave peso-normal texto-pequeno">${nFalta ? `${nFalta} ${plural(nFalta, 'item', 'itens')}` : 'nada'}</span></h2>
-<<<<<<< HEAD
     ${blocoPendencias(pend, { acaoDeclaracao }, anotadas, tecnico, (item, ehNota) => leituraPara(base, escolaId, tecnico, item, ehNota))}
-=======
-    ${blocoPendencias(pend, { acaoDeclaracao }, anotadas, tecnico)}
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     <h2>Saldo e comprovação por recurso</h2>
     ${tabelaDeRecursos(linhas, dados.descricoes)}
     <p class="contagem">Executado = gastos registrados na conta da escola mais o que o PROFIN aprovou nas declarações. A prestação em atraso pode suspender o próximo repasse.</p>

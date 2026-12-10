@@ -19,11 +19,7 @@ const atualizarImpressao = () => { main.querySelector('#impressao').textContent 
 async function mostrar() {
   try {
     [dados, escolas, notas, hoje] = await Promise.all([profinComDeclaracoes(), carregar('escolas'), conjunto('profin-notas'), dataDeReferencia()]);
-<<<<<<< HEAD
     // o PROFIN acompanha todas as escolas da rede; as 100 escolas reais têm repasses de demonstração desde 09/12/2026
-=======
-    escolas = escolas.filter((e) => !e.exemplo); // as escolas reais com vagas de exemplo não têm dados do PROFIN no protótipo
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     main.innerHTML = `
       <h1>Relatório consolidado</h1>
       <p class="pagina-descricao">O rascunho junta os números do painel e as anotações de contexto num texto pronto para revisar. Montado por modelo fixo, sem inteligência artificial.</p>

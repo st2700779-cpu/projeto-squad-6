@@ -24,13 +24,8 @@ const portais = [
 ];
 const s = sessao();
 main.innerHTML = `
-<<<<<<< HEAD
   <h1 class="entrada-titulo">Entrar no SAGEF</h1>
   <p class="entrada-sub">Sistema de Acompanhamento da Gestão Escolar e Financeira da rede estadual de Sergipe. Escolha o portal e o seu perfil. Acesso simulado: as contas de teste ficam na tela de login.</p>
-=======
-  <h1 class="entrada-titulo">Entrar no Portal Acadêmico</h1>
-  <p class="entrada-sub">Escolha o portal e o seu perfil. Acesso simulado: as contas de teste ficam na tela de login.</p>
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   ${!s && new URLSearchParams(location.search).get('motivo') === 'inatividade' ? `<div class="sessao-atual" role="status"><span>Por segurança, a sua sessão foi encerrada depois de 30 minutos sem uso. Entre de novo para continuar.</span></div>` : ''}
   ${s ? `<div class="sessao-atual" role="status"><span>Você entrou como <strong>${esc(s.nome)}</strong> (${esc(PERFIS[s.perfil]?.rotulo || s.perfil)}).</span><a class="botao botao-secundario botao-mini" href="${link(PERFIS[s.perfil]?.inicio || 'index.html')}">Continuar</a><button type="button" class="botao botao-texto botao-mini" id="sair">Sair</button></div>` : ''}
   <section class="caixa-matricula" aria-labelledby="matricula-titulo">

@@ -27,11 +27,7 @@ const normaliza = (v) => (perfil === 'aluno' ? soDigitos(v) : v.trim().toLowerCa
 async function desenhar() {
   let contas = [];
   try { contas = (await carregar('usuarios')).filter((u) => u.perfil === perfil); } catch { /* o login mostra o erro ao enviar */ }
-<<<<<<< HEAD
   document.title = `Entrar como ${P.rotulo} · SAGEF`;
-=======
-  document.title = `Entrar como ${P.rotulo} · Portal Acadêmico`;
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   main.innerHTML = `
     <p class="selo-portal">${esc(P.portal)}</p>
     <h1 tabindex="-1">Entrar como ${esc(P.rotulo)}</h1>

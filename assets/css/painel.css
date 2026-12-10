@@ -344,11 +344,7 @@ h1, h2 { font-weight: 800; }
 .menu a[aria-current="page"] svg { color: #fff; }
 .menu a:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
 .menu-recolhido .menu a[aria-current="page"] { box-shadow: none; }
-<<<<<<< HEAD
 .marca::before { content: "S"; flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--destaque); color: var(--sobre-destaque); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
-=======
-.marca::before { content: "P"; flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--destaque); color: var(--sobre-destaque); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 .topo { box-shadow: 0 1px 0 var(--borda), var(--sombra-1); }
 .bloco, .cartao-indicador, .indicador { border-radius: var(--raio-lg); }
 .lista-perfis { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-3); max-width: none; border-top: 0; }
@@ -840,7 +836,6 @@ body.pagina-login .demo { border-radius: var(--raio-lg); }
 .janela fieldset.campo { border: 0; padding: 0; margin: 0 0 var(--sp-3); }
 .janela fieldset.campo legend { font-weight: var(--peso-forte); margin-bottom: var(--sp-2); }
 .trilha-retirada { color: var(--texto-suave); }
-<<<<<<< HEAD
 
 /* ───── Matriz: componentes curriculares editáveis (Rede › Matrizes) ───── */
 .matriz-componentes { margin: 0 0 var(--sp-8); }
@@ -1093,5 +1088,3 @@ details.busca-bncc[open] > summary { margin-bottom: var(--sp-2); }
   .cons-tabela, .cons-celula > span, .cons-celula > button { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .cons-celula > button { border: 1px solid var(--erro); }
 }
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9

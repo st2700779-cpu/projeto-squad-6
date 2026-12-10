@@ -1,10 +1,6 @@
 // Comparativo lado a lado entre turmas: indicadores e médias por matéria com o mesmo mapa de calor do professor.
 import { esc, numeroBR, icone } from '../ui.js';
-<<<<<<< HEAD
 import { semaforoNota, semaforoNotaCalor, semaforoFrequencia, PRESENCA_MINIMA } from '../regras.js';
-=======
-import { semaforoNota, semaforoFrequencia, PRESENCA_MINIMA } from '../regras.js';
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 import { celulaDeCalor } from './indicadores.js';
 
 const COMPONENTES = ['Língua Portuguesa', 'Matemática', 'Ciências', 'Física', 'Química', 'Biologia', 'História', 'Geografia', 'Inglês'];
@@ -30,13 +26,8 @@ export function tabelaComparativa(itens, atencoes = {}) {
       ${linha('Frequência média', (x) => (x.frequencia === null ? celulaDeCalor('—', semaforoNota(null)) : celulaDeCalor(`${numeroBR(x.frequencia)}%`, semaforoFrequencia(x.frequencia))))}
       ${linha(`Abaixo de ${PRESENCA_MINIMA}%`, (x) => celulaDeCalor(`${x.abaixo75} (${pct(x.abaixo75, x.alunos)}%)`, nivelAbaixo(x.abaixo75, x.alunos)))}
       ${linha('Em risco (nota ou frequência)', (x) => celulaDeCalor(`${x.emRisco} (${pct(x.emRisco, x.alunos)}%)`, nivelAbaixo(x.emRisco, x.alunos)))}
-<<<<<<< HEAD
       ${linha('Média geral', (x) => celulaDeCalor(x.media === null ? '—' : numeroBR(x.media), semaforoNotaCalor(x.media)))}
       ${comps.map((c) => linha(esc(c), (x) => celulaDeCalor(x.componentes[c] === undefined ? '—' : numeroBR(x.componentes[c]), semaforoNotaCalor(x.componentes[c] ?? null)))).join('')}
-=======
-      ${linha('Média geral', (x) => celulaDeCalor(x.media === null ? '—' : numeroBR(x.media), semaforoNota(x.media)))}
-      ${comps.map((c) => linha(esc(c), (x) => celulaDeCalor(x.componentes[c] === undefined ? '—' : numeroBR(x.componentes[c]), semaforoNota(x.componentes[c] ?? null)))).join('')}
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     </tbody></table></div>`;
 }
 

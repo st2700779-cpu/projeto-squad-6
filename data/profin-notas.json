@@ -4,7 +4,6 @@
   ],
   "e4|Custeio": [
     { "quando": "2026-09-28", "por": "Equipe PROFIN", "texto": "Troca de gestor em setembro. A nova direção pediu orientação sobre o modelo de prestação." }
-<<<<<<< HEAD
   ],
   "ee018|Merenda": [
     { "quando": "2026-10-01", "por": "Equipe PROFIN", "tipo": "pendencia", "nf": "NF 2231", "compartilhada": true, "aberta": true, "texto": "Nota fiscal sem o atesto de recebimento da mercadoria pela escola. Pedir a nota atestada e assinada pela direção." }
@@ -17,7 +16,5 @@
   ],
   "ee042|Custeio": [
     { "quando": "2026-09-15", "por": "Equipe PROFIN", "tipo": "pendencia", "nf": "NF 1190", "compartilhada": true, "aberta": false, "resolvidaEm": "2026-09-30", "resolvidaPor": "Equipe PROFIN", "texto": "Nota fiscal sem a data de emissão legível. A escola enviou a segunda via." }
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   ]
 }

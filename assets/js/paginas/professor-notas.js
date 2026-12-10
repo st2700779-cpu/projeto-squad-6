@@ -22,11 +22,7 @@ const ROTULO = Object.fromEntries(PARTES);
 
 async function mostrar() {
   try {
-<<<<<<< HEAD
     const [logado, professores, turmas, alocacoes, matrizes, pedidos, enturmacao, letivoAtual] = await Promise.all([carregar('professor'), carregar('professores'), turmasEscola(), conjunto('alocacoes'), conjunto('matrizes'), matriculas(), conjunto('enturmacao'), letivo()]);
-=======
-    const [logado, professores, turmas, alocacoes, matrizes, pedidos, enturmacao, letivoAtual] = await Promise.all([carregar('professor'), carregar('professores'), turmasEscola(), conjunto('alocacoes'), carregar('matrizes'), matriculas(), conjunto('enturmacao'), letivo()]);
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     recarregarDoServidor();
     [dados, escolas, chamadas, meta, movs] = await Promise.all([diario(), carregar('escolas'), conjunto('chamadas'), conjunto('diario-meta'), conjunto('movimentacoes')]);
     lv = letivoAtual;

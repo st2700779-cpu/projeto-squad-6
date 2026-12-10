@@ -39,11 +39,7 @@ async function mostrar() {
     escolaId = login.escolaId;
     comunicados = await conjunto('comunicados');
     if (perfil === 'professor') {
-<<<<<<< HEAD
       const [logado, professores, tt, alocacoes, matrizes] = await Promise.all([carregar('professor'), carregar('professores'), turmasEscola(), conjunto('alocacoes'), conjunto('matrizes')]);
-=======
-      const [logado, professores, tt, alocacoes, matrizes] = await Promise.all([carregar('professor'), carregar('professores'), turmasEscola(), conjunto('alocacoes'), carregar('matrizes')]);
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
       const prof = professores.find((p) => p.id === logado.professorId);
       escolaId = prof.escolaId;
       const minhas = turmasDoProfessor(prof.id, { alocacoes, turmas: tt, matriz: matrizes });

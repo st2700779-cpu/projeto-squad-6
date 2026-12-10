@@ -2,11 +2,7 @@
 rem Abre o portal com o servidor simples do Python. Serve para computadores em que o PowerShell esta bloqueado.
 rem Sem a API de dados: as alteracoes ficam salvas no navegador (localStorage), nao em disco.
 rem Uso: dois cliques, ou iniciar-python.bat aluno/index.html para abrir uma pagina especifica.
-<<<<<<< HEAD
 title SAGEF - servidor com Python
-=======
-title Portal Academico - servidor com Python
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 cd /d "%~dp0"
 
 set "PAGINA=%~1"

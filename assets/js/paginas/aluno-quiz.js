@@ -1,5 +1,4 @@
 // Quiz por unidade: perguntas de data/quiz.json (por série, matéria e bimestre), uma por vez, com retorno imediato.
-<<<<<<< HEAD
 // Cada pergunta treina uma habilidade da BNCC (aparece na explicação, com o texto da habilidade); o quiz mostra quando o
 // professor da turma registrou essa habilidade no plano de aula.
 // Quiz de reforço: quando a nota mais recente de uma matéria fica abaixo de 6,0 (amarelo ou vermelho no mapa de calor),
@@ -38,20 +37,6 @@ function blocoReforco() {
       <button type="button" class="botao" data-banco="${r.banco.id}">${icone('pergunta', 20)}${r.ultima ? 'Refazer o reforço' : 'Fazer o quiz de reforço'}<span class="sr-only">: ${esc(r.componente)}</span></button></li>`).join('')}</ul>
   </section>`;
 }
-=======
-// Nada vai para servidor: as respostas e o histórico de tentativas ficam só neste navegador.
-import { iniciar, falhaDados } from '../app.js';
-import { esc, icone, vazio, dataBR, plural } from '../ui.js';
-import { estudantes, carregar, dataDeReferencia } from '../dados.js';
-import { tentativasDoQuiz, registrarTentativa } from '../painel-dados.js';
-
-const main = await iniciar({ perfil: 'aluno', pagina: 'aluno/quiz.html', assistente: true, titulo: 'Quiz' });
-const LETRAS = ['A', 'B', 'C', 'D'];
-let est, bancos, hoje;
-let sessao = null; // { banco, indice, respostas: [indice escolhido | null] }
-
-const doEstudante = () => bancos.filter((b) => b.serie === est.serie);
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 const melhor = (lista) => lista.reduce((m, t) => (t.certas > m ? t.certas : m), 0);
 
 function telaLista() {
@@ -61,7 +46,6 @@ function telaLista() {
   main.innerHTML = `
     <h1>Quiz</h1>
     <p class="pagina-descricao">Perguntas sobre o que a sua turma está estudando. Você escolhe a matéria e o bimestre, responde uma pergunta por vez e vê na hora se acertou.</p>
-<<<<<<< HEAD
     ${ehEnsinoMedio(est.serie) ? `<p class="alerta-info">${icone('alvo', 20)}<span>Treinando para o ENEM? O <a href="${link('aluno/enem.html')}">Banco ENEM</a> tem questões no formato da prova, separadas por área, com a explicação de cada erro.</span></p>` : ''}
     ${blocoReforco()}
     ${lista.length ? `${reforcos.length ? '<h2>Todos os quizzes da sua série</h2>' : ''}<ul class="lista-limpa grade-cartoes">${lista.map((b) => {
@@ -69,12 +53,6 @@ function telaLista() {
       return `<li class="cartao-turma"><h3>${esc(b.componente)} <span class="texto-suave texto-pequeno peso-normal">${esc(b.unidade)}</span></h3>
         <p class="esp-t-0 esp-b-1">${esc(b.topico)}${reforcoDo(b.id) ? ` ${etiqueta('Reforço indicado', 'atencao')}` : ''}</p>
         <p class="texto-pequeno esp-t-0 esp-b-1"><span class="texto-suave">BNCC:</span> ${habilidadesHtml(b)}</p>
-=======
-    ${lista.length ? `<ul class="lista-limpa grade-cartoes">${lista.map((b) => {
-      const t = hist.filter((x) => x.banco === b.id);
-      return `<li class="cartao-turma"><h3>${esc(b.componente)} <span class="texto-suave texto-pequeno peso-normal">${esc(b.unidade)}</span></h3>
-        <p class="esp-t-0 esp-b-1">${esc(b.topico)}</p>
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
         <p class="texto-suave texto-pequeno esp-t-0 esp-b-2">${b.perguntas.length} perguntas${t.length ? ` · melhor resultado: ${melhor(t)} de ${b.perguntas.length} · ${t.length} ${plural(t.length, 'tentativa', 'tentativas')}` : ''}</p>
         <button type="button" class="botao" data-banco="${b.id}">${icone('pergunta', 20)}${t.length ? 'Tentar de novo' : 'Começar'}<span class="sr-only">: ${esc(b.componente)}, ${esc(b.unidade)}</span></button></li>`;
     }).join('')}</ul>` : vazio('Ainda não há quiz para a sua turma', 'Os quizzes seguem a matriz curricular da série. Quando o da sua série for publicado, ele aparece aqui.')}
@@ -97,11 +75,7 @@ function telaPergunta(foco = true) {
   const total = banco.perguntas.length;
   const ultima = indice === total - 1;
   main.innerHTML = `
-<<<<<<< HEAD
     <p class="quiz-topo"><span>${esc(banco.componente)} · ${esc(banco.unidade)}${reforcoDo(banco.id) ? ' · reforço' : ''}</span><span id="quiz-passo">Pergunta ${indice + 1} de ${total}</span></p>
-=======
-    <p class="quiz-topo"><span>${esc(banco.componente)} · ${esc(banco.unidade)}</span><span id="quiz-passo">Pergunta ${indice + 1} de ${total}</span></p>
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     <div class="progresso" role="img" aria-label="Pergunta ${indice + 1} de ${total}"><span style="width:${((indice + (respondida ? 1 : 0)) / total) * 100}%"></span></div>
     <h1 class="quiz-pergunta" id="quiz-enunciado" tabindex="-1">${esc(q.enunciado)}</h1>
     <div class="opcoes" role="group" aria-labelledby="quiz-enunciado">${q.opcoes.map((o, i) => {
@@ -110,12 +84,8 @@ function telaPergunta(foco = true) {
       const retorno = respondida ? (certa ? `<span class="retorno">${icone('ok', 18)}${i === marcada ? 'Correta' : 'Resposta certa'}</span>` : i === marcada ? `<span class="retorno">${icone('fechar', 18)}Errada</span>` : '') : '';
       return `<button type="button" class="opcao${classe}" data-opcao="${i}" ${respondida ? 'disabled aria-disabled="true"' : ''} aria-pressed="${i === marcada}"><strong aria-hidden="true">${LETRAS[i]}</strong><span>${esc(o)}</span>${retorno}</button>`;
     }).join('')}</div>
-<<<<<<< HEAD
     <div id="quiz-retorno" role="status" aria-live="polite">${respondida ? `<div class="explicacao"><p class="esp-t-0"><strong>${marcada === q.correta ? 'Acertou.' : 'Não foi dessa vez.'}</strong> ${esc(q.explicacao)}</p>
       <p class="texto-pequeno esp-b-0">Habilidade da BNCC: <strong>${esc(q.habilidade)}</strong>${textoDaHabilidade(q.habilidade) ? ` · ${esc(textoDaHabilidade(q.habilidade))}` : ''}${(noPlano.get(banco.componente) || new Set()).has(q.habilidade) ? ' <strong>· o seu professor registrou esta habilidade no plano de aula</strong>' : ''}</p></div>` : ''}</div>
-=======
-    <div id="quiz-retorno" role="status" aria-live="polite">${respondida ? `<p class="explicacao"><strong>${marcada === q.correta ? 'Acertou.' : 'Não foi dessa vez.'}</strong> ${esc(q.explicacao)}</p>` : ''}</div>
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     <div class="barra-acoes compacta">
       <button type="button" class="botao botao-secundario" id="anterior" ${indice === 0 ? 'disabled' : ''}>Anterior</button>
       ${ultima ? `<button type="button" class="botao" id="finalizar" ${respondida ? '' : 'disabled'}>Ver resultado</button>` : `<button type="button" class="botao" id="proxima" ${respondida ? '' : 'disabled'}>Próxima</button>`}
@@ -128,13 +98,9 @@ async function finalizar() {
   const { banco, respostas } = sessao;
   const certas = banco.perguntas.filter((q, i) => respostas[i] === q.correta).length;
   const total = banco.perguntas.length;
-<<<<<<< HEAD
   registrarTentativa(est.id, { banco: banco.id, quando: hoje, certas, total, acertos: banco.perguntas.map((q, i) => respostas[i] === q.correta) });
   const r = reforcoDo(banco.id);
   if (r) r.ultima = { certas, total, quando: hoje };
-=======
-  registrarTentativa(est.id, { banco: banco.id, quando: hoje, certas, total });
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   const ant = tentativasDoQuiz(est.id).filter((t) => t.banco === banco.id);
   main.innerHTML = `
     <div class="quiz-resultado">
@@ -171,7 +137,6 @@ main.addEventListener('click', (e) => {
 (async function iniciarQuiz() {
   try {
     ({ atual: est } = await estudantes());
-<<<<<<< HEAD
     const [q, h, painel, planos, anuais] = await Promise.all([carregar('quiz'), dataDeReferencia(), painelDoEstudante(est), conjunto('planos-aula'), conjunto('aula-a-aula')]);
     bancos = q.bancos; hoje = h;
     const ultimas = tentativasDoQuiz(est.id);
@@ -181,9 +146,5 @@ main.addEventListener('click', (e) => {
     if (pedido && doEstudante().some((b) => b.id === pedido)) comecar(pedido); else telaLista();
     // O texto das habilidades (data/bncc.json) é grande: carrega depois, só para a explicação.
     carregar('bncc').then((d) => { catalogo = prepararCatalogo(d); }).catch(() => { /* sem o catálogo, mostra só o código */ });
-=======
-    [{ bancos }, hoje] = await Promise.all([carregar('quiz'), dataDeReferencia()]);
-    telaLista();
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   } catch { falhaDados(main, iniciarQuiz); }
 })();

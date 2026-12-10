@@ -34,11 +34,7 @@ function lista() {
 }
 async function mostrar() {
   try {
-<<<<<<< HEAD
     const [logado, professores, turmas, alocacoes, matrizes] = await Promise.all([carregar('professor'), carregar('professores'), turmasEscola(), conjunto('alocacoes'), conjunto('matrizes')]);
-=======
-    const [logado, professores, turmas, alocacoes, matrizes] = await Promise.all([carregar('professor'), carregar('professores'), turmasEscola(), conjunto('alocacoes'), carregar('matrizes')]);
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     prof = professores.find((p) => p.id === logado.professorId);
     minhas = turmasDoProfessor(prof.id, { alocacoes, turmas, matriz: matrizes });
     materiais = await conjunto('materiais');

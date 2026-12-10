@@ -1,9 +1,5 @@
 /* Matrícula on-line: as funções do Portal da Matrícula da SEDUC/SE (análise "Analise_Portal_Matricula_SEDUC-SE.pdf") com o visual
-<<<<<<< HEAD
    do próprio SAGEF: fonte, cores e cartões com borda e faixa no topo, como a tela de entrada. Botões-opção grandes,
-=======
-   do próprio Portal Acadêmico: fonte, cores e cartões com borda e faixa no topo, como a tela de entrada. Botões-opção grandes,
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
    caminho com as escolhas feitas, turno com cor e texto, verde só para o que deu certo. Vale só nas telas com body.portal-matricula. */
 body.portal-matricula {
   /* Tudo vem dos tokens do tema do portal: claro, escuro e alto contraste já funcionam sozinhos. */

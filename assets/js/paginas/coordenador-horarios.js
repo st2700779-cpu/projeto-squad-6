@@ -23,11 +23,7 @@ let escolha = null; // { componente, professorId } no editor
 async function mostrar() {
   try {
     escolaId = sessao().escolaId;
-<<<<<<< HEAD
     const [todos, tt, profs, aloc, mat] = await Promise.all([conjunto('horarios'), turmasEscola(), carregar('professores'), conjunto('alocacoes'), conjunto('matrizes')]);
-=======
-    const [todos, tt, profs, aloc, mat] = await Promise.all([conjunto('horarios'), turmasEscola(), carregar('professores'), conjunto('alocacoes'), carregar('matrizes')]);
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     horarios = todos; alocacoes = aloc; matrizes = mat;
     professores = profs.filter((p) => p.escolaId === escolaId);
     turmas = tt.filter((t) => t.escolaId === escolaId && t.situacao === 'Aprovada').sort((a, b) => ordemDaSerie(a.serie) - ordemDaSerie(b.serie) || a.nome.localeCompare(b.nome, 'pt-BR'));

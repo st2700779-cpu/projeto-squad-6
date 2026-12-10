@@ -19,11 +19,7 @@ const RESULTADOS = {
 async function mostrar() {
   try {
     let matrizes;
-<<<<<<< HEAD
     [historicos, pedidos, pareceres, matrizes] = await Promise.all([carregar('historicos'), matriculas(), conjunto('equivalencias'), conjunto('matrizes')]);
-=======
-    [historicos, pedidos, pareceres, matrizes] = await Promise.all([carregar('historicos'), matriculas(), conjunto('equivalencias'), carregar('matrizes')]);
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     matriz = matrizes.versoes[0];
     protocolo = protocolo || Object.keys(historicos)[0];
     desenhar();

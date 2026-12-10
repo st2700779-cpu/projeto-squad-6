@@ -28,11 +28,7 @@ const agora = () => `${hoje}T${new Date().toTimeString().slice(0, 8)}`;
 async function mostrar() {
   try {
     [dados, escolas, equipe, hoje] = await Promise.all([profinComDeclaracoes(), carregar('escolas'), conjunto('equipe-profin'), dataDeReferencia()]);
-<<<<<<< HEAD
     // o PROFIN acompanha todas as escolas da rede; as 100 escolas reais têm repasses de demonstração desde 09/12/2026
-=======
-    escolas = escolas.filter((e) => !e.exemplo); // as escolas reais com vagas de exemplo não têm dados do PROFIN no protótipo
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     declaracoes = dados.declaracoes;
     // Vem da ficha da escola com ?declaracao=DG-...: abre essa declaração na aba em que ela está.
     const pedida = new URLSearchParams(location.search).get('declaracao');

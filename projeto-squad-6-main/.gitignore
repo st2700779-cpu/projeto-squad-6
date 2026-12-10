@@ -1,6 +1,0 @@
-node_modules/
-worker/.dev.vars
-worker/.wrangler/
-.DS_Store
-*.log
-dados-salvos/

@@ -5,17 +5,11 @@ import { sessao } from '../auth.js';
 import { esc, icone, numeroBR, plural } from '../ui.js';
 import { botaoOuvir } from '../acessibilidade.js';
 import { carregar, estudantes, escolherEstudante } from '../dados.js';
-<<<<<<< HEAD
 import { painelDoEstudante, avisosVisiveis, tentativasDoQuiz } from '../painel-dados.js';
 import { reforcosDoEstudante } from '../dominio/quiz.js';
 import { prioridades, semaforoNota, mediaGeral, PRESENCA_MINIMA } from '../regras.js';
 import { semaforo, seletorDeEstudante, dataPorExtenso, diaMes } from '../componentes/indicadores.js';
 import { calendarioDaEscola } from '../calendario-escolar-dados.js';
-=======
-import { painelDoEstudante, avisosVisiveis } from '../painel-dados.js';
-import { prioridades, semaforoNota, mediaGeral, PRESENCA_MINIMA } from '../regras.js';
-import { semaforo, seletorDeEstudante, dataPorExtenso, diaMes } from '../componentes/indicadores.js';
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 const main = await iniciar({ perfil: 'responsavel', pagina: 'responsavel/index.html', assistente: true });
 const DESTINO = { frequencia: 'responsavel/boletim.html', notas: 'responsavel/boletim.html', documentos: 'responsavel/matricula.html', calendario: 'responsavel/calendario.html' };
@@ -24,14 +18,9 @@ const ROTULO_LINK = { frequencia: 'Ver faltas', notas: 'Ver boletim', documentos
 async function mostrar() {
   try {
     const { lista, atual: est } = await estudantes();
-<<<<<<< HEAD
     const [p, calendario, avisos, quiz] = await Promise.all([painelDoEstudante(est), calendarioDaEscola(est.escolaId), avisosVisiveis({ perfil: 'responsavel', est }), carregar('quiz')]);
     const { d, margem, semFreq, hoje } = p;
     const reforcos = reforcosDoEstudante({ linhas: d.linhas, bancos: quiz.bancos, serie: est.serie, bimestresLancados: p.lv.bimestresLancados, tentativas: tentativasDoQuiz(est.id) });
-=======
-    const [p, calendario, avisos] = await Promise.all([painelDoEstudante(est), carregar('calendario'), avisosVisiveis({ perfil: 'responsavel', est })]);
-    const { d, margem, semFreq, hoje } = p;
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     const nome = est.nome.split(' ')[0];
     const media = mediaGeral(Object.fromEntries(d.linhas.map((l) => [l.materia, l.media])));
     const semMedia = media === null ? { chave: 'neutro', icone: '', texto: 'Sem notas' } : semaforoNota(media);
@@ -60,14 +49,11 @@ async function mostrar() {
         ${urgentes.length ? `<ul class="prioridades">${itens.map((i) => `<li class="prioridade nivel-${i.nivel.chave}">${semaforo({ ...i.nivel, texto: '' })}<p><strong>${esc(i.titulo)}</strong>${esc(i.texto)} <span class="quando">${esc(i.nivel.texto)}</span></p><a class="botao botao-secundario" href="${link(DESTINO[i.destino])}">${ROTULO_LINK[i.destino]}</a></li>`).join('')}</ul>` : `<p class="fila-ok">${icone('ok', 24)}Nada urgente agora. Tudo certo com ${esc(nome)}.</p>${itens.length ? `<ul class="prioridades">${itens.map((i) => `<li class="prioridade nivel-${i.nivel.chave}">${semaforo({ ...i.nivel, texto: '' })}<p><strong>${esc(i.titulo)}</strong>${esc(i.texto)} <span class="quando">${esc(i.nivel.texto)}</span></p><a class="botao botao-secundario" href="${link(DESTINO[i.destino])}">${ROTULO_LINK[i.destino]}</a></li>`).join('')}</ul>` : ''}`}
         <div class="linha-botoes esp-t-3">${botaoOuvir(falado, 'Ouvir o que precisa de atenção')}</div>
       </section>
-<<<<<<< HEAD
       ${reforcos.length ? `<section class="bloco-reforco so-completo esp-t-4" aria-labelledby="reforco-titulo">
         <h2 id="reforco-titulo" class="esp-t-0">${icone('alvo', 22)}Quiz de reforço indicado</h2>
         <p class="esp-t-0">Quando uma nota fica abaixo de 6,0, o portal indica a ${esc(nome)} um quiz de revisão daquela matéria e daquele bimestre, no portal do aluno.</p>
         <ul class="lista-reforco">${reforcos.map((r) => `<li><span>${semaforo(r.nivel)} <strong>${esc(r.componente)}</strong>: nota ${numeroBR(r.nota)} no ${r.bimestre}º bimestre · quiz de ${esc(r.banco.topico)} · ${r.ultima ? `feito: ${r.ultima.certas} de ${r.ultima.total}` : 'ainda não feito'}</span></li>`).join('')}</ul>
       </section>` : ''}
-=======
->>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
       <div class="linha-botoes esp-t-4 esp-b-4">
         <a class="botao" href="${link('responsavel/boletim.html')}">${icone('livro', 22)}Ver boletim</a>
         <a class="botao botao-secundario" href="${link('responsavel/justificar.html')}">${icone('documento', 22)}Justificar falta</a>
