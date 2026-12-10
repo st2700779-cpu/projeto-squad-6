@@ -11,9 +11,13 @@ import { validarPlano, montarPlano, normalizarCodigos, codigoCombinaComSerie, CO
 import { chaveDoAviso, marcarLidos, lidosDe, naoLidos, isoDoAviso } from '../assets/js/dominio/avisos.js';
 import { situacaoDoEstudante, estudantesInativos, validarTransferencia, validarCancelamento, montarMovimentacao, pedidoDeTransferencia, podeDesfazer, ajusteDeVagas, aplicarAjusteDeVagas } from '../assets/js/dominio/movimentacao.js';
 import { situacaoAto } from '../assets/js/dominio/matricula.js';
+<<<<<<< HEAD
 import { avisosDaDirecao, chaveDePendencia, chaveDeNota, confirmarLeitura, confirmacaoDe, separarPorLeitura, dataHoraDaLeitura, textoDaLeitura, viraAvisoParaADirecao, notaViraAviso, resumoDoTexto, ORIGENS as ORIGENS_DOS_AVISOS } from '../assets/js/dominio/avisos-gestao.js';
 import { definirDataBase, hojeISO, diasEntreDatas } from '../assets/js/dominio/hoje.js';
 import { TIPOS as TIPOS_DO_CALENDARIO, contarDiasLetivos, pontosDeAtencao, validarEvento, montarEvento, gravarNaLista, dataDoEvento, quadroDoMes, sabadosSugeridos, paraOCalendarioPublico, calendarioComAEscola, datasDaRedeParaAEscola, horaBR, dataValida } from '../assets/js/dominio/calendario-escolar.js';
+=======
+import { definirDataBase, hojeISO, diasEntreDatas } from '../assets/js/dominio/hoje.js';
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 import { calcularVagas, vagasPorSerie, lugaresLivres, pedidoSeguraVaga, validarTurmaNova, montarTurmaNova } from '../assets/js/dominio/vagas.js';
 import { procuraPorBairro, somarPorMunicipio, faixaDaRazao, validarEntradaNaEspera } from '../assets/js/dominio/demanda.js';
 import { atoDaEtapa, motivoBloqueio, SERIES } from '../assets/js/dominio/matricula.js';
@@ -28,14 +32,20 @@ import { conflitosDeHorario, horaDaAula, aulasPorDia } from '../assets/js/domini
 import { proximaSerie as proxima, etapaDaSerie as etapaDe, serieCompleta as completa } from '../assets/js/dominio/matricula.js';
 import { AREAS, areaDoComponente, agruparPorArea, professorDaDisciplina, aplicarAlocacao, conflitosDaAlocacao, montarGrade, contarAulas, ESTUDO_ORIENTADO } from '../assets/js/dominio/alocacao.js';
 import { matrizDaSerie, aulasDoComponente as aulasDaMatriz, aulasAlocadas as aulasDoProf } from '../assets/js/dominio/turmas.js';
+<<<<<<< HEAD
 import { matrizesEditaveis, aplicarMatrizes, incluirComponente, retirarComponente, definirAulas, validarMatriz, totaisDaMatriz, situacaoDoTotal, diferencasEntreVersoes } from '../assets/js/dominio/matriz-curricular.js';
 import { prepararCatalogo, filtrarHabilidades, lerCodigo, codigoDoComponente, chaveDoCodigo, etapaDaSerie as etapaBncc } from '../assets/js/dominio/bncc.js';
 import { aulasNoAno, aulasDoBimestre, bimestreDaAula, aulasDoPlanoNoRegistro, validarAulaAAula, montarAulaAAula, preencherIntervalo, validarIntervalo, rotuloDasAulas, aulasDadasDoPlano, planoDaTurma } from '../assets/js/dominio/aula-a-aula.js';
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 import { totaisDaEscola, comprovacaoPorCategoria, pendenciasDaEscola, gastosDaEscola, linhaDoTempoFinanceira, resumoDePendencias } from '../assets/js/dominio/ficha-profin.js';
 import { aplicarDeclaracoes as somarDeclaracoes } from '../assets/js/dominio/prestacao.js';
 import { TIPOS_DE_NOTA, GERAL, normalizarNota, notasDaEscola, pendenciasAbertas, contextos, validarNota, acrescentarNota, alternarResolvida } from '../assets/js/dominio/notas-profin.js';
 import { rascunhoDoRelatorio } from '../assets/js/dominio/profin.js';
+<<<<<<< HEAD
 import { RECURSOS as RECURSOS_DA_DR, situacaoDaEscola, quadroDaDR, resumoDasDRs, planilhaDaDR, nomeDaPlanilha, origemDoMotivo } from '../assets/js/dominio/profin-consolidado.js';
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 import { PESOS, bimestreAtual, estadoDoBimestre, periodoDoBimestre, aulasNaGrade, frequenciaNoPeriodo, notaDePresenca, mediaDoBimestre, lerNota, lancarBimestre, aplicarChamada, diaDaSemana, lancarNotas, parteLancada, atualizarMedias, MOTIVOS_RETIRADA, faltasDoEstudante, retirarFalta } from '../assets/js/dominio/diario-bimestral.js';
 import { aplicarPendentes } from '../assets/js/dominio/sincronizacao.js';
 import { MASCARAS, FORMATOS, numeroDoDinheiro, dinheiroParaCampo } from '../assets/js/componentes/formatos.js';
@@ -802,8 +812,12 @@ t('alocação e horário: matriz do Médio e dos Anos Finais, um professor por d
   assert.equal(matrizDaSerie(matrizes, '6º ano').reduce((s, c) => s + c.aulas, 0), 25, 'anos finais: 25 aulas');
   assert.equal(aulasDaMatriz(matrizes, 'Inglês', '3ª série EM'), 2, 'a 3ª série segue a versão 2023');
   assert.equal(aulasDaMatriz(matrizes.versoes[0].componentes, 'Inglês', '3ª série EM'), 1, 'a lista de uma versão continua aceita');
+<<<<<<< HEAD
   assert.equal(aulasDaMatriz(matrizes, 'Matemática', 'EJA EM — Etapa I'), 4, 'EJA Médio tem matriz própria (porEtapa)');
   assert.equal(aulasDaMatriz(matrizes, 'Matemática', 'Técnico — Módulo I'), 0, 'nível sem matriz: 0');
+=======
+  assert.equal(aulasDaMatriz(matrizes, 'Matemática', 'EJA EM — Etapa I'), 0);
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   for (const h of hs.filter((x) => x.escolaId === 'e1')) for (const dia of Object.keys(h.aulas)) h.aulas[dia].forEach((a) => assert.equal(a.professorId ?? null, professorDaDisciplina(aloc, h.turmaId, a.componente), `${h.turma} ${dia} ${a.componente}: grade e alocação combinam`));
   const turmas = dado('turmas');
   for (const p of profs.filter((x) => x.escolaId === 'e1')) assert.ok(p.aulasEmOutrasTurmas + aulasDoProf(p.id, { alocacoes: aloc, turmas, matriz: matrizes }) <= p.cargaHorariaSemanal, `${p.nome} dentro da carga`);
@@ -891,10 +905,14 @@ t('anotações do PROFIN: pendência ou contexto, interna ou compartilhada, reso
   const e1 = notasDaEscola(base, 'e1');
   assert.equal(e1.length, 1); assert.equal(e1[0].tipo, 'contexto'); assert.equal(e1[0].compartilhada, true); assert.equal(e1[0].aberta, false);
   assert.equal(e1[0].categoria, 'Emenda Parlamentar'); assert.equal(e1[0].chave, 'e1|Emenda Parlamentar'); assert.equal(e1[0].indice, 0);
+<<<<<<< HEAD
   assert.equal(notasDaEscola(base).length, 6); assert.equal(contextos(notasDaEscola(base)).length, 2); assert.equal(pendenciasAbertas(notasDaEscola(base)).length, 3);
   // As pendências de demonstração da tela "Situação por DR": três abertas e uma já resolvida.
   assert.deepEqual(pendenciasAbertas(notasDaEscola(base)).map((n) => n.chave).sort(), ['ee018|Merenda', 'ee064|Geral', 'ee093|Custeio']);
   assert.equal(notasDaEscola(base, 'ee042')[0].aberta, false);
+=======
+  assert.equal(notasDaEscola(base).length, 2); assert.equal(contextos(notasDaEscola(base)).length, 2); assert.equal(pendenciasAbertas(notasDaEscola(base)).length, 0);
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   assert.equal(normalizarNota({ texto: 'x', tipo: 'pendencia' }).aberta, true); assert.equal(normalizarNota({ texto: 'x', tipo: 'pendencia', compartilhada: false }).compartilhada, false);
   // Validação
   const ok = { tipo: 'pendencia', categoria: 'Custeio', nf: 'NF 101', texto: 'Nota fiscal sem carimbo de atesto.', compartilhada: true };
@@ -1082,6 +1100,7 @@ t('notas lançadas uma vez (travadas) e falta retirada só com motivo da lista',
   assert.equal(antes, 7.2); assert.equal(depois, 7.9, 'a média sobe quando a falta sai');
 });
 
+<<<<<<< HEAD
 t('matriz curricular: componentes de cada nível, incluir e retirar sem mexer no original, gravar no mesmo formato', () => {
   const matrizes = dado('matrizes');
   assert.equal(matrizDaSerie(matrizes, '1º ano').reduce((s, c) => s + c.aulas, 0), 25, 'anos iniciais: 25 aulas');
@@ -1348,4 +1367,6 @@ t('PROFIN › situação por DR: verde em dia, vermelho com o motivo, por escola
   assert.equal(nomeDaPlanilha('DRE 5 — Nossa Senhora das Dores', HOJE), 'profin-situacao-dre-5-nossa-senhora-das-dores-2026-10-07.csv');
 });
 
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 console.log(`\n${n} grupos de testes passaram.`);

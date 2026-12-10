@@ -1,12 +1,30 @@
+<<<<<<< HEAD
 # SAGEF — Squad 6
 
 **SAGEF: Sistema de Acompanhamento da Gestão Escolar e Financeira.** Até 03/12/2026 o sistema se chamava *Portal Acadêmico*; os diagnósticos antigos e o histórico de pedidos mantêm o nome da época.
+=======
+# Portal Acadêmico — Squad 6
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 Protótipo front-end do Sistema Acadêmico para a Rede Estadual de Ensino de Sergipe (SEED/SE), desenvolvido na Residência RiseUp. Tem cinco acessos (aluno, professor, secretaria, rede e matrícula pela família, sem login), carteirinha e declarações verificáveis por QR Code, mapa de vagas, matrícula inclusiva (balcão, outro aparelho, guia por voz), diário que funciona sem internet e um **Assistente de Matrícula e Dúvidas** com IA opcional, por texto e voz.
 
 Todos os dados são **simulados**. O projeto não se conecta a sistemas da SEED.
 
+<<<<<<< HEAD
 **Documentação de IA:** [integrações e prompts](INTEGRACOES-IA.md) · [guia de implantação](#guia-de-implantação) · [repositório de prompts e histórico](prompts/CHANGELOG.md) · [pedidos de desenvolvimento](prompts/desenvolvimento/README.md) · [prompts que falharam](PROMPTS-QUE-FALHARAM.md)
+=======
+**Documentação completa do projeto:** [`DOCUMENTACAO.md`](DOCUMENTACAO.md) (também em [PDF](DOCUMENTACAO.pdf)): objetivo, tecnologias, estrutura de pastas, funcionalidades por perfil, arquitetura, dados, regras de negócio, testes, publicação e limitações. Todos os documentos reunidos em um só arquivo do Word, com a aba dos prompts usados no desenvolvimento: [`DOCUMENTACAO-COMPLETA.docx`](DOCUMENTACAO-COMPLETA.docx).
+
+## Entrega do MVP "AI-Powered" (onde está cada item)
+
+| Item | Onde |
+| --- | --- |
+| 1.1 Código-fonte e integrações de IA | Este repositório: https://github.com/st2700779-cpu/projeto-squad-6 (portal em `assets/js/` e páginas; integração de IA em `worker/` e `assets/js/assistente/`) |
+| 1.2 Documentação das integrações de IA e engenharia de prompt | [`DOCUMENTACAO-IA.md`](DOCUMENTACAO-IA.md) |
+| 1.3 Documentação e guia de implantação (chaves e variáveis de ambiente) | [`GUIA-DE-IMPLANTACAO.md`](GUIA-DE-IMPLANTACAO.md) e este README |
+| 1.4 Repositório de prompts com rastreabilidade de alterações | [`prompts/`](prompts/) com o [`CHANGELOG.md`](prompts/CHANGELOG.md); o histórico completo está nos commits do GitHub |
+| 1.5 Exemplos de prompts que falharam (1 página) | [`prompts/FALHAS-DE-PROMPT.md`](prompts/FALHAS-DE-PROMPT.md) (e `.pdf`) |
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 ## O que tem aqui
 
@@ -22,6 +40,7 @@ Todos os dados são **simulados**. O projeto não se conecta a sistemas da SEED.
 | `sistema-academico-seed-prototipo.html` | Protótipo em arquivo único, abre com duplo clique. Usa os mesmos dados e regras do portal (ver `tools/gerar-prototipo.mjs`) |
 | `assets/js/assistente/` | Assistente: interface, chamada à IA, erros, perguntas frequentes, voz |
 | `data/` | Dados simulados em JSON e a base de conhecimento do assistente |
+<<<<<<< HEAD
 | `prompts/` | Prompt de sistema versionado, registro de alterações com o commit de cada mudança (`CHANGELOG.md`), bateria de testes e os 61 pedidos de desenvolvimento feitos à IA (`prompts/desenvolvimento/`) |
 | `worker/` | Proxy do assistente (Cloudflare Workers), que guarda a chave da IA |
 | `tools/` | Servidor local, bateria de perguntas do assistente, `gerar-prototipo.mjs` (sincroniza o protótipo em arquivo único), `verificar-contraste.mjs` (confere o contraste dos tokens, inclusive os do `painel.css`) e `testar-painel.mjs` (testes das regras dos painéis) |
@@ -32,6 +51,16 @@ Todos os dados são **simulados**. O projeto não se conecta a sistemas da SEED.
 | `INTEGRACOES-IA.md` | APIs e modelos de IA, contrato do proxy, prompt de sistema, decisões de engenharia de prompt e camadas de validação |
 | `PROMPTS-QUE-FALHARAM.md` | Pedidos à IA que deram resultado errado, como foram ajustados e como a equipe validou |
 | `SINAIS-DE-IA.md` | Auditoria de sinais de "gerado por IA" na interface, nos textos e nos dados, com o antes e depois |
+=======
+| `prompts/` | Prompt de sistema versionado, registro de alterações e bateria de testes |
+| `worker/` | Proxy do assistente (Cloudflare Workers), que guarda a chave da IA |
+| `tools/` | Servidor local, bateria de perguntas do assistente, `gerar-prototipo.mjs` (sincroniza o protótipo em arquivo único), `verificar-contraste.mjs` (confere o contraste dos tokens, inclusive os do `painel.css`) e `testar-painel.mjs` (testes das regras dos painéis) |
+| `wireframes/` | Wireframes e fluxos de todas as telas (110 quadros, inclusive mobile, login centralizado, Configurações, cadastros da rede, prestação de contas, justificativa de falta, registro e plano de aula, transferência de matrícula, senha temporária e fluxos), em HTML comum: abra `wireframes/index.html` com duplo clique, sem servidor e sem internet |
+| `DOCUMENTACAO.md`, `DOCUMENTACAO.pdf` | Documentação consolidada do projeto: visão geral, tecnologias, estrutura, funcionalidades por perfil, arquitetura, dados, regras, testes, publicação e limitações |
+| `CHECKLIST-PROTOTIPACAO.md` | Conferência item a item do checklist de prototipação por perfil: o que já existia, o que foi acrescentado e o que ficou para a fase 2 |
+| `AUDITORIA.md`, `MELHORIAS.md`, `SUGESTOES.md` | Auditoria inicial, resumo das melhorias e ideias que exigiriam funcionalidade nova |
+| `DIAGNOSTICO-UI.md`, `MELHORIAS-UI.md` | Diagnóstico visual e redesenho de interface, com o **guia do design system** (tokens e componentes) |
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 ## Telas e versão mobile
 
@@ -126,15 +155,23 @@ A senha pode ser trocada em **Configurações › Conta › Alterar senha**. A t
 | Visual por faixa etária | início do aluno | Anos iniciais (mascote e cartões grandes), anos finais (barra de frequência e selos) e ensino médio (painel denso); vem da série, com o seletor "Ver visual de" para comparar |
 | Frequência proativa | `aluno/frequencia.html` | Anel e barra que mudam de cor, margem de faltas em linguagem neutra e **Simular falta hoje** |
 | Provas e rotina | `aluno/rotina.html` | Agenda por urgência, calculadora "Quanto preciso tirar" e modo **Dia de Prova** |
+<<<<<<< HEAD
 | Quiz por unidade | `aluno/quiz.html`, `data/quiz.json` | Uma pergunta por vez, retorno imediato e histórico só no navegador; cada pergunta traz a **habilidade da BNCC** da série (com o texto da habilidade e o aviso quando o professor a registrou no plano de aula); `?banco=` abre um quiz direto |
 | Quiz de reforço pelo mapa de calor | `assets/js/dominio/quiz.js` | Nota mais recente abaixo de 6,0 (amarelo ou vermelho no mapa) → o painel do aluno e o do responsável indicam o quiz daquela matéria e daquele bimestre; no mapa de calor do professor, embaixo do nome, aparece o quiz enviado e se o estudante já fez |
 | Acertos da turma por habilidade | `professor/mapa.html`, `data/quiz-resultados.json` | Abaixo do mapa de calor: estudantes que fizeram o quiz e % de acertos por habilidade da BNCC (tentativas de demonstração geradas por `tools/gerar-quiz-resultados.py` + as feitas no navegador) |
 | Banco ENEM (Ensino Médio) | `aluno/enem.html`, `data/enem.json` | 24 questões inéditas no formato do ENEM (4 áreas, texto-base, 5 alternativas, habilidade da BNCC); ao errar, mostra por que a alternativa marcada está errada, a resolução e o porquê das outras; desempenho por área, assuntos para revisar e **Refazer as que errei**; **simulado com tempo** (área e quantidade, 200 s por questão como no 2º dia do ENEM, entrega automática quando o tempo acaba, resultado por área e revisão com as explicações); só aparece no menu de quem está no Ensino Médio; respostas só no navegador |
+=======
+| Quiz por unidade | `aluno/quiz.html`, `data/quiz.json` | Uma pergunta por vez, retorno imediato e histórico só no navegador |
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 | Responsável | `responsavel/` | Painel "o que precisa da sua atenção", semáforo, modo simplificado, calendário com reunião de pais e matrícula e documentos |
 | Professor: mapa de calor, painel de hoje e observações rápidas | `professor/` | Mapa de calor da turma, trocador de turma fixo, chips de observação (Alt+1 a Alt+6), materiais e comunicados |
 | Direção e coordenação | `diretor/`, `coordenador/` | Visão da escola, estrutura da escola (séries, salas, turnos), turmas e vagas, financeiro, mapa de calor, comparativo de turmas, marcador de atenção manual, horários com escolha de disciplina e professor e telas de reunião para projetar ou imprimir |
 | Central de solicitações e busca com dois códigos | `escola/solicitacoes.html`, `escola/estudantes.html` | Fila de pedidos com prazo em cor; busca que mostra o código do aluno e o da matrícula lado a lado |
+<<<<<<< HEAD
 | PROFIN | `profin/` | **Prestação de contas** (painel com Ver como técnico ou gestor, cartão por escola, pendências e contexto, rascunho do relatório), **situação por DR** (tabela verde/vermelho por escola e recurso, com o motivo de cada pendência), **ficha da escola** (saldo, o que falta, como gasta, declarações, contexto) e relatório consolidado (modelo fixo) |
+=======
+| PROFIN | `profin/` | **Prestação de contas** (painel com Ver como técnico ou gestor, cartão por escola, pendências e contexto, rascunho do relatório), **ficha da escola** (saldo, o que falta, como gasta, declarações, contexto) e relatório consolidado (modelo fixo) |
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 **Sem IA no que é novo:** todas essas telas usam regras fixas, modelos de texto e árvores de decisão. O assistente com IA opcional (`worker/`) continua como era e segue desligado sem `assistenteUrl` em `config.js`.
 
@@ -149,6 +186,7 @@ Depois de ler o sistema como cada usuário, foram acrescentadas as peças que fa
 | Aluno | **Imprimir boletim**, frequência já **sem as faltas abonadas** | `aluno/notas.html`, `aluno/frequencia.html` |
 | Aluno, responsável, professor e secretaria | **Avisos lidos**: etiqueta *Novo*, marcar como lido, marcar todos e contador no menu | `aluno/calendario.html`, `professor/avisos.html`, `escola/avisos.html` |
 | Secretaria | **Justificativas** (aceitar abona a falta; recusar pede explicação), **Transferências** (transferir para outra escola ou cancelar matrícula, com desfazer) e **Acessos e senhas** (senha temporária) | `escola/justificativas.html`, `escola/movimentacoes.html`, `escola/acessos.html` |
+<<<<<<< HEAD
 | Professor | **Registro de aula** (conteúdo puxado do plano aula a aula, tarefa, **observação** como "estudante na sala, fora da lista" ou ocorrência) e **Plano de aula** em dois modos: uma aula ou **aula a aula do ano todo**, com **pesquisa da BNCC** (por código ou palavra, filtrada pelo componente e pelo ano da turma, e com o texto de cada código digitado) | `professor/registro-aula.html`, `professor/plano-aula.html` |
 | Coordenação | **Registros de aula** (consulta por turma, **alerta de turma sem registro há mais de 7 dias**, observações dos professores, andamento do aula a aula e planos de aula) | `coordenador/registros-aula.html` |
 | Rede | **Matrizes**: componentes curriculares (História, Matemática…) de cada nível e série, com **incluir e retirar componente**; o total da série é comparado com a carga horária, e a alocação, a grade e as telas do professor passam a usar a matriz salva | `rede/matrizes.html`, `data/matrizes.json` |
@@ -159,6 +197,10 @@ Depois de ler o sistema como cada usuário, foram acrescentadas as peças que fa
 | Direção | **Calendário escolar** (`diretor/calendario.html`): quadro do mês com dias letivos, feriados, recessos e as datas da escola. A direção marca provas, reuniões de pais, conselhos de classe, planejamento, eventos, sábados letivos e dias sem aula, e escolhe quem vê (alunos, responsáveis e professores, ou só a equipe). O portal conta os dias letivos de cada bimestre contra o mínimo de 200 da LDB, sugere sábados letivos quando falta dia, mostra o efeito de cada data antes de gravar e confere datas (prova em feriado, sábado letivo que não é sábado, bimestre sem prova, conselho ou reunião de pais). Feriados e pontos facultativos da rede, com os municipais só para as escolas do município, ficam em `data/calendario-rede.json`; as datas da escola, no conjunto alterável `calendario-escola` (`data/calendario-escola.json`). Aluno, responsável, professor e secretaria veem as datas da escola junto com as da rede. Regras em `assets/js/dominio/calendario-escolar.js`, com testes em `tools/testar-cadastros.mjs` |
 | PROFIN (só o técnico) | **Situação por DR** (`profin/consolidado.html`): para o fechamento do ano, sem olhar escola por escola e nota por nota. (1) escolhe a DR — cada uma mostra quantas escolas têm pendência; (2) aparece uma tabela com todas as escolas da DR e uma coluna por recurso (**Custeio, Emenda, Merenda, Capital**): **verde** = em dia, pode liberar; **vermelho** = pendência que segura o repasse; cinza = sem repasse no ano. Tocar no vermelho abre o **motivo** (prestação vencida sem entrega, declaração devolvida com os documentos recusados, valor glosado ou pendência anotada pelo PROFIN ainda aberta, com a NF) e leva à ficha da escola. Pendência anotada como *Geral* aparece ao lado do nome da escola. Prazo ainda aberto, saldo parado e rascunho **não** ficam vermelhos (continuam no painel por escola). Escolas com pendência em cima, filtro **Só escolas com pendência**, total por recurso, **Imprimir** e **Baixar planilha** (CSV que o Excel abre). No celular, um cartão por escola. Para a tabela ter o que mostrar, as 100 escolas reais ganharam repasses de demonstração (`data/profin.json`) e quatro pendências anotadas (`data/profin-notas.json`); o PROFIN agora acompanha as 105 escolas | `profin/consolidado.html`, `assets/js/paginas/profin-consolidado.js`, `assets/js/dominio/profin-consolidado.js` |
 | Aluno, responsável e professor | **Quiz de reforço pelo mapa de calor** (nota abaixo de 6,0 → quiz da matéria e do bimestre no painel do aluno e do responsável, e no mapa do professor), **habilidade da BNCC em cada pergunta do quiz**, **simulado com tempo** no Banco ENEM e **acertos da turma por habilidade** no mapa de calor | `aluno/index.html`, `aluno/quiz.html`, `aluno/enem.html`, `responsavel/index.html`, `professor/mapa.html` |
+=======
+| Professor | **Registro de aula** (conteúdo, tarefa, nº de aulas) e **Plano de aula** com habilidades da BNCC pelo código (confere o formato e o ano da turma) | `professor/registro-aula.html`, `professor/plano-aula.html` |
+| Coordenação | **Registros de aula** (consulta por turma, **alerta de turma sem registro há mais de 7 dias** e planos de aula) | `coordenador/registros-aula.html` |
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 | Rede | **Editar escola**, **registrar ato renovado**, **editar e desligar professor**, **mudar o professor de escola** (com histórico de lotação) e **Acessos e senhas** das contas institucionais | `rede/escolas.html`, `rede/atos.html`, `rede/professores.html`, `rede/acessos.html` |
 | PROFIN | **Lançar repasse** e **estornar repasse** (só se o valor ainda estiver livre) | `profin/index.html` |
 
@@ -214,7 +256,11 @@ A rede estadual de Sergipe é dividida em **10 diretorias**: a **DEA** (Diretori
 
 **Bairros (`data/localidades.json`).** Os bairros de cada município vêm da base de CEPs dos Correios (consultada em out/2026), sem as entradas que não são bairro ("Área Rural de…", distritos industriais). A base dos Correios só separa bairros nas cidades com CEP por rua: Aracaju (48 bairros), Nossa Senhora do Socorro (28), Barra dos Coqueiros (23), Lagarto (18, contando 3 povoados), Itabaiana (15), São Cristóvão (15), Capela (4, contando os povoados), Estância (3) e Tobias Barreto (2). Os outros municípios têm CEP único e aparecem só com **Centro**. Se a família mora num bairro que não está na lista, a matrícula tem a opção **Outro bairro**. Esses bairros aparecem no **Mapa de vagas** (`rede/mapa.html`), na matrícula e na lista de espera, e em **Escolas com vaga** (`familia/mapa.html`), onde agora se escolhe a cidade e depois o bairro. A lista de espera de exemplo ganhou pedidos em bairros de outras regionais (DRE 1, 6 e 9, por exemplo), para o mapa mostrar procura no estado todo. A posição de cada bairro no mapa é aproximada: em Aracaju, ela foi marcada bairro a bairro; nos outros municípios, os bairros ficam espalhados em volta do centro da cidade.
 
+<<<<<<< HEAD
 **Escolas reais (10 por diretoria).** Além das 5 escolas de demonstração (que têm alunos, professores, turmas e PROFIN), o portal traz 100 escolas reais da rede estadual: 10 de cada diretoria, espalhadas pelos municípios. Nome, município, DRE e bairro vêm do Portal da Educação da SEDUC/SE (páginas da Rede Estadual e Perguntas Frequentes). O código INEP aparece nas 51 escolas em que ele foi confirmado; nas outras, fica em branco. Quando a página da escola mostra as turmas, as séries e os turnos são os reais. Nas outras escolas, as séries foram definidas pelo tipo de escola (por exemplo, Centro de Excelência: Ensino Médio). Quando a SEDUC não informa o bairro, a escola fica no Centro do município. **As turmas, os atos ("Ato de exemplo nº…") e as vagas dessas escolas são de demonstração**: nas telas, elas aparecem com a etiqueta *Vagas de exemplo*. Desde 09/12/2026 também estão no PROFIN (`profin/`), com **repasses de demonstração** (valores inventados, gerados para a tela *Situação por DR*); antes o PROFIN tinha só as 5 escolas de demonstração. Os ids vão de `ee001` a `ee100` e os dados estão em `data/escolas.json`, `data/atos.json` e `data/turmas-rede.json`.
+=======
+**Escolas reais (10 por diretoria).** Além das 5 escolas de demonstração (que têm alunos, professores, turmas e PROFIN), o portal traz 100 escolas reais da rede estadual: 10 de cada diretoria, espalhadas pelos municípios. Nome, município, DRE e bairro vêm do Portal da Educação da SEDUC/SE (páginas da Rede Estadual e Perguntas Frequentes). O código INEP aparece nas 51 escolas em que ele foi confirmado; nas outras, fica em branco. Quando a página da escola mostra as turmas, as séries e os turnos são os reais. Nas outras escolas, as séries foram definidas pelo tipo de escola (por exemplo, Centro de Excelência: Ensino Médio). Quando a SEDUC não informa o bairro, a escola fica no Centro do município. **As turmas, os atos ("Ato de exemplo nº…") e as vagas dessas escolas são de demonstração**: nas telas, elas aparecem com a etiqueta *Vagas de exemplo*. Ficam de fora do PROFIN (`profin/`), que continua só com as 5 escolas de demonstração. Os ids vão de `ee001` a `ee100` e os dados estão em `data/escolas.json`, `data/atos.json` e `data/turmas-rede.json`.
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 A SEDUC já mudou alguns municípios de diretoria ao longo dos anos. Em documentos de 2018, por exemplo, Siriri e Divina Pastora aparecem na DRE 5, e Muribeca aparece na DRE 4. Se a SEDUC mudar de novo, basta editar `data/dres.json`: as telas leem tudo de lá. As coordenadas de `data/localidades.json` são aproximadas, da sede de cada município, e servem só para o mapa. As escolas salvas no navegador com os nomes antigos das regionais (por exemplo, "DRE — Centro-Sul") passam a aparecer na diretoria certa sozinhas (`nomeAtualDaDre`, em `assets/js/dados.js`).
 
@@ -234,7 +280,11 @@ As regras ficam em `assets/js/dominio/` (`senha.js`, `vida-escolar.js`, `plano-a
 8. **Visual por idade (2 min).** Entre com `202610955` (3º ano), `202610842` (7º ano) e `202610317` (1ª série) e compare o início de cada um. No de 1ª série, abra Frequência e use **Simular falta hoje**; em Provas e rotina, abra o modo **Dia de Prova**.
 9. **Responsável (1 min).** Entre como Responsável (`RESP-20417` / `resp2026`), troque de filho no alto e ligue o **Modo simplificado**.
 10. **Direção e coordenação (3 min).** Como Direção (`dir.osvaldo` / `diretor2026`), abra **Estrutura da escola** e acrescente o turno Integral; em **Turmas**, crie uma turma integral (série, turno, sala e vagas) e veja as vagas em **Vagas**; abra o **Financeiro** e a Tela de reunião. Depois, como Coordenação (`coord.osvaldo` / `coord2026`), abra **Horários**, clique numa aula e troque a disciplina e o professor; veja **Professores por disciplina**.
+<<<<<<< HEAD
 11. **PROFIN (2 min).** Entre como PROFIN (`profin.seed` / `profin2026`): no painel **Prestação de contas**, abra uma escola, anote uma **pendência** (com NF) ou um **contexto**, compartilhado com a gestão ou interno, marque a pendência como resolvida, troque para **Ver como: Gestor da escola** e gere o rascunho do relatório. Depois abra a **Ficha da escola** (o que falta, como gasta, contexto). Em **Situação por DR**, escolha a DEA e toque num quadrado vermelho para ver por que o repasse está segurado. Abra a **Análise das declarações**, confira os gastos de uma escola e devolva o retorno; a direção vê o retorno em **Prestação de contas** e no **Financeiro**.
+=======
+11. **PROFIN (2 min).** Entre como PROFIN (`profin.seed` / `profin2026`): no painel **Prestação de contas**, abra uma escola, anote uma **pendência** (com NF) ou um **contexto**, compartilhado com a gestão ou interno, marque a pendência como resolvida, troque para **Ver como: Gestor da escola** e gere o rascunho do relatório. Depois abra a **Ficha da escola** (o que falta, como gasta, contexto). Abra a **Análise das declarações**, confira os gastos de uma escola e devolva o retorno; a direção vê o retorno em **Prestação de contas** e no **Financeiro**.
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 12. **Professor sem internet (1 min).** Entre como Professor (`PF-30412` / `prof2026`), abra o Diário, clique em Ficar offline, lance uma nota e registre a chamada, depois Voltar online: os registros pendentes são sincronizados.
 13. **Justificar falta (2 min).** Como Responsável, abra **Justificar falta**, escolha uma data sugerida e o motivo e envie. Entre como Secretaria, abra **Justificativas** e aceite ou recuse (a recusa pede uma explicação); volte como Responsável e veja a decisão.
 14. **Registro de aula e senha (1 min).** Como Professor (`PF-30412` / `prof2026`), abra **Registro de aula** e registre o conteúdo de um dia; a Coordenação vê em **Registros de aula**. Em **Configurações › Conta**, troque a senha e saia; entre com a nova.
@@ -257,6 +307,7 @@ Acrescente `?simular=` ao endereço de qualquer página:
 
 Acrescente `&assistente` para o painel já abrir. Exemplo: `familia/index.html?simular=cota&assistente`. Três falhas seguidas pausam o assistente por 5 minutos (recarregue a página para zerar).
 
+<<<<<<< HEAD
 ## Guia de implantação
 
 Este guia recria o ambiente completo: o **site** (front-end estático) e o **proxy do assistente com IA**. O site funciona sozinho. O proxy só é necessário para ligar a IA; sem ele, o assistente responde pelas perguntas frequentes. Detalhes da integração e dos prompts: [`INTEGRACOES-IA.md`](INTEGRACOES-IA.md).
@@ -370,6 +421,42 @@ Limites fixos no código (para mudar, edite `worker/src/index.js` e `assets/js/a
 | O botão de microfone não aparece | Navegador sem Web Speech API (por exemplo, Firefox) | Use Chrome ou Edge; a pergunta por texto funciona em todos |
 
 **Segurança:** `worker/.dev.vars` está no `.gitignore` e nunca deve ser commitado. Se uma chave vazar, apague-a no Google AI Studio (ou no Groq), crie outra e cadastre de novo com `npx wrangler secret put`.
+=======
+## Ligar a IA de verdade
+
+A chave da IA **nunca** vai para o front-end. Ela fica no proxy, na pasta `worker/`.
+
+1. Crie uma chave gratuita no [Google AI Studio](https://aistudio.google.com/apikey) e confira lá o nome exato do modelo Flash-Lite disponível. Ajuste `MODELO` em `worker/wrangler.toml` se for diferente.
+2. Crie uma conta gratuita na Cloudflare.
+3. No terminal:
+   ```bash
+   cd worker
+   npm install
+   cp .dev.vars.example .dev.vars   # cole a chave em .dev.vars
+   npx wrangler dev                 # proxy local em http://localhost:8787
+   ```
+4. Em `config.js`, coloque `assistenteUrl: "http://localhost:8787/api/assistente"` e recarregue o portal.
+5. Para publicar o proxy:
+   ```bash
+   npx wrangler login
+   npx wrangler secret put GEMINI_API_KEY
+   npx wrangler deploy
+   ```
+   Depois, troque `assistenteUrl` em `config.js` pelo endereço `.workers.dev` informado e ajuste `ORIGEM_PERMITIDA` em `wrangler.toml` com o endereço do site publicado (Netlify, GitHub Pages ou GitLab Pages). O passo a passo completo, com todas as chaves e variáveis, está no [`GUIA-DE-IMPLANTACAO.md`](GUIA-DE-IMPLANTACAO.md).
+
+**Reserva:** para usar o Groq, cadastre `GROQ_API_KEY` com `wrangler secret put` e mude `PROVEDOR` para `"groq"` em `wrangler.toml`.
+
+### Variáveis do proxy
+
+| Nome | Onde | Descrição |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | segredo | Chave do Google AI Studio |
+| `GROQ_API_KEY` | segredo (opcional) | Chave do Groq, se usar a reserva |
+| `PROVEDOR` | `wrangler.toml` | `gemini` ou `groq` |
+| `MODELO` | `wrangler.toml` | Nome do modelo Gemini |
+| `MODELO_GROQ` | `wrangler.toml` | Nome do modelo no Groq |
+| `ORIGEM_PERMITIDA` | `wrangler.toml` | Endereços que podem chamar o proxy, separados por vírgula |
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 ## Publicar gratuitamente
 
@@ -404,7 +491,11 @@ Sem instalar nada (Node 22 ou mais novo):
 
 ```bash
 node tools/testar-painel.mjs        # semáforo, margem de faltas, calculadora, agenda, horários, prioridades e PROFIN
+<<<<<<< HEAD
 node tools/testar-cadastros.mjs     # níveis e vínculos, estrutura da escola e turmas (integral), alocação e grade, ficha e anotações do PROFIN, situação por DR, matrícula on-line, cadastro e edição de escola e ato, vagas calculadas, procura por bairro, séries, cursos, DRE, histórico de atos, professor e lotação, equipe do PROFIN, carga horária, declaração dos gastos, repasse e estorno, senha, aula e plano de aula, justificativa e abono, avisos lidos, transferência e cancelamento
+=======
+node tools/testar-cadastros.mjs     # níveis e vínculos, estrutura da escola e turmas (integral), alocação e grade, ficha e anotações do PROFIN, matrícula on-line, cadastro e edição de escola e ato, vagas calculadas, procura por bairro, séries, cursos, DRE, histórico de atos, professor e lotação, equipe do PROFIN, carga horária, declaração dos gastos, repasse e estorno, senha, aula e plano de aula, justificativa e abono, avisos lidos, transferência e cancelamento
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 node tools/verificar-contraste.mjs  # contraste dos tokens nos quatro temas, inclusive as cores do painel.css
 ```
 
@@ -436,7 +527,10 @@ As telas foram conferidas em Chromium (Playwright) em 360, 768 e 1440 px; esses 
 - Margem de faltas: o limite é 25% das aulas dadas até hoje (83 aulas, 20 faltas) e a margem é o que sobra dele. Faltar um dia perde as aulas do dia no horário da turma.
 - Nota necessária: a média do ano é a média dos quatro bimestres; a calculadora mostra a nota por bimestre que falta para a média escolhida.
 - PROFIN: prestação entregue é verde; atrasada é vermelha (pode suspender o repasse); a vencer em até 30 dias é amarela. O pior caso decide a situação da escola.
+<<<<<<< HEAD
 - PROFIN › Situação por DR: só dois estados por recurso. Vermelho quando algo **segura o repasse** (prestação vencida sem entrega, declaração devolvida, valor glosado, pendência anotada pelo PROFIN ainda aberta); verde no resto, inclusive prazo ainda aberto. Uma pendência basta para a escola contar como "com pendência".
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 - Ações irreversíveis pedem confirmação, e confirmações, recusas, aprovações, enturmações, alocações, chamadas e declarações ficam no histórico de ações (quem e quando).
 
 ## Limitações por funcionalidade
@@ -446,8 +540,12 @@ Tudo é protótipo sem servidor: o "servidor" é o `localStorage` do navegador (
 - **Senha trocada ou temporária:** vale só no navegador em que foi feita; não há servidor de contas.
 - **Justificativa de falta:** só o nome e o tamanho do anexo ficam registrados. O abono vale para a falta que veio da chamada, com data; o diário do professor guarda a falta como foi lançada.
 - **Transferência:** o pedido chega à secretaria de destino, mas a demonstração só tem a secretaria de uma escola; a outra ponta é testada, não demonstrável.
+<<<<<<< HEAD
 - **Plano de aula:** a tela confere o formato do código da BNCC, se ele existe e se combina com o ano da turma. O texto das habilidades (Ensino Fundamental e Médio, 1.487 códigos) está em `data/bncc.json`, gerado do dataset aberto [bncc.dev](https://github.com/bncc-dev/bncc-dados) (CC BY 4.0, mantido pela Profy) a partir da BNCC publicada pelo MEC.
 - **Aula a aula:** a aula de cada registro é contada pelas aulas já registradas em datas anteriores. Se o professor pular o registro de um dia, o conteúdo sugerido fica uma aula atrás até ele registrar o dia que faltou.
+=======
+- **Plano de aula:** a tela confere o formato do código da BNCC e se ele combina com o ano da turma, não o texto da habilidade.
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 - **Login:** contas no arquivo de dados, senha em texto simples e sessão em `sessionStorage`. Serve para separar as visões na demonstração, não para proteger dados.
 - **Tour:** usa a voz em português instalada no aparelho; sem ela, só o texto. O "já visto" fica em `localStorage`, por navegador.
 - **Modo balcão:** o pedido só existe no navegador em que foi feito.
@@ -462,7 +560,11 @@ Tudo é protótipo sem servidor: o "servidor" é o `localStorage` do navegador (
 - **Estrutura e turmas:** só a escola de demonstração (e1) tem conta de direção. As turmas que a rede abriu em rodadas anteriores para outras escolas continuam contando nas vagas, mas não há tela para mudá-las.
 - **Matrícula on-line:** as datas das fases são as do calendário de 2026 publicado pela SEDUC; o portal não bloqueia pedidos fora delas (a matrícula é contínua enquanto houver vaga). O CPF é conferido só pelos dígitos verificadores.
 - **Ficha do PROFIN:** "comprovado no portal" conta só as declarações aprovadas pelo portal; o executado da base inicial (`data/profin.json`) não tem comprovante.
+<<<<<<< HEAD
 - **Professores habilitados:** conta só a habilitação e a lotação. Não olha carga horária. Os componentes do Ensino Fundamental estão em `data/componentes-etapa.json`; as aulas por semana de cada componente, em `data/matrizes.json` (`versoes` do Médio, `fundamental` dos Anos Finais e `porEtapa` dos Anos Iniciais e da EJA), editável em Rede › Matrizes.
+=======
+- **Professores habilitados:** conta só a habilitação e a lotação. Não olha carga horária. Os componentes do Ensino Fundamental estão em `data/componentes-etapa.json`; as aulas por semana dos anos finais, em `data/matrizes.json` (`fundamental`).
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 - **Painéis por perfil:** a data de referência (07/10/2026, em `data/letivo.json`) é o "hoje" da agenda, dos prazos e do horário do dia. O diário só tem Matemática; as outras matérias e as turmas sem diário vêm de `data/desempenho.json`. Os valores do PROFIN são inventados. Materiais do professor guardam só o nome do arquivo. O mapa de calor tem três níveis, de propósito, para cada um ter símbolo e palavra. Streak, arrastar e soltar e widgets reordenáveis ficaram para a fase 2 (ver `CHECKLIST-PROTOTIPACAO.md`).
 - **Censo Escolar e RH:** as buscas usam bases simuladas (`data/censo-escolar.json`, `data/rh-servidores.json`), com escolas, pessoas e CPFs fictícios.
 - **PDF do ato:** fica no IndexedDB do navegador em que foi anexado (até 5 MB); em outro computador o ato aparece com o nome do PDF, mas ele não abre.

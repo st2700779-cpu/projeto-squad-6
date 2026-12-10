@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // Plano de aula, em dois modos:
 //  - Plano de uma aula: tema, data, objetivos, habilidades da BNCC, atividades, recursos e avaliação. A lista tem "Imprimir".
 //  - Aula a aula (ano todo): o conteúdo previsto de cada aula do ano na turma (aula 1, aula 2… até aulas por semana × 40),
@@ -83,22 +84,49 @@ function painelBncc(m) {
 const atualizarResultados = (m) => { const r = main.querySelector('#bncc-resultados'); if (r) r.innerHTML = resultadosBncc(m); };
 
 // ───── Plano de uma aula ─────
+=======
+// Plano de aula: modelo com tema, data, objetivos, habilidades da BNCC (pelo código), atividades, recursos e avaliação.
+// O protótipo confere o formato do código e se ele combina com o ano da turma. A lista tem "Imprimir" por plano.
+import { iniciar, falhaDados } from '../app.js';
+import { esc, avisar, confirmar, dataBR, vazio, comEspera, plural, icone } from '../ui.js';
+import { carregar, turmasEscola, conjunto, salvar, registrarAcao, dataDeReferencia } from '../dados.js';
+import { turmasDoProfessor } from '../regras.js';
+import { campo, lerFormulario, mostrarErros } from '../componentes/formulario.js';
+import { validarPlano, montarPlano, EXEMPLOS_DE_CODIGOS, PLANO } from '../dominio/plano-aula.js';
+
+const main = await iniciar({ perfil: 'professor', pagina: 'professor/plano-aula.html', assistente: true });
+let prof, minhas, planos, hoje, editando = null, rascunho = {};
+
+const chaveTurma = (m) => `${m.turma.id}|${m.componente}`;
+const area = (id, rotulo, valor, { obrigatorio = false, dica = '', max = 800, linhas = 3 } = {}) => `<div class="campo"><label for="f-${id}">${rotulo}${obrigatorio ? ' <span class="obrigatorio" aria-hidden="true">*</span>' : ' <span class="dica">(opcional)</span>'}</label><textarea id="f-${id}" name="${id}" class="entrada" rows="${linhas}" maxlength="${max}" aria-describedby="${dica ? `f-${id}-dica ` : ''}f-${id}-erro">${esc(valor)}</textarea>${dica ? `<span class="dica" id="f-${id}-dica">${esc(dica)}</span>` : ''}<p class="erro" id="f-${id}-erro" role="alert"></p></div>`;
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 function formulario() {
   const r = editando ? planos.find((x) => x.id === editando) : null;
   const v = { turma: r ? `${r.turmaId}|${r.componente}` : rascunho.turma || chaveTurma(minhas[0]), tema: r?.tema ?? rascunho.tema ?? '', data: r?.data || rascunho.data || hoje, aulas: String(r?.aulas || rascunho.aulas || 2), habilidades: r ? r.habilidades.join(', ') : rascunho.habilidades ?? '', objetivos: r?.objetivos ?? rascunho.objetivos ?? '', atividades: r?.atividades ?? rascunho.atividades ?? '', recursos: r?.recursos ?? rascunho.recursos ?? '', avaliacao: r?.avaliacao ?? rascunho.avaliacao ?? '' };
+<<<<<<< HEAD
   const m = daChave(v.turma);
   return `<form id="form-plano" class="form-cadastro" novalidate>
     <h2 class="esp-t-0">${r ? 'Editar plano' : 'Novo plano de aula'}</h2>
     ${campo({ nome: 'turma', rotulo: 'Turma e componente', valor: v.turma, opcoes: minhas.map((x) => [chaveTurma(x), `${x.turma.nome} · ${x.componente}`]), obrigatorio: true })}
+=======
+  return `<form id="form-plano" class="form-cadastro" novalidate>
+    <h2 class="esp-t-0">${r ? 'Editar plano' : 'Novo plano de aula'}</h2>
+    ${campo({ nome: 'turma', rotulo: 'Turma e componente', valor: v.turma, opcoes: minhas.map((m) => [chaveTurma(m), `${m.turma.nome} · ${m.componente}`]), obrigatorio: true })}
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     ${campo({ nome: 'tema', rotulo: 'Tema da aula', valor: v.tema, obrigatorio: true, atributos: 'maxlength="90" autocomplete="off"' })}
     <div class="grade-2">
       ${campo({ nome: 'data', rotulo: 'Data prevista', tipo: 'date', valor: v.data, obrigatorio: true })}
       ${campo({ nome: 'aulas', rotulo: 'Quantas aulas', tipo: 'number', valor: v.aulas, obrigatorio: true, atributos: `min="1" max="${PLANO.aulasMax}" inputmode="numeric"` })}
     </div>
+<<<<<<< HEAD
     ${campo({ nome: 'habilidades', rotulo: 'Habilidades da BNCC (códigos)', valor: v.habilidades, obrigatorio: true, dica: 'Digite ou escolha na pesquisa abaixo. Separe por vírgula. Logo abaixo aparece o que cada código informa: EF06MA01 = Ensino Fundamental, 6º ano, Matemática, habilidade 01.', atributos: 'autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="200"' })}
     <div id="leitura-bncc" aria-live="polite">${leituraDosCodigos(v.habilidades, m)}</div>
     ${painelBncc(m)}
+=======
+    ${campo({ nome: 'habilidades', rotulo: 'Habilidades da BNCC (códigos)', valor: v.habilidades, obrigatorio: true, dica: 'Separe por vírgula. Exemplo: EF06MA01, EF06MA02. A leitura do código: EF06MA01 = Ensino Fundamental, 6º ano, Matemática, habilidade 01. Confira o texto da habilidade na BNCC.', atributos: 'autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="200"' })}
+    <p class="texto-pequeno esp-b-2" id="exemplos-codigos">Exemplos de Matemática: ${EXEMPLOS_DE_CODIGOS.map(([c, t]) => `<button type="button" class="botao botao-secundario botao-mini" data-codigo="${c}" title="${esc(t)}" aria-label="Acrescentar ${c}: ${esc(t)}">${c}</button>`).join(' ')}</p>
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     ${area('objetivos', 'Objetivos de aprendizagem', v.objetivos, { obrigatorio: true, dica: 'O que o estudante deve ser capaz de fazer ao fim da aula.' })}
     ${area('atividades', 'Atividades e metodologia', v.atividades, { obrigatorio: true, dica: 'Como a aula acontece, passo a passo.', linhas: 4 })}
     ${area('recursos', 'Recursos', v.recursos, { max: 400, linhas: 2 })}
@@ -112,7 +140,11 @@ function cartao(p) {
   return `<article class="cartao-plano" data-plano="${esc(p.id)}" aria-labelledby="pl-${esc(p.id)}">
     <h3 id="pl-${esc(p.id)}" class="esp-t-0">${esc(p.tema)}</h3>
     <p class="texto-suave texto-pequeno esp-t-0">${esc(p.turma)} · ${esc(p.componente)} · ${dataBR(p.data)} · ${p.aulas} ${plural(p.aulas, 'aula', 'aulas')}</p>
+<<<<<<< HEAD
     <p class="esp-b-1"><strong>Habilidades:</strong> ${p.habilidades.map((c) => `<span class="codigo-bncc" title="${esc(catalogo?.porCodigo.get(c)?.texto || '')}">${esc(c)}</span>`).join(' ')}</p>
+=======
+    <p class="esp-b-1"><strong>Habilidades:</strong> ${p.habilidades.map((c) => `<span class="codigo-bncc">${esc(c)}</span>`).join(' ')}</p>
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     <p class="esp-b-1"><strong>Objetivos:</strong> ${esc(p.objetivos)}</p>
     <p class="esp-b-1"><strong>Atividades:</strong> ${esc(p.atividades)}</p>
     ${p.recursos ? `<p class="esp-b-1"><strong>Recursos:</strong> ${esc(p.recursos)}</p>` : ''}${p.avaliacao ? `<p class="esp-b-1"><strong>Avaliação:</strong> ${esc(p.avaliacao)}</p>` : ''}
@@ -124,6 +156,7 @@ function lista() {
   if (!meus.length) return vazio('Nenhum plano de aula', 'Os planos que você salvar aparecem aqui, do mais recente ao mais antigo.');
   return `<div class="lista-planos">${meus.map(cartao).join('')}</div><p class="contagem">${meus.length} ${plural(meus.length, 'plano', 'planos')}</p>`;
 }
+<<<<<<< HEAD
 
 // ───── Aula a aula (ano todo) ─────
 
@@ -195,10 +228,17 @@ function desenhar(foco = '') {
   main.innerHTML = `<h1 tabindex="-1">Plano de aula</h1>
     <p class="pagina-descricao">Planeje uma aula com objetivos e habilidades da BNCC, ou o ano todo aula a aula. A coordenação consulta os planos, e o registro de aula usa o aula a aula para preencher o conteúdo.</p>
     ${minhas.length ? `${alternar}${modo === 'anual' ? formAnual() : `${formulario()}<h2>Meus planos</h2>${lista()}`}` : vazio('Nenhuma turma alocada', 'Quando a coordenação alocar você em uma turma, dá para planejar as aulas.')}`;
+=======
+function desenhar(foco = '') {
+  main.innerHTML = `<h1 tabindex="-1">Plano de aula</h1>
+    <p class="pagina-descricao">Planeje a aula com os objetivos e as habilidades da BNCC. A coordenação consulta os planos.</p>
+    ${minhas.length ? `${formulario()}<h2>Meus planos</h2>${lista()}` : vazio('Nenhuma turma alocada', 'Quando a coordenação alocar você em uma turma, dá para planejar as aulas.')}`;
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   if (foco) main.querySelector(foco)?.focus();
 }
 async function mostrar() {
   try {
+<<<<<<< HEAD
     const [logado, professores, turmas, alocacoes, matrizes, ps, dia, hs, regs, aa] = await Promise.all([carregar('professor'), carregar('professores'), turmasEscola(), conjunto('alocacoes'), conjunto('matrizes'), conjunto('planos-aula'), dataDeReferencia(), conjunto('horarios'), conjunto('registros-aula'), conjunto('aula-a-aula')]);
     // A BNCC é um arquivo grande e não é essencial: sem ela, o plano funciona só com o formato do código.
     catalogo = await carregar('bncc').then(prepararCatalogo).catch(() => null);
@@ -206,10 +246,17 @@ async function mostrar() {
     minhas = turmasDoProfessor(prof.id, { alocacoes, turmas, matriz: matrizes });
     planos = ps; hoje = dia; horarios = hs; registros = regs; anuais = aa;
     if (minhas.length) carregarAnual(anualChave || chaveTurma(minhas[0]));
+=======
+    const [logado, professores, turmas, alocacoes, matrizes, ps, dia] = await Promise.all([carregar('professor'), carregar('professores'), turmasEscola(), conjunto('alocacoes'), carregar('matrizes'), conjunto('planos-aula'), dataDeReferencia()]);
+    prof = professores.find((p) => p.id === logado.professorId);
+    minhas = turmasDoProfessor(prof.id, { alocacoes, turmas, matriz: matrizes });
+    planos = ps; hoje = dia;
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     desenhar();
   } catch { falhaDados(main, mostrar); }
 }
 
+<<<<<<< HEAD
 /** Turma da tela no modo atual (para filtrar a BNCC). */
 const turmaDaTela = () => (modo === 'anual' ? daChave(anualChave) : daChave(main.querySelector('#f-turma')?.value || rascunho.turma || chaveTurma(minhas[0])));
 function acrescentarCodigo(codigo) {
@@ -257,11 +304,15 @@ main.addEventListener('change', async (e) => {
     if (anualAlterado && !(await confirmar({ titulo: 'Trocar de turma sem salvar?', texto: 'As alterações no aula a aula desta turma se perdem.', botao: 'Trocar sem salvar' }))) { e.target.value = anualChave; return; }
     carregarAnual(e.target.value); desenhar('#f-turma-anual'); return;
   }
+=======
+main.addEventListener('change', (e) => {
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   if (e.target.id !== 'f-turma' || editando) return;
   rascunho = lerFormulario(main.querySelector('#form-plano'));
   desenhar('#f-turma');
 });
 main.addEventListener('click', async (e) => {
+<<<<<<< HEAD
   const md = e.target.closest('[data-modo]');
   if (md) {
     if (md.dataset.modo === modo) return;
@@ -291,6 +342,14 @@ main.addEventListener('click', async (e) => {
     anualBim = bimestreDaAula(Number(f.de), aulasPorSemana(m)); anualAlterado = true;
     desenhar(`#aa-c-${Number(f.de)}`);
     avisar(`Aulas ${f.de} a ${f.ate} preenchidas. Salve para valer.`); return;
+=======
+  const cod = e.target.closest('[data-codigo]');
+  if (cod) {
+    const campoH = main.querySelector('#f-habilidades');
+    const atuais = campoH.value.split(/[\s,;]+/).filter(Boolean);
+    if (!atuais.includes(cod.dataset.codigo)) campoH.value = [...atuais, cod.dataset.codigo].join(', ');
+    campoH.focus(); return;
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   }
   const ed = e.target.closest('[data-editar]');
   if (ed) { editando = ed.dataset.editar; desenhar('#f-tema'); main.querySelector('#form-plano').scrollIntoView({ block: 'nearest' }); return; }
@@ -316,13 +375,20 @@ main.addEventListener('click', async (e) => {
   }
 });
 main.addEventListener('submit', async (e) => {
+<<<<<<< HEAD
   if (e.target.id === 'form-anual') { e.preventDefault(); await salvarAnual(e); return; }
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   if (e.target.id !== 'form-plano') return;
   e.preventDefault();
   const f = e.target;
   const dados = lerFormulario(f);
   const r = editando ? planos.find((x) => x.id === editando) : null;
+<<<<<<< HEAD
   const { ok, erros } = validarPlano(dados, { minhasTurmas: minhas.map((m) => m.turma), hoje, catalogo });
+=======
+  const { ok, erros } = validarPlano(dados, { minhasTurmas: minhas.map((m) => m.turma), hoje });
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   if (!mostrarErros(f, erros) || !ok) return;
   const turmaNome = minhas.find((m) => m.turma.id === dados.turma.split('|')[0]).turma.nome;
   try {
@@ -337,6 +403,7 @@ main.addEventListener('submit', async (e) => {
     desenhar('h1'); avisar(r ? 'Plano atualizado.' : 'Plano salvo.');
   } catch { f.querySelector('#f-geral-erro').textContent = 'Não foi possível salvar agora. Os dados continuam no formulário: tente de novo.'; }
 });
+<<<<<<< HEAD
 
 async function salvarAnual(e) {
   const m = daChave(anualChave);
@@ -362,4 +429,6 @@ async function salvarAnual(e) {
     desenhar('h1'); avisar('Aula a aula salvo. O registro de aula já usa o conteúdo planejado.');
   } catch { main.querySelector('#anual-geral-erro').textContent = 'Não foi possível salvar agora. O que você digitou continua na tela: tente de novo.'; }
 }
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 mostrar();

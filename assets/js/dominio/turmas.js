@@ -26,8 +26,13 @@ export function codigoDaTurma(turma) {
 /**
  * Matriz da série: [{ componente, aulas }] com as aulas por semana de cada componente.
  * Ensino Médio: a versão da matriz do ano em que a turma entrou (a 3ª série de 2026 segue a versão 2023; 1ª e 2ª, a 2025).
+<<<<<<< HEAD
  * Anos Finais: a matriz do Fundamental (campo "fundamental"). Anos Iniciais e EJA: campo "porEtapa". Série sem matriz: lista vazia.
  * @param {{versoes: Array<{componentes: Array}>, fundamental?: {series: string[], componentes: Array}, porEtapa?: Object<string, {series: string[], componentes: Array}>}} matrizes conteúdo de data/matrizes.json
+=======
+ * Anos Finais: a matriz do Fundamental (data/matrizes.json, campo "fundamental"). Outras séries: lista vazia.
+ * @param {{versoes: Array<{componentes: Array}>, fundamental?: {series: string[], componentes: Array}}} matrizes conteúdo de data/matrizes.json
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
  */
 export function matrizDaSerie(matrizes, serie) {
   const col = colunaDaMatriz(serie);
@@ -35,12 +40,18 @@ export function matrizDaSerie(matrizes, serie) {
     const versao = col === 3 && matrizes.versoes[1] ? matrizes.versoes[1] : matrizes.versoes[0];
     return versao.componentes.map((c) => ({ componente: c[0], aulas: c[col] || 0 })).filter((c) => c.aulas > 0);
   }
+<<<<<<< HEAD
   // Anos Finais (campo "fundamental") e os demais níveis (campo "porEtapa": Anos Iniciais, EJA…), editados em Rede › Matrizes.
   for (const m of [matrizes.fundamental, ...Object.values(matrizes.porEtapa || {})]) {
     const i = m?.series?.indexOf(serie) ?? -1;
     if (i >= 0) return m.componentes.map((c) => ({ componente: c[0], aulas: c[i + 1] || 0 })).filter((c) => c.aulas > 0);
   }
   return [];
+=======
+  const f = matrizes.fundamental;
+  const i = f?.series.indexOf(serie) ?? -1;
+  return i < 0 ? [] : f.componentes.map((c) => ({ componente: c[0], aulas: c[i + 1] || 0 })).filter((c) => c.aulas > 0);
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 }
 /**
  * Aulas por semana de um componente na série. 0 se não constar.

@@ -1,5 +1,6 @@
 // Matrizes curriculares e carga horária por nível e série (rede). A carga é editável pela equipe técnica da SEED:
 // aulas por semana × minutos da aula × 40 semanas letivas = horas por ano, comparadas com o mínimo do nível.
+<<<<<<< HEAD
 // Componentes curriculares: uma tabela por matriz (Anos Iniciais, Anos Finais, versões do Médio, EJA) com as aulas por semana
 // de cada componente em cada série. Dá para incluir e retirar componentes; ao salvar, a alocação, a grade e as telas do
 // professor passam a usar a matriz nova (conjunto "matrizes").
@@ -12,6 +13,16 @@ import { matrizesEditaveis, aplicarMatrizes, incluirComponente, retirarComponent
 
 const main = await iniciar({ perfil: 'rede', pagina: 'rede/matrizes.html', assistente: true });
 let carga, m, editaveis = [], alterado = false;
+=======
+import { iniciar, falhaDados } from '../app.js';
+import { sessao } from '../auth.js';
+import { esc, etiqueta, icone, avisar, confirmar, comEspera } from '../ui.js';
+import { carregar, conjunto, salvar, registrarAcao } from '../dados.js';
+import { ETAPAS, HORAS_MINIMAS, SEMANAS_LETIVAS, cargaAnualHoras, situacaoDaCarga, validarCarga, cargaPadrao } from '../dominio/cadastros.js';
+
+const main = await iniciar({ perfil: 'rede', pagina: 'rede/matrizes.html', assistente: true });
+let carga, m, componentesEtapa;
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 const selo = (etapa, linha) => {
   const s = situacaoDaCarga(etapa, linha);
@@ -28,6 +39,7 @@ function tabelaCarga() {
         <td data-rotulo="Carga anual"><div class="resultado-carga" aria-live="polite">${selo(t.etapa, l)}</div></td></tr>`; }).join('')}</tbody></table></div>`).join('');
 }
 
+<<<<<<< HEAD
 const serieCurta = (serie) => serie.replace(' EM', '').replace(/^EJA (EF|EM) — /, '').replace(/^Técnico — /, '');
 const cargaDaSerie = (etapa, serie) => carga.find((l) => l.etapa === etapa && l.serie === serie)?.aulasSemana || 0;
 
@@ -65,14 +77,34 @@ function formComponentes() {
 }
 const marcarAlterado = () => { alterado = true; const a = main.querySelector('#aviso-componentes'); if (a) a.innerHTML = `${icone('alerta', 18)}Há alterações nos componentes que ainda não foram salvas.`; };
 const redesenharMatriz = (i) => { main.querySelector(`[data-matriz="${i}"]`).outerHTML = blocoMatriz(editaveis[i], i); };
+=======
+function tabelaMatriz(v, ref) {
+  const somas = [1, 2, 3].map((c) => v.componentes.reduce((s, x) => s + x[c], 0));
+  return `<div class="tabela-rolagem"><table class="tabela min-0"><caption class="sr-only">Matriz versão ${esc(v.versao)}</caption>
+    <thead><tr><th scope="col">Componente</th><th scope="col" class="num">1ª série</th><th scope="col" class="num">2ª série</th><th scope="col" class="num">3ª série</th></tr></thead>
+    <tbody>${v.componentes.map(([c, ...h]) => {
+      const o = ref?.componentes.find((x) => x[0] === c);
+      const marca = ref ? (!o ? etiqueta('Novo', 'info') : h.some((x, i) => x !== o[i + 1]) ? etiqueta('Carga alterada', 'atencao') : '') : '';
+      return `<tr><td>${esc(c)} ${marca}</td>${h.map((x) => `<td class="num">${x}</td>`).join('')}</tr>`;
+    }).join('')}</tbody>
+    <tfoot><tr><th scope="row">Aulas da formação geral</th>${somas.map((s) => `<td class="num"><strong>${s}</strong></td>`).join('')}</tr></tfoot></table></div>`;
+}
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 async function mostrar() {
   try {
     let salva;
+<<<<<<< HEAD
     [salva, m] = await Promise.all([conjunto('carga-horaria'), conjunto('matrizes')]);
     // Uma linha por série dos níveis ativos (Rede › Cadastros). Série nova entra com o padrão do nível até alguém salvar outro valor.
     carga = cargaPadrao().map((p) => salva.find((l) => l.etapa === p.etapa && l.serie === p.serie) || p);
     editaveis = matrizesEditaveis(m, ETAPAS); alterado = false;
+=======
+    [salva, m, componentesEtapa] = await Promise.all([conjunto('carga-horaria'), carregar('matrizes'), carregar('componentes-etapa')]);
+    // Uma linha por série dos níveis ativos (Rede › Cadastros). Série nova entra com o padrão do nível até alguém salvar outro valor.
+    carga = cargaPadrao().map((p) => salva.find((l) => l.etapa === p.etapa && l.serie === p.serie) || p);
+    const [nova, antiga] = m.versoes;
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     const aulasMedio = carga.filter((l) => l.etapa === 'Ensino Médio').map((l) => l.aulasSemana);
     main.innerHTML = `
       <h1>Matrizes e carga horária</h1>
@@ -81,10 +113,19 @@ async function mostrar() {
       <p class="texto-suave esp-t-0">Aulas por semana × minutos por aula × ${SEMANAS_LETIVAS} semanas letivas (200 dias) = horas por ano. O mínimo de cada nível (800 h no Ensino Fundamental, 1.000 h no Ensino Médio) e os níveis da lista vêm de Rede › Cadastros.</p>
       <form id="form-carga" novalidate>${tabelaCarga()}
         <div class="form-acoes esp-t-4"><button type="submit" class="botao">${icone('ok', 20)}Salvar carga horária</button><button type="button" class="botao botao-secundario" id="padrao-carga">Restaurar valores padrão</button></div></form>
+<<<<<<< HEAD
       <h2>Componentes curriculares por série</h2>
       <p class="texto-suave esp-t-0">Aulas por semana de cada componente (História, Matemática, Ciências…). O total de cada série é comparado com a carga horária acima. No Ensino Médio a matriz é a formação geral: hoje são ${[...new Set(aulasMedio)].join(' e ')} aulas por semana, e o que sobra fica para itinerários e eletivas. Cada estudante do Médio segue a versão do ano em que entrou.</p>
       <p class="texto-suave">Ao salvar, a alocação de professores, a grade de horários e as telas do professor passam a usar a matriz nova.</p>
       ${formComponentes()}`;
+=======
+      <h2>Ensino Fundamental — Anos Finais: componentes</h2>
+      <p class="esp-t-0">${(componentesEtapa['Ensino Fundamental — Anos Finais'] || []).map((c) => etiqueta(c, 'neutra')).join(' ')}</p>
+      <h2>Ensino Médio — ${esc(m.curso.replace('Ensino Médio — ', ''))}</h2>
+      <p class="texto-suave esp-t-0">Aulas por semana. Carga semanal do Ensino Médio: ${[...new Set(aulasMedio)].join(' e ')} aulas; o que passa das aulas da formação geral fica para itinerários e eletivas.</p>
+      <h3>Versão ${esc(nova.versao)} ${etiqueta(nova.aplicacao, 'ok')}</h3>${tabelaMatriz(nova, antiga)}
+      <h3>Versão ${esc(antiga.versao)} ${etiqueta(antiga.aplicacao, 'neutra')}</h3>${tabelaMatriz(antiga)}`;
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   } catch { falhaDados(main, mostrar); }
 }
 
@@ -102,7 +143,10 @@ main.addEventListener('click', async (e) => {
   try { await salvar('carga-horaria', cargaPadrao()); await registrarAcao(sessao().nome, 'Restaurou a carga horária padrão', 'Todas as séries'); await mostrar(); avisar('Carga horária padrão restaurada.'); } catch { avisar('Não foi possível restaurar. Confira a conexão e tente de novo.'); }
 });
 main.addEventListener('submit', async (e) => {
+<<<<<<< HEAD
   if (e.target.id !== 'form-carga') return;
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   e.preventDefault();
   const form = e.target;
   let falhou = null; let mudou = 0;
@@ -126,6 +170,7 @@ main.addEventListener('submit', async (e) => {
     await mostrar(); avisar('Carga horária salva.');
   } catch { avisar('Não foi possível salvar a carga horária. Confira a conexão e tente de novo.'); }
 });
+<<<<<<< HEAD
 
 // ───── Componentes curriculares ─────
 // Digitar as aulas atualiza a matriz em memória e o total da série, sem redesenhar (o foco não se perde).
@@ -197,4 +242,6 @@ main.addEventListener('submit', async (e) => {
     avisar('Componentes curriculares salvos.');
   } catch { avisar('Não foi possível salvar os componentes. Confira a conexão e tente de novo.'); }
 });
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 mostrar();

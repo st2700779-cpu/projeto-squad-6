@@ -88,7 +88,11 @@ async function mostrar() {
         <p class="direita esp-t-5">${esc(a.escola.municipio)}/SE, ${hojeBR()}.</p>
         <div class="assinatura"><span></span>Secretaria escolar<br>${esc(a.escola.nome)}</div>
         ${await blocoDeVerificacao(a)}
+<<<<<<< HEAD
         <div class="rodape-folha">Declaração nº <strong>${numero ? esc(numero) : '(gerado ao emitir)'}</strong> · Emitida pelo SAGEF em ${hojeBR()} · Dados fictícios de demonstração.</div>
+=======
+        <div class="rodape-folha">Declaração nº <strong>${numero ? esc(numero) : '(gerado ao emitir)'}</strong> · Emitida pelo Portal Acadêmico em ${hojeBR()} · Dados fictícios de demonstração.</div>
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
       </article>
       <div class="barra-acoes nao-imprimir">
         <button type="button" class="botao botao-grande" id="emitir">${icone('imprimir', 22)}${numero ? 'Imprimir de novo' : 'Emitir e imprimir'}</button>

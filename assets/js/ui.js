@@ -27,8 +27,11 @@ const PATHS = {
   pessoas: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3',
   caixa: 'M3 13l3-9h12l3 9v7H3zM3 13h5l1 3h6l1-3h5',
   megafone: 'M3 10v4l11 5V5zM14 8h2a4 4 0 0 1 0 8h-2M6 14l1.2 5H10l-1-4',
+<<<<<<< HEAD
   sino: 'M18 16V11a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4',
   lido: 'M2 12.5l4.5 4.5L15 8M10 15.5l1.5 1.5L20 8',
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   baixar: 'M12 4v11M7 10l5 5 5-5M5 20h14',
   busca: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5',
   imprimir: 'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z',

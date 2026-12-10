@@ -30,6 +30,7 @@
     { "escolaId": "e5", "categoria": "Custeio", "recebido": 35100, "executado": 33200, "prestacao": { "prazo": "2026-10-30", "entregue": true } },
     { "escolaId": "e5", "categoria": "Capital", "recebido": 21500, "executado": 21500, "prestacao": { "prazo": "2026-09-30", "entregue": true } },
     { "escolaId": "e5", "categoria": "Merenda", "recebido": 19800, "executado": 19420, "prestacao": { "prazo": "2026-10-20", "entregue": true } },
+<<<<<<< HEAD
     { "escolaId": "e5", "categoria": "Emenda Parlamentar", "recebido": 20000, "executado": 6000, "prestacao": { "prazo": "2026-11-13", "entregue": false } },
 
     { "escolaId": "ee001", "categoria": "Custeio", "recebido": 31350, "executado": 27763.99, "prestacao": { "prazo": "2026-09-25", "entregue": true } },
@@ -531,5 +532,8 @@
     { "escolaId": "ee100", "categoria": "Capital", "recebido": 16600, "executado": 16600, "prestacao": { "prazo": "2026-09-30", "entregue": true } },
     { "escolaId": "ee100", "categoria": "Merenda", "recebido": 12700, "executado": 12700, "prestacao": { "prazo": "2026-09-20", "entregue": true } },
     { "escolaId": "ee100", "categoria": "Emenda Parlamentar", "recebido": 0, "executado": 0, "prestacao": { "prazo": "2026-12-15", "entregue": false } }
+=======
+    { "escolaId": "e5", "categoria": "Emenda Parlamentar", "recebido": 20000, "executado": 6000, "prestacao": { "prazo": "2026-11-13", "entregue": false } }
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   ]
 }

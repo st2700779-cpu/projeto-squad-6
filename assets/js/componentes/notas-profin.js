@@ -3,16 +3,24 @@
 import { esc, icone, dataBR, etiqueta } from '../ui.js';
 import { conjunto, salvar, registrarAcao } from '../dados.js';
 import { TIPOS_DE_NOTA, GERAL, validarNota, acrescentarNota, alternarResolvida, normalizarNota } from '../dominio/notas-profin.js';
+<<<<<<< HEAD
 import { linhaDeLeitura } from './avisos-gestao.js';
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 const ROTULO_DA_GRAVIDADE = { erro: 'Resolver já', atencao: 'Resolver logo', info: 'Acompanhar' };
 const TIPO_DA_GRAVIDADE = { erro: 'erro', atencao: 'atencao', info: 'info' };
 
+<<<<<<< HEAD
 /**
  * Anotação do PROFIN. tecnico: mostra se é interna ou compartilhada e o botão de resolver/reabrir.
  * leitura: para a equipe do PROFIN, a confirmação de leitura da direção (null = ainda não lida; sem o campo, nada aparece).
  */
 export function notaHtml(n, { tecnico = false, leitura } = {}) {
+=======
+/** Anotação do PROFIN. tecnico: mostra se é interna ou compartilhada e o botão de resolver/reabrir. */
+export function notaHtml(n, { tecnico = false } = {}) {
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   const pen = n.tipo === 'pendencia';
   const resolvida = pen && !n.aberta;
   const tags = [
@@ -25,6 +33,7 @@ export function notaHtml(n, { tecnico = false, leitura } = {}) {
   ].filter(Boolean).join('');
   return `<div class="nota-profin nota-tipo-${n.tipo}${resolvida ? ' resolvida' : ''}"><div class="tags-nota">${tags}</div>
     <p class="esp-t-1 esp-b-0">${esc(n.texto)}</p><p class="texto-pequeno texto-suave esp-t-1 esp-b-0">${esc(n.por)}</p>
+<<<<<<< HEAD
     ${linhaDeLeitura(leitura)}
     ${tecnico && pen ? `<button type="button" class="botao botao-secundario botao-mini esp-t-2" data-resolver="${esc(n.chave)}" data-indice="${n.indice}">${resolvida ? 'Reabrir' : 'Marcar como resolvida'}</button>` : ''}</div>`;
 }
@@ -37,6 +46,17 @@ export function pendenciaCalculadaHtml(p, { leitura } = {}) {
     <p class="esp-t-1 esp-b-0"><strong>${esc(p.titulo)}</strong></p><p class="esp-t-1 esp-b-0">${esc(p.detalhe)}</p>
     ${p.documentos?.length ? `<p class="esp-t-1 esp-b-0 texto-pequeno"><strong>Documentos com problema:</strong></p><ul class="texto-pequeno esp-b-0">${p.documentos.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
     ${linhaDeLeitura(leitura)}</div>`;
+=======
+    ${tecnico && pen ? `<button type="button" class="botao botao-secundario botao-mini esp-t-2" data-resolver="${esc(n.chave)}" data-indice="${n.indice}">${resolvida ? 'Reabrir' : 'Marcar como resolvida'}</button>` : ''}</div>`;
+}
+
+/** Pendência calculada pelo portal (prestação, declaração devolvida, rascunho...). Some sozinha quando a escola regulariza. */
+export function pendenciaCalculadaHtml(p) {
+  return `<div class="nota-profin nota-tipo-pendencia nota-grav-${p.gravidade}"><div class="tags-nota">
+      <strong>${icone('alerta', 16)} Pendência</strong>${etiqueta(ROTULO_DA_GRAVIDADE[p.gravidade], TIPO_DA_GRAVIDADE[p.gravidade])}${p.categoria ? `<span>${esc(p.categoria)}</span>` : ''}${p.declaracaoId ? `<span>${esc(p.declaracaoId)}</span>` : ''}<span>calculada pelo portal</span></div>
+    <p class="esp-t-1 esp-b-0"><strong>${esc(p.titulo)}</strong></p><p class="esp-t-1 esp-b-0">${esc(p.detalhe)}</p>
+    ${p.documentos?.length ? `<p class="esp-t-1 esp-b-0 texto-pequeno"><strong>Documentos com problema:</strong></p><ul class="texto-pequeno esp-b-0">${p.documentos.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}</div>`;
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 }
 
 /** Formulário "Nova anotação" (o mesmo no painel e na ficha). */
@@ -50,7 +70,11 @@ export function formularioNotaHtml(escolaId, categorias) {
       <div class="campo"><label for="${id('nf')}">Documento <span class="dica">opcional, para pendência. Exemplo: NF 101</span></label><input id="${id('nf')}" name="nf" class="entrada" maxlength="40" autocomplete="off" aria-describedby="${id('nf')}-erro"><p class="erro" id="${id('nf')}-erro" role="alert"></p></div>
     </div>
     <div class="campo"><label for="${id('texto')}">Anotação</label><textarea id="${id('texto')}" name="texto" class="entrada" rows="3" maxlength="400" aria-describedby="${id('texto')}-erro"></textarea><p class="erro" id="${id('texto')}-erro" role="alert"></p></div>
+<<<<<<< HEAD
     <label class="marca-item"><input type="checkbox" name="compartilhada" checked><span>Compartilhar com a gestão da escola<small>Aparece para a direção em Financeiro; se for pendência, também em Avisos e pendências, com a confirmação de leitura. Sem marcar, fica só para o PROFIN.</small></span></label>
+=======
+    <label class="marca-item"><input type="checkbox" name="compartilhada" checked><span>Compartilhar com a gestão da escola<small>Aparece para a direção em Financeiro. Sem marcar, fica só para o PROFIN.</small></span></label>
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     <div class="form-acoes"><button type="submit" class="botao">${icone('formulario', 20)}Salvar anotação</button></div>
   </form>`;
 }

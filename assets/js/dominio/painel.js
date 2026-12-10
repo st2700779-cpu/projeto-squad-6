@@ -3,7 +3,10 @@
 //
 // Semáforo (sempre mostrado com cor, símbolo e palavra):
 //  - Nota (média na matéria):  verde 6,0 ou mais · amarelo de 4,0 a 5,9 · vermelho abaixo de 4,0.
+<<<<<<< HEAD
 //  - Nota nos mapas de calor:  verde 6,0 ou mais · amarelo de 5,0 a 5,9 · vermelho abaixo de 5,0 (avisa mais cedo).
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 //  - Frequência:               verde 85% ou mais · amarelo de 75% a menos de 85% · vermelho abaixo de 75%.
 //  - Prazo (dias que faltam):  vermelho vencido ou até 3 dias · amarelo de 4 a 14 dias · verde mais de 14 dias.
 import { MEDIA_APROVACAO, MEDIA_RECUPERACAO, PRESENCA_MINIMA, media, presenca, situacao } from './notas.js';
@@ -24,6 +27,7 @@ export function semaforoNota(mediaMateria) {
   if (mediaMateria >= MEDIA_RECUPERACAO) return nivel('amarelo', 'Atenção', 'nota pede atenção');
   return nivel('vermelho', 'Em risco', 'nota em risco');
 }
+<<<<<<< HEAD
 /**
  * Semáforo de nota dos mapas de calor (professor, escola e comparativo): avisa mais cedo que o semáforo geral.
  * Média de 5,0 a 5,9 já pede atenção, porque está a um passo de cair; abaixo de 5,0 fica em risco. 6,0 ou mais é boa.
@@ -36,6 +40,8 @@ export function semaforoNotaCalor(mediaMateria) {
   if (mediaMateria >= NOTA_RISCO_CALOR) return nivel('amarelo', 'Atenção', 'nota pede atenção');
   return nivel('vermelho', 'Em risco', 'nota em risco');
 }
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 /** @param {number} pct Frequência em %. */
 export function semaforoFrequencia(pct) {
   if (pct >= FREQUENCIA_BOA) return nivel('verde', 'Boa', 'frequência boa');

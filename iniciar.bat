@@ -1,4 +1,5 @@
 @echo off
+<<<<<<< HEAD
 rem Inicia o SAGEF: escolha como abrir e o servidor (site + API) sobe sozinho.
 rem Basta dar dois cliques neste arquivo. Para parar, feche a janela.
 title SAGEF - Squad 6
@@ -6,6 +7,15 @@ cd /d "%~dp0"
 
 echo.
 echo  SAGEF - Squad 6
+=======
+rem Inicia o Portal Academico: escolha como abrir e o servidor (site + API) sobe sozinho.
+rem Basta dar dois cliques neste arquivo. Para parar, feche a janela.
+title Portal Academico - Squad 6
+cd /d "%~dp0"
+
+echo.
+echo  Portal Academico - Squad 6
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 echo  ---------------------------------------------
 echo   1  Portal no navegador (computador)
 echo   2  Portal em janela de celular

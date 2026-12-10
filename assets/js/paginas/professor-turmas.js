@@ -9,7 +9,11 @@ import { semaforo, dataPorExtenso } from '../componentes/indicadores.js';
 const main = await iniciar({ perfil: 'professor', pagina: 'professor/index.html', assistente: true });
 async function mostrar() {
   try {
+<<<<<<< HEAD
     const [logado, professores, escolas, turmas, alocacoes, matrizes, dia, lv, horarios] = await Promise.all([carregar('professor'), carregar('professores'), carregar('escolas'), turmasEscola(), conjunto('alocacoes'), conjunto('matrizes'), diarioParaLeitura({ soAtivos: true }), letivo(), conjunto('horarios')]);
+=======
+    const [logado, professores, escolas, turmas, alocacoes, matrizes, dia, lv, horarios] = await Promise.all([carregar('professor'), carregar('professores'), carregar('escolas'), turmasEscola(), conjunto('alocacoes'), carregar('matrizes'), diarioParaLeitura({ soAtivos: true }), letivo(), conjunto('horarios')]);
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     const prof = professores.find((p) => p.id === logado.professorId);
     const ctx = { alocacoes, turmas, matriz: matrizes };
     const minhas = turmasDoProfessor(prof.id, ctx);

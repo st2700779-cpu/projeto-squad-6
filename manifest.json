@@ -1,6 +1,11 @@
 {
+<<<<<<< HEAD
   "name": "SAGEF — Sistema de Acompanhamento da Gestão Escolar e Financeira",
   "short_name": "SAGEF",
+=======
+  "name": "Portal Acadêmico — Rede Estadual de Sergipe",
+  "short_name": "Portal Acadêmico",
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   "description": "Protótipo do sistema acadêmico da rede estadual, com carteirinha digital que abre sem internet.",
   "lang": "pt-BR",
   "start_url": "index.html",

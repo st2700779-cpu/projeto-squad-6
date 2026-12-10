@@ -2,6 +2,7 @@
 // Uso (Node 22+, sem instalar nada):  node tools/testar-painel.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+<<<<<<< HEAD
 import { semaforoNota, semaforoNotaCalor, semaforoFrequencia, semaforoPrazo, rotuloDoPrazo, diasEntre, limiteDeFaltas, margemDeFaltas, fraseDaMargem, simularFaltas, notaNecessaria, montarAgenda, proximaProva, faixaDaSerie, selosDoEstudante, prioridades, resumoDoDiario, desempenhoDaTurma } from '../assets/js/dominio/painel.js';
 import { horaDaAula, diaDaSemana, aulasDoDia, aulasDoProfessor, conflitosDeHorario, horarioDaTurma, proximoDiaDeAula } from '../assets/js/dominio/horario.js';
 import { situacaoDaPrestacao, adimplenciaDaEscola, saldo, percentualExecutado, rascunhoDoRelatorio } from '../assets/js/dominio/profin.js';
@@ -9,6 +10,12 @@ import { proximaSerie, etapaDaSerie } from '../assets/js/dominio/matricula.js';
 import { anosDoCodigo, validarBancosDoQuiz, habilidadesDoBanco, bancoDoBimestre, notaMaisRecente, reforcosDoEstudante, ultimasTentativas, acertosPorHabilidade, habilidadesNoPlano } from '../assets/js/dominio/quiz.js';
 import { montarSimulado, corrigirSimulado, tempoDoSimulado, relogio, duracaoPorExtenso, SEGUNDOS_POR_QUESTAO } from '../assets/js/dominio/enem.js';
 import { AREAS_ENEM, ehEnsinoMedio, validarQuestao, validarBanco, corrigir, registrarResposta, situacaoDaQuestao, filtrarQuestoes, nivelDoAcerto, resumoPorArea, resumoGeral, assuntosParaRevisar } from '../assets/js/dominio/enem.js';
+=======
+import { semaforoNota, semaforoFrequencia, semaforoPrazo, rotuloDoPrazo, diasEntre, limiteDeFaltas, margemDeFaltas, fraseDaMargem, simularFaltas, notaNecessaria, montarAgenda, proximaProva, faixaDaSerie, selosDoEstudante, prioridades, resumoDoDiario, desempenhoDaTurma } from '../assets/js/dominio/painel.js';
+import { horaDaAula, diaDaSemana, aulasDoDia, aulasDoProfessor, conflitosDeHorario, horarioDaTurma, proximoDiaDeAula } from '../assets/js/dominio/horario.js';
+import { situacaoDaPrestacao, adimplenciaDaEscola, saldo, percentualExecutado, rascunhoDoRelatorio } from '../assets/js/dominio/profin.js';
+import { proximaSerie, etapaDaSerie } from '../assets/js/dominio/matricula.js';
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 const dado = (n) => JSON.parse(readFileSync(new URL(`../data/${n}.json`, import.meta.url), 'utf8'));
 let n = 0;
@@ -20,11 +27,14 @@ t('semáforo de nota: 6 é verde, 5,9 é amarelo, 3,9 é vermelho, sem nota é n
   assert.equal(semaforoNota(null).chave, 'neutro');
   for (const m of [7, 5, 2, null]) assert.ok(semaforoNota(m).texto, 'todo nível tem texto'); // nunca só cor
 });
+<<<<<<< HEAD
 t('mapa de calor: a nota já pede atenção de 5,0 a 5,9 e fica em risco abaixo de 5,0', () => {
   assert.equal(semaforoNotaCalor(6).chave, 'verde'); assert.equal(semaforoNotaCalor(5.9).chave, 'amarelo'); assert.equal(semaforoNotaCalor(5).chave, 'amarelo');
   assert.equal(semaforoNotaCalor(4.9).chave, 'vermelho'); assert.equal(semaforoNotaCalor(4).chave, 'vermelho'); assert.equal(semaforoNotaCalor(null).chave, 'neutro');
   assert.equal(semaforoNota(4.5).chave, 'amarelo', 'o semáforo geral (situação oficial) não muda');
 });
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 t('semáforo de frequência: 85 e 75 são os cortes', () => {
   assert.equal(semaforoFrequencia(85).chave, 'verde'); assert.equal(semaforoFrequencia(84.9).chave, 'amarelo');
   assert.equal(semaforoFrequencia(75).chave, 'amarelo'); assert.equal(semaforoFrequencia(74.9).chave, 'vermelho');
@@ -143,14 +153,19 @@ t('prioridades do responsável: do mais grave ao menos grave, com documento e ev
 });
 t('rascunho do relatório PROFIN: números, pendências e anotações de contexto', () => {
   const p = dado('profin'); const escolas = dado('escolas'); const notas = dado('profin-notas');
+<<<<<<< HEAD
   // As 5 escolas de demonstração (e1–e5) guardam os números conferidos à mão; a rede toda vem logo abaixo.
   const demo = escolas.filter((e) => !e.exemplo); const ids = new Set(demo.map((e) => e.id));
   const texto = rascunhoDoRelatorio({ escolas: demo, repasses: p.repasses.filter((r) => ids.has(r.escolaId)), notas, hoje: '2026-10-07' });
+=======
+  const texto = rascunhoDoRelatorio({ escolas, repasses: p.repasses, notas, hoje: '2026-10-07' });
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   assert.match(texto, /RELATÓRIO CONSOLIDADO/); assert.match(texto, /Escolas incluídas: 5/);
   assert.match(texto, /Prestações de contas atrasadas: 2/); assert.match(texto, /ATRASADA: Colégio Estadual Professor Osvaldo[^\n]*Emenda Parlamentar/);
   assert.match(texto, /Contexto \(Equipe PROFIN, 05\/10\/2026\): A direção avisou/); assert.match(texto, /\[Escreva aqui as conclusões/);
   const soE1 = rascunhoDoRelatorio({ escolas: escolas.filter((e) => e.id === 'e1'), repasses: p.repasses.filter((r) => r.escolaId === 'e1'), hoje: '2026-10-07', categorias: ['Custeio'] });
   assert.match(soE1, /Escolas incluídas: 1/); assert.doesNotMatch(soE1, /Merenda|Capital/); assert.match(soE1, /Total recebido: R\$\s48\.600,00/);
+<<<<<<< HEAD
   const rede = rascunhoDoRelatorio({ escolas, repasses: p.repasses, notas, hoje: '2026-10-07' });
   assert.match(rede, /Escolas incluídas: 105/); assert.match(rede, /Prestações de contas atrasadas: 18/);
 });
@@ -298,5 +313,7 @@ t('Banco ENEM: simulado com tempo (sorteio que se repete com a semente, correç�
   assert.deepEqual(r.porArea, [{ area: 'matematica', nome: 'Matemática', total: 5, acertos: 2 }]);
   assert.equal(relogio(2000), '33:20'); assert.equal(relogio(65), '1:05'); assert.equal(relogio(4800), '1:20:00'); assert.equal(relogio(-3), '0:00');
   assert.equal(duracaoPorExtenso(2000), '33 min 20 s'); assert.equal(duracaoPorExtenso(3600), '1 h'); assert.equal(duracaoPorExtenso(200), '3 min 20 s');
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 });
 console.log(`\n${n} grupos de testes passaram.`);

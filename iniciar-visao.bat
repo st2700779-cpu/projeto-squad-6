@@ -1,11 +1,19 @@
 @echo off
 rem Abre o portal direto em uma visao, sem passar pela tela de escolha de perfil.
 rem Sobe o servidor com API. Se o PowerShell estiver bloqueado, tenta com Python.
+<<<<<<< HEAD
 title SAGEF - abrir uma visao
 cd /d "%~dp0"
 
 echo.
 echo  SAGEF - abrir direto em uma visao
+=======
+title Portal Academico - abrir uma visao
+cd /d "%~dp0"
+
+echo.
+echo  Portal Academico - abrir direto em uma visao
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 echo  ---------------------------------------------
 echo   1  Familia e estudante
 echo   2  Professor

@@ -11,15 +11,22 @@ import { carregar, matriculas, estudantes } from '../dados.js';
 import { painelDoEstudante, tentativasDoQuiz } from '../painel-dados.js';
 import { SERIES, nomeCurto, proximaSerie, serieCompleta, PRESENCA_MINIMA, mediaGeral, selosDoEstudante, FAIXAS, faixaDaSerie, semaforoNota, notaNecessaria, TIPOS_DA_AGENDA, MEDIA_APROVACAO, NOME_DO_DIA, diaDaSemana } from '../regras.js';
 import { semaforo, barraDeNivel, mascote, diaMes } from '../componentes/indicadores.js';
+<<<<<<< HEAD
 import { ehEnsinoMedio } from '../dominio/enem.js';
 import { reforcosDoEstudante } from '../dominio/quiz.js';
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 const main = await iniciar({ perfil: 'aluno', pagina: 'aluno/index.html', assistente: true });
 const cor = (s) => (s === 'Confirmada' ? 'ok' : s === 'Recusada' ? 'erro' : 'atencao');
 
 async function mostrar() {
   try {
+<<<<<<< HEAD
     const [{ atual: est }, escolas, pedidos, calendario, quiz] = await Promise.all([estudantes(), carregar('escolas'), matriculas(), carregar('calendario'), carregar('quiz')]);
+=======
+    const [{ atual: est }, escolas, pedidos, calendario] = await Promise.all([estudantes(), carregar('escolas'), matriculas(), carregar('calendario')]);
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     const periodoRemat = periodoDaRematricula(calendario); // data/calendario.json
     const p = await painelDoEstudante(est);
     const { d, lv, margem, semFreq, aulasHoje, agenda } = p;
@@ -36,6 +43,7 @@ async function mostrar() {
     const falado = `${est.nome}, ${est.turma}. Presença de ${d.presenca.toFixed(0)} por cento, ${semFreq.texto}. ${atencao.length ? `${atencao.length} ${plural(atencao.length, 'matéria em atenção', 'matérias em atenção')}.` : 'Nenhuma matéria em atenção.'} ${resumoAulas}`;
     const auto = faixaDaSerie(est.serie);
     const selos = selosDoEstudante({ linhas: d.linhas, presenca: d.presenca, tentativasDoQuiz: tentativasDoQuiz(est.id) });
+<<<<<<< HEAD
     // Quiz de reforço: nota mais recente abaixo de 6,0 (alerta no mapa de calor) + quiz da matéria e do bimestre
     const reforcos = reforcosDoEstudante({ linhas: d.linhas, bancos: quiz.bancos, serie: est.serie, bimestresLancados: lv.bimestresLancados, tentativas: tentativasDoQuiz(est.id) });
     const blocoReforco = reforcos.length ? `<section class="bloco-reforco esp-b-4" aria-labelledby="titulo-reforco">
@@ -43,6 +51,8 @@ async function mostrar() {
         <ul class="lista-reforco">${reforcos.map((r) => `<li><span>${semaforo(r.nivel)} <strong>${esc(r.componente)}</strong>: nota ${numeroBR(r.nota)} no ${r.bimestre}º bimestre. O portal separou o quiz de <strong>${esc(r.banco.topico)}</strong>${r.ultima ? ` (feito: ${r.ultima.certas} de ${r.ultima.total})` : ''}.</span>
           <a class="botao botao-mini" href="${link('aluno/quiz.html')}?banco=${encodeURIComponent(r.banco.id)}">${r.ultima ? 'Refazer' : 'Fazer agora'}<span class="sr-only">: quiz de ${esc(r.componente)}</span></a></li>`).join('')}</ul>
       </section>` : '';
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
     // Atalhos: cartões grandes com ícone e palavra juntos
     const atalhos = [
@@ -97,7 +107,11 @@ async function mostrar() {
       <p class="contagem">Preciso tirar: nota média necessária nos bimestres que faltam para fechar o ano com média ${MEDIA_APROVACAO}. <a href="${link('aluno/rotina.html')}">Calculadora completa</a></p>
       <h2>Próximas provas e entregas</h2>${tabelaProximas}
       <h2>Atalhos</h2>
+<<<<<<< HEAD
       <div class="linha-botoes">${[['aluno/frequencia.html', 'grafico', 'Frequência'], ['aluno/horario.html', 'relogio', 'Horário'], ['aluno/quiz.html', 'pergunta', 'Quiz'], ...(ehEnsinoMedio(est.serie) ? [['aluno/enem.html', 'alvo', 'Banco ENEM']] : []), ['aluno/carteirinha.html', 'cartao', 'Carteirinha'], ['aluno/documentos.html', 'documento', 'Documentos']].map(([h, i, t]) => `<a class="botao botao-secundario" href="${link(h)}">${icone(i, 20)}${t}</a>`).join('')}${botaoOuvir(falado, 'Ouvir resumo')}</div></div>`;
+=======
+      <div class="linha-botoes">${[['aluno/frequencia.html', 'grafico', 'Frequência'], ['aluno/horario.html', 'relogio', 'Horário'], ['aluno/quiz.html', 'pergunta', 'Quiz'], ['aluno/carteirinha.html', 'cartao', 'Carteirinha'], ['aluno/documentos.html', 'documento', 'Documentos']].map(([h, i, t]) => `<a class="botao botao-secundario" href="${link(h)}">${icone(i, 20)}${t}</a>`).join('')}${botaoOuvir(falado, 'Ouvir resumo')}</div></div>`;
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
     main.innerHTML = `
       <header class="heroi">
@@ -105,7 +119,10 @@ async function mostrar() {
         <h1>${document.body.dataset.faixa === 'iniciais' ? `Oi, ${esc(primeiroNome)}!` : `Olá, ${esc(primeiroNome)}!`}</h1>
         <p class="heroi-linha so-detalhe">${esc(est.nome)} · ${esc(est.turma)} · ${esc(escola.nome)} · ano letivo ${lv.ano}</p>
       </header>
+<<<<<<< HEAD
       ${blocoReforco}
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
       ${iniciais}${finais}${medio}
       ${seguinte && SERIES.includes(seguinte) ? `<div class="so-detalhe esp-t-5">${rematricula
         ? `<p>Rematrícula para 2027: ${etiqueta(rematricula.situacao, cor(rematricula.situacao))} <span class="texto-suave">protocolo ${esc(rematricula.protocolo)}</span></p>`

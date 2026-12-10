@@ -19,7 +19,11 @@ let escolasDoAcesso = [], todosProfessores = [], componentesDaRede = [], hoje = 
 
 async function mostrar() {
   try {
+<<<<<<< HEAD
     const [escolas, atos, professores, matrizes, extra, dataRef] = await Promise.all([carregar('escolas'), carregar('atos'), carregar('professores'), conjunto('matrizes'), carregar('componentes-etapa'), dataDeReferencia()]);
+=======
+    const [escolas, atos, professores, matrizes, extra, dataRef] = await Promise.all([carregar('escolas'), carregar('atos'), carregar('professores'), carregar('matrizes'), carregar('componentes-etapa'), dataDeReferencia()]);
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     hoje = dataRef;
     // A matriz do Ensino Médio vem da versão vigente de data/matrizes.json; a do Fundamental, de data/componentes-etapa.json.
     const componentesPorEtapa = { [ETAPA_EM]: matrizes.versoes[0].componentes.map((c) => c[0]), ...extra };

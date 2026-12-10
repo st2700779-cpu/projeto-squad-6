@@ -128,7 +128,11 @@ function comprovante() {
       <dt>Situação</dt><dd>Aguardando a escola conferir os documentos e confirmar</dd>
     </dl>
     ${docs.length ? `<p class="esp-b-1"><strong>Levar à secretaria em até ${prazoDocs()} dias úteis:</strong></p><ul class="texto-pequeno">${docs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+<<<<<<< HEAD
     <p class="texto-pequeno texto-suave esp-b-0">Para acompanhar: SAGEF › Matrícula › Acompanhar pedido, com o protocolo e a data de nascimento do estudante.</p>
+=======
+    <p class="texto-pequeno texto-suave esp-b-0">Para acompanhar: Portal Acadêmico › Matrícula › Acompanhar pedido, com o protocolo e a data de nascimento do estudante.</p>
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   </section>`;
 }
 

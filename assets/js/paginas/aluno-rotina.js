@@ -6,7 +6,10 @@ import { estudantes, carregar } from '../dados.js';
 import { painelDoEstudante, marcarFeito } from '../painel-dados.js';
 import { notaNecessaria, diaDaSemana, NOME_DO_DIA, TIPOS_DA_AGENDA, MEDIA_APROVACAO } from '../regras.js';
 import { semaforo, dataPorExtenso, diaMes } from '../componentes/indicadores.js';
+<<<<<<< HEAD
 import { calendarioDaEscola } from '../calendario-escolar-dados.js';
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 const main = await iniciar({ perfil: 'aluno', pagina: 'aluno/rotina.html', assistente: true, titulo: 'Provas e rotina' });
 const GRUPOS = ['Atrasado', 'Hoje', 'Amanhã', 'Esta semana', 'Mais adiante'];
@@ -88,7 +91,11 @@ function sairDoFoco() { document.body.classList.remove('modo-foco'); focoId = nu
 async function mostrar() {
   try {
     ({ atual: est } = await estudantes());
+<<<<<<< HEAD
     [p, avisos, calendario] = await Promise.all([painelDoEstudante(est), carregar('avisos'), calendarioDaEscola(est.escolaId)]);
+=======
+    [p, avisos, calendario] = await Promise.all([painelDoEstudante(est), carregar('avisos'), carregar('calendario')]);
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     const foco = focoId && [...p.agenda.aFazer, ...p.agenda.feitos].find((i) => i.id === focoId);
     if (foco) { telaFoco(foco); return; }
     document.body.classList.remove('modo-foco');

@@ -36,7 +36,11 @@ async function mostrar() {
       </table></div>
       <p class="contagem so-completo">${linhas.length} matérias · aprovação: média ${MEDIA_APROVACAO} e frequência de ${PRESENCA_MINIMA}%; recuperação: média de ${MEDIA_RECUPERACAO} a menos de ${MEDIA_APROVACAO}.${matematicaDoDiario ? ' A nota de Matemática vem do diário do professor.' : ''}</p>
       <p class="contagem">Nota: verde é média ${MEDIA_APROVACAO} ou mais; amarelo, de ${MEDIA_RECUPERACAO} a menos de ${MEDIA_APROVACAO}; vermelho, abaixo de ${MEDIA_RECUPERACAO}.</p>
+<<<<<<< HEAD
       <p class="so-impressao-boletim">Boletim emitido em ${hojeBR()} pelo SAGEF · ${esc(est.nome)} · ${esc(est.turma)} · situação parcial, sem valor de documento oficial.</p>
+=======
+      <p class="so-impressao-boletim">Boletim emitido em ${hojeBR()} pelo Portal Acadêmico · ${esc(est.nome)} · ${esc(est.turma)} · situação parcial, sem valor de documento oficial.</p>
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
       <div class="linha-botoes esp-t-3 nao-imprimir">${botaoOuvir(resumo, 'Ouvir resumo')}<button type="button" class="botao botao-secundario" data-imprimir>${icone('imprimir', 20)}Imprimir boletim</button>${perfil === 'responsavel' ? `<a class="botao botao-secundario" href="${link('responsavel/justificar.html')}">${icone('documento', 20)}Justificar falta</a>` : ''}</div>`;
   } catch { falhaDados(main, mostrar); }
 }

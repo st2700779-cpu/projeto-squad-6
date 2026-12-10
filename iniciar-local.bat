@@ -3,12 +3,20 @@ rem Abre o portal no seu computador com dois cliques: sobe um servidor local e a
 rem Usa o Python se existir; sem Python, usa o servidor do PowerShell (tools\servidor.ps1).
 rem Em localhost funcionam o login, o QR Code, a verificacao de documentos, o PWA e o diario offline.
 rem Para parar, feche esta janela.
+<<<<<<< HEAD
 title SAGEF - local
+=======
+title Portal Academico - local
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 cd /d "%~dp0"
 set "PORTA=5500"
 
 echo.
+<<<<<<< HEAD
 echo  SAGEF - Squad 6 (local)
+=======
+echo  Portal Academico - Squad 6 (local)
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 echo  ---------------------------------------------
 echo   Endereco:   http://localhost:%PORTA%/
 echo.

@@ -171,7 +171,11 @@
       "na_base": true,
       "deve_conter": [
         "13",
+<<<<<<< HEAD
         "16 de outubro"
+=======
+        "17 de outubro"
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
       ],
       "acao": "calendario"
     }
@@ -325,6 +329,7 @@
       ],
       "acao": null
     }
+<<<<<<< HEAD
   },
   {
     "id": 31,
@@ -347,5 +352,7 @@
       ],
       "acao": null
     }
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   }
 ]

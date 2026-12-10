@@ -23,7 +23,11 @@ let erro = null; // { chave, texto }
 async function mostrar() {
   try {
     let todas, todosHorarios;
+<<<<<<< HEAD
     [todas, professores, alocacoes, matrizes, todosHorarios] = await Promise.all([turmasEscola(), carregar('professores'), conjunto('alocacoes'), conjunto('matrizes'), conjunto('horarios')]);
+=======
+    [todas, professores, alocacoes, matrizes, todosHorarios] = await Promise.all([turmasEscola(), carregar('professores'), conjunto('alocacoes'), carregar('matrizes'), conjunto('horarios')]);
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     professores = professores.filter((p) => p.escolaId === escolaId); // só os professores lotados nesta escola
     horarios = todosHorarios;
     turmas = todas.filter((t) => t.escolaId === escolaId && t.situacao === 'Aprovada' && matrizDaSerie(matrizes, t.serie).length)

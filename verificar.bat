@@ -1,7 +1,11 @@
 @echo off
 rem Atualiza o prototipo em arquivo unico com os dados e as regras do portal
 rem e confere o contraste das cores nos quatro temas. Precisa do Node.js 18 ou mais novo.
+<<<<<<< HEAD
 title SAGEF - verificacao
+=======
+title Portal Academico - verificacao
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 cd /d "%~dp0"
 
 node --version >nul 2>nul

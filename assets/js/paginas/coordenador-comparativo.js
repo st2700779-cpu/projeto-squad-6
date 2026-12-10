@@ -19,7 +19,11 @@ function desenhar() {
     <fieldset class="campo"><legend>Turmas para comparar</legend>
       <div class="linha-botoes">${painel.lista.map((x) => `<label class="chave-simples"><input type="checkbox" class="caixa-grande" data-turma="${x.turma.id}" ${escolhidas.includes(x.turma.id) ? 'checked' : ''}><span>${esc(x.turma.nome)}</span></label>`).join('')}</div></fieldset>
     ${itens.length >= 2 ? `${tabelaComparativa(itens, atencoes)}
+<<<<<<< HEAD
     <p class="contagem">Média por matéria: verde 6,0 ou mais; amarelo de 5,0 a 5,9; vermelho abaixo de 5,0 (o mapa avisa antes de a nota cair). Frequência: verde 85% ou mais; amarelo de 75% a 84,9%; vermelho abaixo de 75%.</p>
+=======
+    <p class="contagem">Média por matéria: verde 6,0 ou mais; amarelo de 4,0 a 5,9; vermelho abaixo de 4,0. Frequência: verde 85% ou mais; amarelo de 75% a 84,9%; vermelho abaixo de 75%.</p>
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     <div class="linha-botoes"><a class="botao" href="${link('coordenador/reuniao.html')}?turmas=${itens.map((x) => x.turma.id).join(',')}">${icone('imprimir', 20)}Abrir em modo reunião</a></div>` : vazio('Escolha pelo menos duas turmas', 'Marque duas ou três turmas acima para compará-las lado a lado.')}`;
 }
 async function mostrar() {

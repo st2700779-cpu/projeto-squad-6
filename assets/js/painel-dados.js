@@ -20,6 +20,7 @@ export function registrarTentativa(estudanteId, tentativa) {
   const todos = obter('quiz-historico', {});
   definir('quiz-historico', { ...todos, [estudanteId]: [tentativa, ...(todos[estudanteId] || [])].slice(0, 30) });
 }
+<<<<<<< HEAD
 /**
  * Tentativas de quiz de uma turma, para o professor ver os acertos por habilidade: as de demonstração
  * (data/quiz-resultados.json) mais as feitas neste navegador pelos estudantes da turma (só as que guardaram o acerto de
@@ -42,6 +43,8 @@ export const respostasDoEnem = (estudanteId) => (obter('enem-respostas', {})[est
 export function salvarRespostasDoEnem(estudanteId, registro) {
   definir('enem-respostas', { ...obter('enem-respostas', {}), [estudanteId]: registro });
 }
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 /**
  * Tudo o que o painel de um estudante precisa de uma vez.

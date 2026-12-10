@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # Melhorias do SAGEF — Squad 6
+=======
+# Melhorias do Portal Acadêmico — Squad 6
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 
 Documento de gestão do projeto. Resume o que foi melhorado, por que, o que ficou de fora e como executar. O estado anterior está em [`AUDITORIA.md`](AUDITORIA.md); ideias que exigiriam funcionalidade nova estão em [`SUGESTOES.md`](SUGESTOES.md).
 

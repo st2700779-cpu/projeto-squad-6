@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 // Plano de aula com habilidades da BNCC. Confere o formato do código, se ele combina com a etapa e o ano da turma e, quando o
 // catálogo data/bncc.json está carregado (dominio/bncc.js), se o código existe na BNCC.
+=======
+// Plano de aula com habilidades da BNCC. O protótipo confere só o FORMATO do código e se ele combina com a etapa e o ano da turma;
+// o texto de cada habilidade deve ser conferido na BNCC (basenacionalcomum.mec.gov.br).
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 // Formato: EF06MA01 = Ensino Fundamental · 6º ano · Matemática · habilidade 01 ("EF69LP01": do 6º ao 9º ano; "EF67": 6º e 7º).
 // Ensino Médio: EM13MAT101 = área ou componente (LP, LGG, MAT, CNT, CHS) e número da habilidade.
 import { diasEntreDatas } from './hoje.js';
@@ -37,9 +42,15 @@ export function codigoCombinaComSerie(codigo, serie) {
 
 /**
  * @param {object} f turma ("turmaId|componente"), tema, data, aulas, habilidades (texto), objetivos, atividades, recursos, avaliacao
+<<<<<<< HEAD
  * @param {{minhasTurmas: Array<{id: string, serie: string}>, hoje: string, catalogo?: {porCodigo: Map}|null}} ctx catalogo: resultado de prepararCatalogo (opcional)
  */
 export function validarPlano(f, { minhasTurmas, hoje, catalogo = null }) {
+=======
+ * @param {{minhasTurmas: Array<{id: string, serie: string}>, hoje: string}} ctx
+ */
+export function validarPlano(f, { minhasTurmas, hoje }) {
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   const e = {};
   const [turmaId] = String(f.turma || '').split('|');
   const turma = minhasTurmas.find((t) => t.id === turmaId);
@@ -56,10 +67,13 @@ export function validarPlano(f, { minhasTurmas, hoje, catalogo = null }) {
   if (!codigos.length) e.habilidades = 'Informe pelo menos uma habilidade da BNCC, pelo código (ex.: EF06MA01).';
   else if (invalidos.length) e.habilidades = `Código fora do formato da BNCC: ${invalidos.join(', ')}. Exemplo: EF06MA01 ou EM13MAT101.`;
   else if (codigos.length > 6) e.habilidades = 'Use até 6 habilidades por plano.';
+<<<<<<< HEAD
   else if (catalogo && codigos.some((c) => !catalogo.porCodigo.has(c))) {
     const fora = codigos.filter((c) => !catalogo.porCodigo.has(c));
     e.habilidades = `${fora.join(', ')} não existe${fora.length > 1 ? 'm' : ''} na BNCC. Use a pesquisa para achar o código certo.`;
   }
+=======
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
   else if (turma) {
     const fora = codigos.filter((c) => !codigoCombinaComSerie(c, turma.serie));
     if (fora.length) e.habilidades = `${fora.join(', ')} não combina${fora.length > 1 ? 'm' : ''} com a ${turma.serie} (confira a etapa e o ano no código).`;

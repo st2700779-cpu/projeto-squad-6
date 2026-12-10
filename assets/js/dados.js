@@ -130,7 +130,11 @@ export async function diarioParaLeitura({ soAtivos = false } = {}) {
 /** Dados do ano letivo (aulas dadas, bimestre atual). Fonte única para o cálculo de frequência. */
 export const letivo = () => carregar('letivo');
 // Demais conjuntos alteráveis, cada um com arquivo-base em data/:
+<<<<<<< HEAD
 // chamadas, historico, enturmacao, alocacoes, renovacoes, equivalencias, niveis, vinculos, salas, matrizes, aula-a-aula (lista em tools/servidor.ps1).
+=======
+// chamadas, historico, enturmacao, alocacoes, renovacoes, equivalencias, niveis, vinculos, salas (lista em tools/servidor.ps1).
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
 export const conjunto = (nome) => alteravel(nome, () => carregar(nome));
 
 /** Registra no histórico de ações quem fez o quê, em quê e quando (o mais recente fica no topo). */

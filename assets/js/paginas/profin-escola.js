@@ -21,7 +21,11 @@ let base, escolas, sel = new URLSearchParams(location.search).get('escola'), est
 async function mostrar() {
   try {
     base = await carregarFicha();
+<<<<<<< HEAD
     escolas = base.escolas; // o PROFIN acompanha todas as escolas da rede; as 100 escolas reais têm repasses de demonstração desde 09/12/2026
+=======
+    escolas = base.escolas.filter((e) => !e.exemplo); // as escolas reais com vagas de exemplo não têm dados do PROFIN no protótipo
+>>>>>>> a542c0dd4c35bc2bbd5872e0244115f5f63778a9
     const ordem = escolas.map((e) => ({ e, a: adimplenciaDaEscola(base.dados.repasses.filter((r) => r.escolaId === e.id), base.hoje) })).sort((x, y) => GRAVE[x.a.chave] - GRAVE[y.a.chave] || x.e.nome.localeCompare(y.e.nome, 'pt-BR'));
     escolas = ordem.map((x) => x.e);
     if (!escolas.some((e) => e.id === sel)) sel = escolas[0]?.id;
